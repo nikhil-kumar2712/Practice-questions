@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechStack M1 – C# Exam Sample Questions: Guided Solutions</title>
+<style>
+:root {
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --border:#2d3748; --text:#e6edf3; --muted:#9aa7b4;
+  --accent:#4fb3bf; --accent2:#fd8332; --green:#3fb950; --amber:#e3b341; --code:#0b0f14;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:16px; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif; }
+code, pre { font-family:"Cascadia Code","Consolas","Fira Code",monospace; }
+:not(pre) > code { background:#253041; color:#ffd8b0; padding:1px 6px; border-radius:4px; font-size:13px; }
+.layout { display:grid; grid-template-columns:270px 1fr; min-height:100vh; }
+aside { position:sticky; top:0; height:100vh; overflow:auto; background:var(--panel); border-right:1px solid var(--border); padding:18px 12px; }
+aside .brand { font-weight:700; font-size:16px; margin:0 8px 4px; }
+aside .brand span { color:var(--accent2); }
+aside .sub { color:var(--muted); font-size:12px; margin:0 8px 14px; }
+.nav-group { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin:16px 8px 6px; }
+.nav-link { display:flex; gap:8px; padding:6px 8px; border-radius:6px; color:var(--text); text-decoration:none; font-size:13.5px; }
+.nav-link:hover { background:var(--panel2); }
+.nnum { color:var(--accent2); font-weight:700; min-width:30px; }
+main { padding:28px 40px 80px; max-width:1100px; }
+.hero { background:linear-gradient(135deg,#123d44,#1c2330); border:1px solid var(--border); border-radius:14px; padding:26px 28px; margin-bottom:28px; }
+.hero h1 { margin:0 0 6px; font-size:26px; }
+.hero p { margin:6px 0; color:#c9d5df; }
+.hero .chips { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.checklist { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 22px; margin-bottom:28px; }
+.checklist h3 { margin:4px 0 8px; }
+.checklist li { margin:4px 0; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:24px 28px; margin-bottom:30px; }
+.card-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:6px; }
+.card-head h2 { margin:0; font-size:21px; flex:1; }
+.qnum { background:var(--accent2); color:#1b0f05; font-weight:800; border-radius:8px; padding:4px 10px; }
+.topic { font-size:12px; border-radius:999px; padding:3px 10px; border:1px solid; }
+.t-str { color:#79c0ff; border-color:#1f4f7a; background:#0f2238; }
+.t-col { color:#d2a8ff; border-color:#523a7a; background:#21173a; }
+.t-exc { color:#ff9b8a; border-color:#7a3a30; background:#33170f; }
+.t-arr { color:#7ee2b8; border-color:#2a6a50; background:#0f2a22; }
+h3 { margin:22px 0 10px; font-size:17px; color:var(--accent); }
+.ico { margin-right:4px; }
+.scenario { color:#c9d5df; margin-top:0; }
+.rules { padding-left:20px; }
+.rules li { margin:6px 0; }
+.samples-h { font-weight:600; margin:14px 0 8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.legend { font-weight:400; font-size:12px; color:var(--muted); }
+.samples { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+.sample { background:var(--code); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.sample-h { font-size:12px; color:var(--muted); background:var(--panel2); padding:5px 12px; border-bottom:1px solid var(--border); }
+pre.console { margin:0; padding:10px 14px; font-size:12.5px; line-height:1.5; color:#d0d7de; white-space:pre-wrap; word-break:break-word; }
+pre.console.mini { background:var(--code); border:1px solid var(--border); border-radius:8px; margin:8px 0; }
+.in { color:#56d364; font-weight:700; }
+.steps { padding-left:22px; counter-reset:none; }
+.steps li { margin:10px 0; }
+.steps li div { color:#c9d5df; }
+.callout { border-radius:10px; padding:12px 16px; margin:16px 0; border:1px solid; }
+.callout ul { margin:6px 0 0; padding-left:20px; }
+.callout-h { font-weight:700; margin-bottom:4px; }
+.callout.warn { background:#2b2210; border-color:#6b5414; }
+.callout.warn .callout-h { color:var(--amber); }
+.callout.ok { background:#0f2617; border-color:#245c33; }
+.callout.ok .callout-h { color:var(--green); }
+.answer-bar { display:flex; align-items:center; gap:14px; margin-top:20px; padding-top:16px; border-top:1px dashed var(--border); }
+.show-btn { background:var(--accent); color:#05282c; border:0; font-weight:700; font-size:15px; padding:10px 20px; border-radius:8px; cursor:pointer; }
+.show-btn:hover { filter:brightness(1.1); }
+.show-btn.open { background:#3a4556; color:var(--text); }
+.hint { color:var(--muted); font-size:13px; }
+.answer { margin-top:8px; animation:fade .25s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:-1px; }
+.tab { background:var(--panel2); color:var(--muted); border:1px solid var(--border); border-bottom:0; border-radius:8px 8px 0 0; padding:6px 14px; cursor:pointer; font-family:inherit; font-size:13px; }
+.tab.active { background:var(--code); color:var(--text); }
+.pane { display:none; }
+.pane.active { display:block; }
+.codebar { display:flex; justify-content:space-between; align-items:center; background:#11161d; border:1px solid var(--border); border-bottom:0; border-radius:0 8px 0 0; padding:6px 12px; font-size:12px; color:var(--muted); }
+.codebar.small { border-radius:8px 8px 0 0; margin-top:6px; }
+pre.code { margin:0 0 6px; background:var(--code); border:1px solid var(--border); border-radius:0 0 8px 8px; padding:14px 16px; overflow:auto; font-size:13px; line-height:1.55; }
+pre.code.sig { font-size:13.5px; }
+.copy { background:#253041; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:3px 10px; cursor:pointer; font-size:12px; }
+.copy.done { background:var(--green); color:#03140a; }
+.kw { color:#ff7b72; } .ty { color:#79c0ff; } .st { color:#a5d6ff; } .cm { color:#8b949e; font-style:italic; } .nu { color:#f2cc60; }
+.toplink { position:fixed; right:22px; bottom:22px; background:var(--accent2); color:#1b0f05; font-weight:700; border-radius:999px; padding:10px 14px; text-decoration:none; box-shadow:0 4px 14px #0008; }
+@media (max-width:900px) { .layout { grid-template-columns:1fr; } aside { position:static; height:auto; } main { padding:18px; } }
+@media print { aside, .answer-bar, .toplink, .copy { display:none !important; } .answer[hidden] { display:block !important; } body { background:#fff; color:#000; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">TechStack <span>M1</span></div>
+  <div class="sub">C# exam sample questions · 16 solved</div>
+  <div class="nav-group">Strings</div><a href="#q1" class="nav-link"><span class="nnum">Q1</span>SmartHotel Guest Name Processor</a><a href="#q2" class="nav-link"><span class="nnum">Q2</span>SmartBank Transaction Reference Processor</a><a href="#q3" class="nav-link"><span class="nnum">Q3</span>SmartRail Passenger Reference Processor</a><a href="#q4" class="nav-link"><span class="nnum">Q4</span>SmartBank Account Security Codes</a><div class="nav-group">Collections &amp; Menus</div><a href="#q5" class="nav-link"><span class="nnum">Q5</span>SmartMuseum Artifact Management</a><a href="#q6" class="nav-link"><span class="nnum">Q6</span>SmartPharmacy Medicine Inventory</a><a href="#q7" class="nav-link"><span class="nnum">Q7</span>SmartCourier Parcel Delivery</a><a href="#q8" class="nav-link"><span class="nnum">Q8</span>SmartStage Concert Booking</a><div class="nav-group">Exception Handling</div><a href="#q9" class="nav-link"><span class="nnum">Q9</span>Employee Salary Processing</a><a href="#q10" class="nav-link"><span class="nnum">Q10</span>Electricity Bill Payment</a><a href="#q11" class="nav-link"><span class="nnum">Q11</span>Smart Parking Slot Reservation</a><a href="#q12" class="nav-link"><span class="nnum">Q12</span>Hospital Medicine Stock Management</a><div class="nav-group">2D Arrays</div><a href="#q13" class="nav-link"><span class="nnum">Q13</span>Smart Parking Management (2D Array)</a><a href="#q14" class="nav-link"><span class="nnum">Q14</span>Student Marks Evaluation (2D Array)</a><a href="#q15" class="nav-link"><span class="nnum">Q15</span>Employee Attendance (2D Array)</a><a href="#q16" class="nav-link"><span class="nnum">Q16</span>Hospital Bed Allocation (2D Array)</a>
+</aside>
+<main>
+  <div class="hero" id="top">
+    <h1>TechStack M1 – C# Exam Sample Questions</h1>
+    <p>Each question has three parts: <b>📄 Question</b> (what you must build), <b>🧭 How to solve it</b> (the thinking, step by step), and <b>👁 Show Answer</b> (the complete, tested C# code).</p>
+    <p>Read the question, try the code yourself, and only then click <b>Show Answer</b> to compare.</p>
+    <div class="chips">
+      <span class="topic t-str">Q1–Q4 · Strings</span>
+      <span class="topic t-col">Q5–Q8 · Class + List + Menu</span>
+      <span class="topic t-exc">Q9–Q12 · Custom Exceptions</span>
+      <span class="topic t-arr">Q13–Q16 · 2D Arrays</span>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3>🎯 Rules that apply to EVERY question</h3>
+    <ul>
+      <li>Never use <code>Environment.Exit()</code>. To leave a menu loop use <code>break</code>; to end Main early use <code>return</code>.</li>
+      <li>Do not rename the class, methods or properties, and keep them <code>public</code>.</li>
+      <li>Copy every console message <b>character-for-character</b>: spaces, colons and capital letters all count.</li>
+      <li>Run the validations in the <b>same order</b> as the question; the first failing rule decides the output.</li>
+      <li>Money values with two decimals: <code>amount.ToString("F2")</code>.</li>
+      <li>Before you submit, run your program with <b>every</b> sample input and compare the output line by line.</li>
+    </ul>
+  </div>
+
+  
+<section class="card" id="q1">
+  <div class="card-head">
+    <span class="qnum">Q1</span>
+    <h2>SmartHotel Guest Name Processor</h2>
+    <span class="topic t-str">Strings</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A hotel validates two guest names (first and second). It changes the second name when it contains the first name. Otherwise it classifies the guest from the vowel/consonant count.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig1">Copy</button></div>
+  <pre class="code sig"><code id="sig1" class="cs">public string ProcessGuestDetails(string first, string second)</code></pre>
+  <ul class="rules"><li>Both names must contain <b>only alphabets</b> (no spaces, numbers or special characters). If either is invalid, return an <b>empty string</b>.</li><li><b>If the second name contains the first name (case-insensitive):</b> convert the second name to UPPERCASE → remove <b>all</b> occurrences of the first name → <b>reverse</b> what is left → return it.</li><li><b>Otherwise:</b> combine <code>first + second</code>, convert to UPPERCASE, count vowels and consonants.</li><li>vowels &gt; consonants → <code>"Premium Guest"</code>; consonants &gt; vowels → <code>"Regular Guest"</code>; equal → <code>"Special Guest"</code>.</li><li>Main: print <code>The guest category is - &lt;result&gt;</code>, or <code>Invalid guest details</code> when the result is empty.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter the first name
+<span class="in">ANN</span>
+Enter the second name
+<span class="in">ANNABELLE</span>
+The guest category is - ELLEBA</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter the first name
+<span class="in">OLIVER</span>
+Enter the second name
+<span class="in">EMILY</span>
+The guest category is - Regular Guest</pre></div><div class="sample"><div class="sample-h">Sample 3</div><pre class="console">Enter the first name
+<span class="in">NOAH</span>
+Enter the second name
+<span class="in">SOPHIA</span>
+The guest category is - Special Guest</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter the first name
+<span class="in">CHARLOTTE123</span>
+Enter the second name
+<span class="in">VICTORIA</span>
+Invalid guest details</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Write a helper <code>IsAlphabetsOnly(text)</code></b><div>Loop over every character and return <code>false</code> if any character is not A–Z or a–z. Treat an empty string as invalid too.</div></li><li><b>Validate first</b><div>If either name fails the check, <code>return "";</code> straight away. Main will then print the invalid message.</div></li><li><b>Make the check case-insensitive</b><div>Convert both names with <code>ToUpper()</code>, then use <code>secondUpper.Contains(firstUpper)</code>.</div></li><li><b>Contains → remove + reverse</b><div><code>secondUpper.Replace(firstUpper, "")</code> removes every occurrence. Reverse it with <code>ToCharArray()</code> + <code>Array.Reverse()</code> + <code>new string(...)</code>.</div></li><li><b>Not contains → count</b><div>Combine both names and uppercase them. Loop over the result: if <code>"AEIOU".IndexOf(c) &gt;= 0</code> count a vowel, otherwise count a consonant (only letters remain after validation).</div></li><li><b>Compare the counts</b><div>Use <code>if / if / return</code>: vowels &gt; consonants → Premium, consonants &gt; vowels → Regular, otherwise Special.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>ANN removed from ANNABELLE leaves ABELLE, and reversing it gives ELLEBA. Trace this sample by hand before you code.</li><li>Main uses <code>new Program()</code> because the method is <b>not static</b>.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a1">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a1" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab active" data-target="c1_0">Program.cs</button></div>
+    <div class="pane active" id="c1_0"><div class="codebar"><span>Q01_SmartHotelGuest/Program.cs</span><button class="copy" data-copy="c1_0-code">Copy</button></div><pre class="code"><code id="c1_0-code" class="cs">using System;
+
+namespace Q01_SmartHotelGuest
+{
+    public class Program
+    {
+        // Checks that the text is not empty and has ONLY letters A-Z / a-z
+        private static bool IsAlphabetsOnly(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            foreach (char c in text)
+            {
+                if (!((c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) || (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;)))
+                    return false;
+            }
+            return true;
+        }
+
+        public string ProcessGuestDetails(string first, string second)
+        {
+            // 1) Validation
+            if (!IsAlphabetsOnly(first) || !IsAlphabetsOnly(second))
+                return &quot;&quot;;
+
+            string firstUpper = first.ToUpper();
+            string secondUpper = second.ToUpper();
+
+            // 2a) Second name contains the first name (case-insensitive)
+            if (secondUpper.Contains(firstUpper))
+            {
+                string remaining = secondUpper.Replace(firstUpper, &quot;&quot;);
+                char[] letters = remaining.ToCharArray();
+                Array.Reverse(letters);
+                return new string(letters);
+            }
+
+            // 2b) Second name does NOT contain the first name
+            string combined = (first + second).ToUpper();
+            int vowels = 0, consonants = 0;
+            foreach (char c in combined)
+            {
+                if (&quot;AEIOU&quot;.IndexOf(c) &gt;= 0) vowels++;
+                else consonants++;
+            }
+
+            if (vowels &gt; consonants) return &quot;Premium Guest&quot;;
+            if (consonants &gt; vowels) return &quot;Regular Guest&quot;;
+            return &quot;Special Guest&quot;;
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            Console.WriteLine(&quot;Enter the first name&quot;);
+            string first = Console.ReadLine();
+            Console.WriteLine(&quot;Enter the second name&quot;);
+            string second = Console.ReadLine();
+
+            string result = program.ProcessGuestDetails(first, second);
+            if (result == &quot;&quot;)
+                Console.WriteLine(&quot;Invalid guest details&quot;);
+            else
+                Console.WriteLine(&quot;The guest category is - &quot; + result);
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q01_SmartHotelGuest</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">The guest category is - ELLEBA</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q01_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q2">
+  <div class="card-head">
+    <span class="qnum">Q2</span>
+    <h2>SmartBank Transaction Reference Processor</h2>
+    <span class="topic t-str">Strings</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A bank validates two transaction reference codes. It cleans the first code when it has consecutive repeated characters. Otherwise it classifies the transaction using lengths and ASCII values.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig2">Copy</button></div>
+  <pre class="code sig"><code id="sig2" class="cs">public string ProcessTransactionCodes(string firstCode, string secondCode)</code></pre>
+  <ul class="rules"><li>Both codes: only <b>letters and digits</b>, length <b>5 to 15</b>, no spaces or special characters. If either is invalid, return an <b>empty string</b>.</li><li><b>If the first code has consecutive identical characters (case-insensitive):</b> UPPERCASE → replace every digit 0-9 with <code>#</code> → remove consecutive duplicates (keep the first of each group) → return it.</li><li><b>Otherwise:</b> combinedLength = len(first) + len(second); asciiSum = ASCII(first char of second) + ASCII(last char of second).</li><li>combinedLength ≥ 20 <b>and</b> asciiSum ≤ 150 → <code>"High Risk Transaction"</code>; combinedLength &lt; 20 <b>and</b> asciiSum &gt; 150 → <code>"Verified Transaction"</code>; else <code>"Normal Transaction"</code>.</li><li>Main: <code>The transaction status is - &lt;result&gt;</code>, or <code>Invalid transaction detail</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter the first transaction code
+<span class="in">ABCC1234</span>
+Enter the second transaction code
+<span class="in">XYZ78901</span>
+The transaction status is - ABC#</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter the first transaction code
+<span class="in">ABCDEFGH1234567</span>
+Enter the second transaction code
+<span class="in">a1234</span>
+The transaction status is - High Risk Transaction</pre></div><div class="sample"><div class="sample-h">Sample 3</div><pre class="console">Enter the first transaction code
+<span class="in">ABCDE</span>
+Enter the second transaction code
+<span class="in">z1234</span>
+The transaction status is - Verified Transaction</pre></div><div class="sample"><div class="sample-h">Sample 6</div><pre class="console">Enter the first transaction code
+<span class="in">ABCD123456789012</span>
+Enter the second transaction code
+<span class="in">XYZ78901</span>
+Invalid transaction detail</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate length and characters</b><div>Check <code>Length &lt; 5 || Length &gt; 15</code> first, then loop: each character must be a letter or a digit.</div></li><li><b>Detect consecutive duplicates</b><div>Uppercase the code, then loop from <code>i = 1</code> and compare <code>s[i] == s[i-1]</code>.</div></li><li><b>Replace digits, then collapse</b><div>Do it in two passes with <code>StringBuilder</code>. Pass 1 changes digits to <code>#</code>. Pass 2 appends a character only when it differs from the previous one. So <code>ABCC####</code> becomes <code>ABC#</code>.</div></li><li><b>ASCII sum</b><div>Casting a char to int gives its ASCII value: <code>(int)secondCode[0] + (int)secondCode[secondCode.Length - 1]</code>. For example, 'a' = 97 and '4' = 52.</div></li><li><b>Classify</b><div>Check High Risk first, then Verified; anything else is Normal.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Replace digits <b>before</b> collapsing: <code>1234</code> becomes <code>####</code>, which then collapses to a single <code>#</code>.</li><li>The invalid message is <code>Invalid transaction detail</code>, singular "detail".</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a2">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a2" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab active" data-target="c2_0">Program.cs</button></div>
+    <div class="pane active" id="c2_0"><div class="codebar"><span>Q02_SmartBankTransaction/Program.cs</span><button class="copy" data-copy="c2_0-code">Copy</button></div><pre class="code"><code id="c2_0-code" class="cs">using System;
+using System.Text;
+
+namespace Q02_SmartBankTransaction
+{
+    public class Program
+    {
+        // Letters and digits only, length 5 to 15
+        private static bool IsValidCode(string code)
+        {
+            if (string.IsNullOrEmpty(code)) return false;
+            if (code.Length &lt; 5 || code.Length &gt; 15) return false;
+            foreach (char c in code)
+            {
+                bool isLetter = (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) || (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;);
+                bool isDigit = c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;;
+                if (!isLetter &amp;&amp; !isDigit) return false;
+            }
+            return true;
+        }
+
+        // true if two neighbouring characters are the same (ignoring case)
+        private static bool HasConsecutiveDuplicates(string text)
+        {
+            string upper = text.ToUpper();
+            for (int i = 1; i &lt; upper.Length; i++)
+            {
+                if (upper[i] == upper[i - 1]) return true;
+            }
+            return false;
+        }
+
+        public string ProcessTransactionCodes(string firstCode, string secondCode)
+        {
+            // 1) Validation
+            if (!IsValidCode(firstCode) || !IsValidCode(secondCode))
+                return &quot;&quot;;
+
+            // 2a) First code HAS consecutive identical characters
+            if (HasConsecutiveDuplicates(firstCode))
+            {
+                string upper = firstCode.ToUpper();
+
+                // replace every digit with #
+                StringBuilder replaced = new StringBuilder();
+                foreach (char c in upper)
+                {
+                    if (c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;) replaced.Append(&#x27;#&#x27;);
+                    else replaced.Append(c);
+                }
+
+                // keep only the first char of each consecutive group
+                StringBuilder result = new StringBuilder();
+                for (int i = 0; i &lt; replaced.Length; i++)
+                {
+                    if (i == 0 || replaced[i] != replaced[i - 1])
+                        result.Append(replaced[i]);
+                }
+                return result.ToString();
+            }
+
+            // 2b) No consecutive identical characters
+            int combinedLength = firstCode.Length + secondCode.Length;
+            int asciiSum = (int)secondCode[0] + (int)secondCode[secondCode.Length - 1];
+
+            if (combinedLength &gt;= 20 &amp;&amp; asciiSum &lt;= 150) return &quot;High Risk Transaction&quot;;
+            if (combinedLength &lt; 20 &amp;&amp; asciiSum &gt; 150) return &quot;Verified Transaction&quot;;
+            return &quot;Normal Transaction&quot;;
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            Console.WriteLine(&quot;Enter the first transaction code&quot;);
+            string firstCode = Console.ReadLine();
+            Console.WriteLine(&quot;Enter the second transaction code&quot;);
+            string secondCode = Console.ReadLine();
+
+            string result = program.ProcessTransactionCodes(firstCode, secondCode);
+            if (result == &quot;&quot;)
+                Console.WriteLine(&quot;Invalid transaction detail&quot;);
+            else
+                Console.WriteLine(&quot;The transaction status is - &quot; + result);
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q02_SmartBankTransaction</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">The transaction status is - ABC#</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q02_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q3">
+  <div class="card-head">
+    <span class="qnum">Q3</span>
+    <h2>SmartRail Passenger Reference Processor</h2>
+    <span class="topic t-str">Strings + Dictionary</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A railway validates the booking reference and the ticket reference. It compresses the first reference when it has repeats. Otherwise it compares distinct and repeated character counts.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig3">Copy</button></div>
+  <pre class="code sig"><code id="sig3" class="cs">public string ProcessPassengerDetails(string firstReference, string secondReference)</code></pre>
+  <ul class="rules"><li>Both references must contain <b>only alphabets</b>. If either is invalid, return an <b>empty string</b>.</li><li><b>If the first reference has consecutive identical characters (case-insensitive):</b> UPPERCASE → remove consecutive duplicates → return <code>modified + "-" + length</code>.</li><li><b>Otherwise:</b> combine both, UPPERCASE, count <b>distinct characters</b> and <b>characters that occur more than once</b>.</li><li>distinct &gt; repeated → <code>"Unique Reference"</code>; repeated &gt; distinct → <code>"Repeated Reference"</code>.</li><li>Main: <code>The passenger reference status is - &lt;result&gt;</code>, or <code>Invalid passenger details</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter the booking reference
+<span class="in">BOOKKEEPER</span>
+Enter the ticket reference
+<span class="in">RAILWAY</span>
+The passenger reference status is - BOKEPER-7</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter the booking reference
+<span class="in">TRAIN</span>
+Enter the ticket reference
+<span class="in">RAILWAY</span>
+The passenger reference status is - Unique Reference</pre></div><div class="sample"><div class="sample-h">Sample 4</div><pre class="console">Enter the booking reference
+<span class="in">AAAA</span>
+Enter the ticket reference
+<span class="in">BBBB</span>
+The passenger reference status is - A-1</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter the booking reference
+<span class="in">ABAB</span>
+Enter the ticket reference
+<span class="in">BABA</span>
+The passenger reference status is - Repeated Reference</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Same validation as Q1</b><div>Reuse the <code>IsAlphabetsOnly</code> helper.</div></li><li><b>Collapse duplicates</b><div>Same loop as Q2: append <code>upper[i]</code> only when <code>i == 0 || upper[i] != upper[i-1]</code>. Then return <code>sb.ToString() + "-" + sb.Length</code>.</div></li><li><b>Count each character with a Dictionary</b><div>Use <code>Dictionary&lt;char,int&gt;</code>: if the key exists, add 1; otherwise set it to 1.</div></li><li><b>Distinct vs repeated</b><div>distinct = <code>counts.Count</code> (number of different characters); repeated = how many entries have a value &gt; 1.</div></li><li><b>Decide</b><div><code>if (distinct &gt; repeated) return "Unique Reference"; return "Repeated Reference";</code></div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>TRAINRAILWAY has 8 different letters, and 3 of them repeat (R, A, I), so the answer is Unique. ABABBABA has 2 different letters and both repeat. That is a tie, and the sample expects <b>Repeated</b>, so a tie goes to Repeated.</li><li>BOOKKEEPER collapses to BOKEPER, which has 7 letters, so the output is BOKEPER-7.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a3">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a3" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab active" data-target="c3_0">Program.cs</button></div>
+    <div class="pane active" id="c3_0"><div class="codebar"><span>Q03_SmartRailReference/Program.cs</span><button class="copy" data-copy="c3_0-code">Copy</button></div><pre class="code"><code id="c3_0-code" class="cs">using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Q03_SmartRailReference
+{
+    public class Program
+    {
+        private static bool IsAlphabetsOnly(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            foreach (char c in text)
+            {
+                if (!((c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) || (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;)))
+                    return false;
+            }
+            return true;
+        }
+
+        private static bool HasConsecutiveDuplicates(string text)
+        {
+            string upper = text.ToUpper();
+            for (int i = 1; i &lt; upper.Length; i++)
+            {
+                if (upper[i] == upper[i - 1]) return true;
+            }
+            return false;
+        }
+
+        public string ProcessPassengerDetails(string firstReference, string secondReference)
+        {
+            // 1) Validation
+            if (!IsAlphabetsOnly(firstReference) || !IsAlphabetsOnly(secondReference))
+                return &quot;&quot;;
+
+            // 2a) First reference HAS consecutive identical characters
+            if (HasConsecutiveDuplicates(firstReference))
+            {
+                string upper = firstReference.ToUpper();
+                StringBuilder modified = new StringBuilder();
+                for (int i = 0; i &lt; upper.Length; i++)
+                {
+                    if (i == 0 || upper[i] != upper[i - 1])
+                        modified.Append(upper[i]);
+                }
+                return modified.ToString() + &quot;-&quot; + modified.Length;
+            }
+
+            // 2b) No consecutive identical characters
+            string combined = (firstReference + secondReference).ToUpper();
+
+            // count how many times each character appears
+            Dictionary&lt;char, int&gt; counts = new Dictionary&lt;char, int&gt;();
+            foreach (char c in combined)
+            {
+                if (counts.ContainsKey(c)) counts[c]++;
+                else counts[c] = 1;
+            }
+
+            int distinctCount = counts.Count;          // number of different characters
+            int repeatedCount = 0;                     // characters that occur more than once
+            foreach (KeyValuePair&lt;char, int&gt; pair in counts)
+            {
+                if (pair.Value &gt; 1) repeatedCount++;
+            }
+
+            if (distinctCount &gt; repeatedCount) return &quot;Unique Reference&quot;;
+            return &quot;Repeated Reference&quot;;
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            Console.WriteLine(&quot;Enter the booking reference&quot;);
+            string firstReference = Console.ReadLine();
+            Console.WriteLine(&quot;Enter the ticket reference&quot;);
+            string secondReference = Console.ReadLine();
+
+            string result = program.ProcessPassengerDetails(firstReference, secondReference);
+            if (result == &quot;&quot;)
+                Console.WriteLine(&quot;Invalid passenger details&quot;);
+            else
+                Console.WriteLine(&quot;The passenger reference status is - &quot; + result);
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q03_SmartRailReference</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">The passenger reference status is - BOKEPER-7</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q03_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q4">
+  <div class="card-head">
+    <span class="qnum">Q4</span>
+    <h2>SmartBank Account Security Codes</h2>
+    <span class="topic t-str">Strings + Dictionary</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A bank validates two security codes. If the first code has more vowels than consonants, it masks the vowels. Otherwise it finds the most frequent character across both codes.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig4">Copy</button></div>
+  <pre class="code sig"><code id="sig4" class="cs">public string ProcessSecurityCodes(string accountCode, string transactionCode)</code></pre>
+  <ul class="rules"><li>Both codes: <b>only alphabets</b>. If either is invalid, return an <b>empty string</b>.</li><li><b>If the first code has more vowels than consonants:</b> replace every vowel (a e i o u / A E I O U) with <code>*</code> → UPPERCASE → return <code>modified + "-" + replacedCount</code>.</li><li><b>Otherwise (vowels ≤ consonants):</b> combine both, UPPERCASE, find the <b>most frequent</b> character. On a tie, pick the <b>alphabetically smallest</b>. Return <code>char + "-" + frequency</code>.</li><li>Main: <code>The security code analysis result is - &lt;result&gt;</code>, or <code>Invalid security codes</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter the account security code
+<span class="in">AERIO</span>
+Enter the transaction verification code
+<span class="in">BANKING</span>
+The security code analysis result is - **R**-4</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter the account security code
+<span class="in">APPLE</span>
+Enter the transaction verification code
+<span class="in">BANANA</span>
+The security code analysis result is - A-4</pre></div><div class="sample"><div class="sample-h">Sample 3</div><pre class="console">Enter the account security code
+<span class="in">BANK</span>
+Enter the transaction verification code
+<span class="in">TICKET</span>
+The security code analysis result is - K-2</pre></div><div class="sample"><div class="sample-h">Sample 4</div><pre class="console">Enter the account security code
+<span class="in">ACCOUNT123</span>
+Enter the transaction verification code
+<span class="in">BANKING</span>
+Invalid security codes</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate</b><div>Same alphabets-only helper as before.</div></li><li><b>Count vowels in the FIRST code only</b><div>Write a helper <code>IsVowel(c)</code> using <code>"aeiouAEIOU".IndexOf(c) &gt;= 0</code>.</div></li><li><b>Mask branch</b><div>Build the result with a <code>StringBuilder</code>: add <code>*</code> for each vowel (and count it), otherwise add the character. Uppercase at the end.</div></li><li><b>Frequency branch</b><div>Fill a <code>Dictionary&lt;char,int&gt;</code>, then loop once to track the best character. A character replaces the best if its count is higher, <b>or</b> if the count is equal and the character is smaller (<code>pair.Key &lt; best</code>).</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>In BANKTICKET, K and T both appear twice, so the tie-break picks K because K &lt; T.</li><li>Use <code>best + "-" + bestCount</code>. The first operand is a char, but adding the string "-" turns the whole expression into a string.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a4">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a4" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab active" data-target="c4_0">Program.cs</button></div>
+    <div class="pane active" id="c4_0"><div class="codebar"><span>Q04_AccountSecurity/Program.cs</span><button class="copy" data-copy="c4_0-code">Copy</button></div><pre class="code"><code id="c4_0-code" class="cs">using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Q04_AccountSecurity
+{
+    public class Program
+    {
+        private static bool IsAlphabetsOnly(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            foreach (char c in text)
+            {
+                if (!((c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) || (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;)))
+                    return false;
+            }
+            return true;
+        }
+
+        private static bool IsVowel(char c)
+        {
+            return &quot;aeiouAEIOU&quot;.IndexOf(c) &gt;= 0;
+        }
+
+        public string ProcessSecurityCodes(string accountCode, string transactionCode)
+        {
+            // 1) Validation
+            if (!IsAlphabetsOnly(accountCode) || !IsAlphabetsOnly(transactionCode))
+                return &quot;&quot;;
+
+            int vowels = 0, consonants = 0;
+            foreach (char c in accountCode)
+            {
+                if (IsVowel(c)) vowels++;
+                else consonants++;
+            }
+
+            // 2a) More vowels than consonants
+            if (vowels &gt; consonants)
+            {
+                StringBuilder modified = new StringBuilder();
+                int replaced = 0;
+                foreach (char c in accountCode)
+                {
+                    if (IsVowel(c))
+                    {
+                        modified.Append(&#x27;*&#x27;);
+                        replaced++;
+                    }
+                    else
+                    {
+                        modified.Append(c);
+                    }
+                }
+                return modified.ToString().ToUpper() + &quot;-&quot; + replaced;
+            }
+
+            // 2b) Vowels &lt;= consonants
+            string combined = (accountCode + transactionCode).ToUpper();
+            Dictionary&lt;char, int&gt; counts = new Dictionary&lt;char, int&gt;();
+            foreach (char c in combined)
+            {
+                if (counts.ContainsKey(c)) counts[c]++;
+                else counts[c] = 1;
+            }
+
+            char best = &#x27; &#x27;;
+            int bestCount = 0;
+            foreach (KeyValuePair&lt;char, int&gt; pair in counts)
+            {
+                // higher count wins; on a tie the alphabetically smaller char wins
+                if (pair.Value &gt; bestCount || (pair.Value == bestCount &amp;&amp; pair.Key &lt; best))
+                {
+                    best = pair.Key;
+                    bestCount = pair.Value;
+                }
+            }
+            return best + &quot;-&quot; + bestCount;
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            Console.WriteLine(&quot;Enter the account security code&quot;);
+            string accountCode = Console.ReadLine();
+            Console.WriteLine(&quot;Enter the transaction verification code&quot;);
+            string transactionCode = Console.ReadLine();
+
+            string result = program.ProcessSecurityCodes(accountCode, transactionCode);
+            if (result == &quot;&quot;)
+                Console.WriteLine(&quot;Invalid security codes&quot;);
+            else
+                Console.WriteLine(&quot;The security code analysis result is - &quot; + result);
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q04_AccountSecurity</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">The security code analysis result is - **R**-4</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q04_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q5">
+  <div class="card-head">
+    <span class="qnum">Q5</span>
+    <h2>SmartMuseum Artifact Management</h2>
+    <span class="topic t-col">Class + List + Menu</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A museum app that adds artifacts, lists them by museum section, and works out a preservation priority from age and condition.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig5">Copy</button></div>
+  <pre class="code sig"><code id="sig5" class="cs">public void AddArtifact(int id, string name, string section, int age, string condition)
+public List&lt;Artifact&gt; GetArtifactsBySection(string section)
+public string CalculatePreservationClass(int id)</code></pre>
+  <ul class="rules"><li>Artifact properties: <code>int ArtifactId, string ArtifactName, string MuseumSection, int ArtifactAge, string PreservationCondition</code>. <code>public static List&lt;Artifact&gt; ArtifactList</code> is already in the template.</li><li>If the ID is not found → <code>"Artifact not found"</code>.</li><li>Rules, applied <b>in order</b> (first match wins): Age &gt; 100 <b>and</b> condition "Poor" (ignore case) → <b>Critical Priority</b>; Age &gt; 500 → <b>High Priority</b>; Age &gt; 100 → <b>Moderate Priority</b>; Age ≤ 100 → <b>Low Priority</b>.</li><li>Format: <code>Classification: &lt;msg&gt;, Age: &lt;age&gt; years, Condition: &lt;condition&gt;</code></li><li>Menu: 1. Add Artifact, 2. List by Museum Section, 3. Calculate Preservation Class, 4. Exit (<code>Exiting system. Goodbye!</code>).</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Add</div><pre class="console">1. Add Artifact
+2. List by Museum Section
+3. Calculate Preservation Class
+4. Exit
+Enter your choice:
+<span class="in">1</span>
+Enter Artifact Id:
+<span class="in">101</span>
+Enter Artifact Name:
+<span class="in">Egyptian Scroll</span>
+Enter Museum Section:
+<span class="in">Ancient</span>
+Enter Artifact Age:
+<span class="in">2200</span>
+Enter Preservation Condition:
+<span class="in">Poor</span>
+Artifact record added successfully</pre></div><div class="sample"><div class="sample-h">List (after adding 101–104)</div><pre class="console">Enter your choice:
+<span class="in">2</span>
+Enter Museum Section:
+<span class="in">Ancient</span>
+ID Name Section Age Condition
+101 Egyptian Scroll Ancient 2200 Poor
+103 Bronze Coin Ancient 1800 Good
+Enter your choice:
+<span class="in">2</span>
+Enter Museum Section:
+<span class="in">Renaissance</span>
+No artifacts found in section Renaissance</pre></div><div class="sample"><div class="sample-h">Classify</div><pre class="console">Enter your choice:
+<span class="in">3</span>
+Enter Artifact Id:
+<span class="in">101</span>
+Classification: Critical Priority, Age: 2200 years, Condition: Poor
+Enter your choice:
+<span class="in">3</span>
+Enter Artifact Id:
+<span class="in">102</span>
+Classification: Moderate Priority, Age: 450 years, Condition: Good
+Enter your choice:
+<span class="in">3</span>
+Enter Artifact Id:
+<span class="in">999</span>
+Artifact not found
+Enter your choice:
+<span class="in">4</span>
+Exiting system. Goodbye!</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Entity class</b><div>Create the class with auto-properties (<code>public int X { get; set; }</code>) using the <b>exact</b> property names from the table.</div></li><li><b>Add method</b><div>Create a new object, set every property from the parameters, then call <code>List.Add(obj)</code>. Print the success message in <b>Main</b>, not inside the method.</div></li><li><b>Get-by method</b><div>Make a new empty list, loop the static list, and add the items that match. Return the list, even if it is empty. Main prints the "No … found" message when <code>list.Count == 0</code>.</div></li><li><b>Classification with if / else if</b><div>Find the artifact with a loop (keep it in a <code>found</code> variable; null means not found). Then write the four rules as an <code>if / else if</code> chain in <b>exactly</b> the table order. The Poor rule must come first.</div></li><li><b>Case-insensitive compare</b><div>Use <code>string.Equals(condition, "Poor", StringComparison.OrdinalIgnoreCase)</code>.</div></li><li><b>Menu loop</b><div>Wrap the menu in <code>while (true)</code>. For choice 4, print the goodbye message and <code>break;</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Order matters: 2200 + Poor must be <b>Critical</b>, not High. Check Poor first.</li><li>The list header is exactly <code>ID Name Section Age Condition</code>, and each row is the values joined by single spaces.</li><li>Never use <code>Environment.Exit()</code>. Use <code>break</code> instead.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a5">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a5" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c5_0">Artifact.cs</button><button class="tab active" data-target="c5_1">Program.cs</button></div>
+    <div class="pane" id="c5_0"><div class="codebar"><span>Q05_SmartMuseum/Artifact.cs</span><button class="copy" data-copy="c5_0-code">Copy</button></div><pre class="code"><code id="c5_0-code" class="cs">namespace Q05_SmartMuseum
+{
+    public class Artifact
+    {
+        public int ArtifactId { get; set; }
+        public string ArtifactName { get; set; }
+        public string MuseumSection { get; set; }
+        public int ArtifactAge { get; set; }
+        public string PreservationCondition { get; set; }
+    }
+}
+</code></pre></div><div class="pane active" id="c5_1"><div class="codebar"><span>Q05_SmartMuseum/Program.cs</span><button class="copy" data-copy="c5_1-code">Copy</button></div><pre class="code"><code id="c5_1-code" class="cs">using System;
+using System.Collections.Generic;
+
+namespace Q05_SmartMuseum
+{
+    public class Program
+    {
+        // Provided in the code template
+        public static List&lt;Artifact&gt; ArtifactList = new List&lt;Artifact&gt;();
+
+        public void AddArtifact(int id, string name, string section, int age, string condition)
+        {
+            Artifact artifact = new Artifact();
+            artifact.ArtifactId = id;
+            artifact.ArtifactName = name;
+            artifact.MuseumSection = section;
+            artifact.ArtifactAge = age;
+            artifact.PreservationCondition = condition;
+            ArtifactList.Add(artifact);
+        }
+
+        public List&lt;Artifact&gt; GetArtifactsBySection(string section)
+        {
+            List&lt;Artifact&gt; result = new List&lt;Artifact&gt;();
+            foreach (Artifact a in ArtifactList)
+            {
+                if (a.MuseumSection == section)
+                    result.Add(a);
+            }
+            return result;   // empty list when nothing matches
+        }
+
+        public string CalculatePreservationClass(int id)
+        {
+            Artifact found = null;
+            foreach (Artifact a in ArtifactList)
+            {
+                if (a.ArtifactId == id) { found = a; break; }
+            }
+            if (found == null) return &quot;Artifact not found&quot;;
+
+            // Rules are checked in the given ORDER - first match wins
+            string message;
+            if (found.ArtifactAge &gt; 100 &amp;&amp;
+                string.Equals(found.PreservationCondition, &quot;Poor&quot;, StringComparison.OrdinalIgnoreCase))
+                message = &quot;Critical Priority&quot;;
+            else if (found.ArtifactAge &gt; 500)
+                message = &quot;High Priority&quot;;
+            else if (found.ArtifactAge &gt; 100)
+                message = &quot;Moderate Priority&quot;;
+            else
+                message = &quot;Low Priority&quot;;
+
+            return &quot;Classification: &quot; + message + &quot;, Age: &quot; + found.ArtifactAge +
+                   &quot; years, Condition: &quot; + found.PreservationCondition;
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            while (true)
+            {
+                Console.WriteLine(&quot;1. Add Artifact&quot;);
+                Console.WriteLine(&quot;2. List by Museum Section&quot;);
+                Console.WriteLine(&quot;3. Calculate Preservation Class&quot;);
+                Console.WriteLine(&quot;4. Exit&quot;);
+                Console.WriteLine(&quot;Enter your choice:&quot;);
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine(&quot;Enter Artifact Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Artifact Name:&quot;);
+                    string name = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Museum Section:&quot;);
+                    string section = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Artifact Age:&quot;);
+                    int age = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Preservation Condition:&quot;);
+                    string condition = Console.ReadLine();
+
+                    program.AddArtifact(id, name, section, age, condition);
+                    Console.WriteLine(&quot;Artifact record added successfully&quot;);
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine(&quot;Enter Museum Section:&quot;);
+                    string section = Console.ReadLine();
+                    List&lt;Artifact&gt; list = program.GetArtifactsBySection(section);
+
+                    if (list.Count == 0)
+                    {
+                        Console.WriteLine(&quot;No artifacts found in section &quot; + section);
+                    }
+                    else
+                    {
+                        Console.WriteLine(&quot;ID Name Section Age Condition&quot;);
+                        foreach (Artifact a in list)
+                        {
+                            Console.WriteLine(a.ArtifactId + &quot; &quot; + a.ArtifactName + &quot; &quot; + a.MuseumSection +
+                                              &quot; &quot; + a.ArtifactAge + &quot; &quot; + a.PreservationCondition);
+                        }
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine(&quot;Enter Artifact Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(program.CalculatePreservationClass(id));
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine(&quot;Exiting system. Goodbye!&quot;);
+                    break;   // NOT Environment.Exit()
+                }
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q05_SmartMuseum</code> and type the inputs from <b>Add</b>. The last line printed should be:</div>
+      <pre class="console mini">Artifact record added successfully</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q05_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q6">
+  <div class="card-head">
+    <span class="qnum">Q6</span>
+    <h2>SmartPharmacy Medicine Inventory</h2>
+    <span class="topic t-col">Class + List + Menu</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A pharmacy app that adds medicines, lists them by category, and calculates the final bill with a bulk discount.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig6">Copy</button></div>
+  <pre class="code sig"><code id="sig6" class="cs">public void AddMedicine(int id, string name, string category, int stock, int price)
+public List&lt;Medicine&gt; GetMedicinesByCategory(string category)
+public string CalculateBill(int id, int quantity)</code></pre>
+  <ul class="rules"><li>Medicine properties: <code>int MedicineId, string MedicineName, string Category, int StockQuantity, int UnitPrice</code>.</li><li>CalculateBill checks, <b>in order</b>: ID not found → <code>"Medicine not found"</code>; quantity ≤ 0 → <code>"Invalid quantity"</code>; quantity &gt; stock → <code>"Insufficient stock"</code>.</li><li>total (double) = UnitPrice × quantity. Discount: &gt; 1000 → <b>Bulk Discount</b> 10%; &gt; 500 → <b>Standard Discount</b> 5%; ≤ 500 → <b>No Discount</b> 0%.</li><li>Format: <code>Bill: &lt;msg&gt;, Medicine: &lt;name&gt;, Quantity: &lt;q&gt;, Final Amount: &lt;amount, 2 decimals&gt;</code>. Stock must <b>not</b> change.</li><li>Menu: 1. Add Medicine, 2. List by Category, 3. Calculate Bill, 4. Exit.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">List</div><pre class="console">Enter your choice:
+<span class="in">2</span>
+Enter Category:
+<span class="in">Analgesic</span>
+ID Name Category Stock Price
+401 Paracetamol Analgesic 500 4
+404 Ibuprofen Analgesic 25 8
+Enter your choice:
+<span class="in">2</span>
+Enter Category:
+<span class="in">Vitamin</span>
+No medicines found in category Vitamin</pre></div><div class="sample"><div class="sample-h">Bills</div><pre class="console">Enter your choice:
+<span class="in">3</span>
+Enter Medicine Id:
+<span class="in">401</span>
+Enter Quantity:
+<span class="in">300</span>
+Bill: Bulk Discount, Medicine: Paracetamol, Quantity: 300, Final Amount: 1080.00
+Enter your choice:
+<span class="in">3</span>
+Enter Medicine Id:
+<span class="in">402</span>
+Enter Quantity:
+<span class="in">40</span>
+Bill: Standard Discount, Medicine: Amoxicillin, Quantity: 40, Final Amount: 570.00
+Enter your choice:
+<span class="in">3</span>
+Enter Medicine Id:
+<span class="in">404</span>
+Enter Quantity:
+<span class="in">30</span>
+Insufficient stock
+Enter your choice:
+<span class="in">3</span>
+Enter Medicine Id:
+<span class="in">401</span>
+Enter Quantity:
+<span class="in">0</span>
+Invalid quantity</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Entity class</b><div>Create the class with auto-properties (<code>public int X { get; set; }</code>) using the <b>exact</b> property names from the table.</div></li><li><b>Add method</b><div>Create a new object, set every property from the parameters, then call <code>List.Add(obj)</code>. Print the success message in <b>Main</b>, not inside the method.</div></li><li><b>Get-by method</b><div>Make a new empty list, loop the static list, and add the items that match. Return the list, even if it is empty. Main prints the "No … found" message when <code>list.Count == 0</code>.</div></li><li><b>Validate in the given order</b><div>not found → invalid quantity → insufficient stock. Return immediately when a check fails.</div></li><li><b>Use double for money</b><div><code>double total = (double)found.UnitPrice * quantity;</code> Then <code>finalAmount = total - total * percent / 100</code>.</div></li><li><b>Two decimals</b><div><code>finalAmount.ToString("F2")</code> turns 1080 into <code>1080.00</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>300 × 4 = 1200, which is &gt; 1000, so 10% off gives 1080.00. Check this sample by hand.</li><li>Do not subtract the quantity from StockQuantity. The question says stock must not change.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a6">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a6" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c6_0">Medicine.cs</button><button class="tab active" data-target="c6_1">Program.cs</button></div>
+    <div class="pane" id="c6_0"><div class="codebar"><span>Q06_SmartPharmacy/Medicine.cs</span><button class="copy" data-copy="c6_0-code">Copy</button></div><pre class="code"><code id="c6_0-code" class="cs">namespace Q06_SmartPharmacy
+{
+    public class Medicine
+    {
+        public int MedicineId { get; set; }
+        public string MedicineName { get; set; }
+        public string Category { get; set; }
+        public int StockQuantity { get; set; }
+        public int UnitPrice { get; set; }
+    }
+}
+</code></pre></div><div class="pane active" id="c6_1"><div class="codebar"><span>Q06_SmartPharmacy/Program.cs</span><button class="copy" data-copy="c6_1-code">Copy</button></div><pre class="code"><code id="c6_1-code" class="cs">using System;
+using System.Collections.Generic;
+
+namespace Q06_SmartPharmacy
+{
+    public class Program
+    {
+        // Provided in the code template
+        public static List&lt;Medicine&gt; MedicineList = new List&lt;Medicine&gt;();
+
+        public void AddMedicine(int id, string name, string category, int stock, int price)
+        {
+            Medicine medicine = new Medicine();
+            medicine.MedicineId = id;
+            medicine.MedicineName = name;
+            medicine.Category = category;
+            medicine.StockQuantity = stock;
+            medicine.UnitPrice = price;
+            MedicineList.Add(medicine);
+        }
+
+        public List&lt;Medicine&gt; GetMedicinesByCategory(string category)
+        {
+            List&lt;Medicine&gt; result = new List&lt;Medicine&gt;();
+            foreach (Medicine m in MedicineList)
+            {
+                if (m.Category == category)
+                    result.Add(m);
+            }
+            return result;
+        }
+
+        public string CalculateBill(int id, int quantity)
+        {
+            Medicine found = null;
+            foreach (Medicine m in MedicineList)
+            {
+                if (m.MedicineId == id) { found = m; break; }
+            }
+
+            // Check in the SAME order as the question
+            if (found == null) return &quot;Medicine not found&quot;;
+            if (quantity &lt;= 0) return &quot;Invalid quantity&quot;;
+            if (quantity &gt; found.StockQuantity) return &quot;Insufficient stock&quot;;
+
+            double total = (double)found.UnitPrice * quantity;
+
+            string message;
+            double discountPercent;
+            if (total &gt; 1000) { message = &quot;Bulk Discount&quot;; discountPercent = 10; }
+            else if (total &gt; 500) { message = &quot;Standard Discount&quot;; discountPercent = 5; }
+            else { message = &quot;No Discount&quot;; discountPercent = 0; }
+
+            double finalAmount = total - (total * discountPercent / 100);
+
+            // Stock quantity must NOT be changed here
+            return &quot;Bill: &quot; + message + &quot;, Medicine: &quot; + found.MedicineName +
+                   &quot;, Quantity: &quot; + quantity + &quot;, Final Amount: &quot; + finalAmount.ToString(&quot;F2&quot;);
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            while (true)
+            {
+                Console.WriteLine(&quot;1. Add Medicine&quot;);
+                Console.WriteLine(&quot;2. List by Category&quot;);
+                Console.WriteLine(&quot;3. Calculate Bill&quot;);
+                Console.WriteLine(&quot;4. Exit&quot;);
+                Console.WriteLine(&quot;Enter your choice:&quot;);
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine(&quot;Enter Medicine Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Medicine Name:&quot;);
+                    string name = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Category:&quot;);
+                    string category = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Stock Quantity:&quot;);
+                    int stock = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Unit Price:&quot;);
+                    int price = int.Parse(Console.ReadLine());
+
+                    program.AddMedicine(id, name, category, stock, price);
+                    Console.WriteLine(&quot;Medicine record added successfully&quot;);
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine(&quot;Enter Category:&quot;);
+                    string category = Console.ReadLine();
+                    List&lt;Medicine&gt; list = program.GetMedicinesByCategory(category);
+
+                    if (list.Count == 0)
+                    {
+                        Console.WriteLine(&quot;No medicines found in category &quot; + category);
+                    }
+                    else
+                    {
+                        Console.WriteLine(&quot;ID Name Category Stock Price&quot;);
+                        foreach (Medicine m in list)
+                        {
+                            Console.WriteLine(m.MedicineId + &quot; &quot; + m.MedicineName + &quot; &quot; + m.Category +
+                                              &quot; &quot; + m.StockQuantity + &quot; &quot; + m.UnitPrice);
+                        }
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine(&quot;Enter Medicine Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Quantity:&quot;);
+                    int quantity = int.Parse(Console.ReadLine());
+                    Console.WriteLine(program.CalculateBill(id, quantity));
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine(&quot;Exiting system. Goodbye!&quot;);
+                    break;
+                }
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q06_SmartPharmacy</code> and type the inputs from <b>List</b>. The last line printed should be:</div>
+      <pre class="console mini">No medicines found in category Vitamin</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q06_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q7">
+  <div class="card-head">
+    <span class="qnum">Q7</span>
+    <h2>SmartCourier Parcel Delivery</h2>
+    <span class="topic t-col">Class + List + Menu</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A courier app that adds parcels, lists them by destination, and calculates the shipping charge by delivery type.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig7">Copy</button></div>
+  <pre class="code sig"><code id="sig7" class="cs">public void AddParcel(int id, string receiver, string destination, int weight, int rate)
+public List&lt;Parcel&gt; GetParcelsByDestination(string destination)
+public string CalculateShippingCharge(int id, string deliveryType)</code></pre>
+  <ul class="rules"><li>Parcel properties: <code>int ParcelId, string ReceiverName, string Destination, int WeightKg, int RatePerKg</code>.</li><li>ID not found → <code>"Parcel not found"</code>. Type not Standard/Express/Overnight (<b>ignore case</b>) → <code>"Invalid delivery type"</code>.</li><li>base (double) = WeightKg × RatePerKg. Surcharge: Standard → <b>Standard Delivery</b> 0%; Express → <b>Express Delivery</b> 25%; Overnight → <b>Overnight Delivery</b> 60%.</li><li>If weight &gt; 20, add a flat <b>100</b> handling fee <b>after</b> the surcharge.</li><li>Format: <code>Shipping: &lt;label&gt;, Receiver: &lt;name&gt;, Weight: &lt;w&gt; kg, Total Charge: &lt;2 decimals&gt;</code></li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">List</div><pre class="console">Enter your choice:
+<span class="in">2</span>
+Enter Destination:
+<span class="in">London</span>
+ID Receiver Destination Weight Rate
+601 James Carter London 5 40
+604 Maria Rossi London 2 50
+Enter your choice:
+<span class="in">2</span>
+Enter Destination:
+<span class="in">Tokyo</span>
+No parcels found for destination Tokyo</pre></div><div class="sample"><div class="sample-h">Charges</div><pre class="console">Enter your choice:
+<span class="in">3</span>
+Enter Parcel Id:
+<span class="in">602</span>
+Enter Delivery Type:
+<span class="in">Express</span>
+Shipping: Express Delivery, Receiver: Sophie Laurent, Weight: 12 kg, Total Charge: 450.00
+Enter your choice:
+<span class="in">3</span>
+Enter Parcel Id:
+<span class="in">603</span>
+Enter Delivery Type:
+<span class="in">Overnight</span>
+Shipping: Overnight Delivery, Receiver: Hans Mueller, Weight: 25 kg, Total Charge: 900.00
+Enter your choice:
+<span class="in">3</span>
+Enter Parcel Id:
+<span class="in">601</span>
+Enter Delivery Type:
+<span class="in">Drone</span>
+Invalid delivery type</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Entity class</b><div>Create the class with auto-properties (<code>public int X { get; set; }</code>) using the <b>exact</b> property names from the table.</div></li><li><b>Add method</b><div>Create a new object, set every property from the parameters, then call <code>List.Add(obj)</code>. Print the success message in <b>Main</b>, not inside the method.</div></li><li><b>Get-by method</b><div>Make a new empty list, loop the static list, and add the items that match. Return the list, even if it is empty. Main prints the "No … found" message when <code>list.Count == 0</code>.</div></li><li><b>Ignore case for the type</b><div><code>string type = deliveryType.ToLower();</code> then compare with "standard", "express" and "overnight". Anything else returns "Invalid delivery type".</div></li><li><b>Surcharge first, then the fee</b><div><code>total = base + base * percent / 100;</code> then <code>if (WeightKg &gt; 20) total += 100;</code></div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Parcel 603: 25 × 20 = 500, and 500 + 60% = 800. The weight is over 20, so add 100 to get 900.00.</li><li>The output reads <code>Weight: 25 kg,</code>, with a space before <code>kg</code>.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a7">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a7" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c7_0">Parcel.cs</button><button class="tab active" data-target="c7_1">Program.cs</button></div>
+    <div class="pane" id="c7_0"><div class="codebar"><span>Q07_SmartCourier/Parcel.cs</span><button class="copy" data-copy="c7_0-code">Copy</button></div><pre class="code"><code id="c7_0-code" class="cs">namespace Q07_SmartCourier
+{
+    public class Parcel
+    {
+        public int ParcelId { get; set; }
+        public string ReceiverName { get; set; }
+        public string Destination { get; set; }
+        public int WeightKg { get; set; }
+        public int RatePerKg { get; set; }
+    }
+}
+</code></pre></div><div class="pane active" id="c7_1"><div class="codebar"><span>Q07_SmartCourier/Program.cs</span><button class="copy" data-copy="c7_1-code">Copy</button></div><pre class="code"><code id="c7_1-code" class="cs">using System;
+using System.Collections.Generic;
+
+namespace Q07_SmartCourier
+{
+    public class Program
+    {
+        // Provided in the code template
+        public static List&lt;Parcel&gt; ParcelList = new List&lt;Parcel&gt;();
+
+        public void AddParcel(int id, string receiver, string destination, int weight, int rate)
+        {
+            Parcel parcel = new Parcel();
+            parcel.ParcelId = id;
+            parcel.ReceiverName = receiver;
+            parcel.Destination = destination;
+            parcel.WeightKg = weight;
+            parcel.RatePerKg = rate;
+            ParcelList.Add(parcel);
+        }
+
+        public List&lt;Parcel&gt; GetParcelsByDestination(string destination)
+        {
+            List&lt;Parcel&gt; result = new List&lt;Parcel&gt;();
+            foreach (Parcel p in ParcelList)
+            {
+                if (p.Destination == destination)
+                    result.Add(p);
+            }
+            return result;
+        }
+
+        public string CalculateShippingCharge(int id, string deliveryType)
+        {
+            Parcel found = null;
+            foreach (Parcel p in ParcelList)
+            {
+                if (p.ParcelId == id) { found = p; break; }
+            }
+            if (found == null) return &quot;Parcel not found&quot;;
+
+            string type = deliveryType == null ? &quot;&quot; : deliveryType.ToLower();
+            string label;
+            double surchargePercent;
+            if (type == &quot;standard&quot;) { label = &quot;Standard Delivery&quot;; surchargePercent = 0; }
+            else if (type == &quot;express&quot;) { label = &quot;Express Delivery&quot;; surchargePercent = 25; }
+            else if (type == &quot;overnight&quot;) { label = &quot;Overnight Delivery&quot;; surchargePercent = 60; }
+            else return &quot;Invalid delivery type&quot;;
+
+            double baseCharge = (double)found.WeightKg * found.RatePerKg;
+            double total = baseCharge + (baseCharge * surchargePercent / 100);
+
+            // heavy parcel handling fee is added AFTER the surcharge
+            if (found.WeightKg &gt; 20) total += 100;
+
+            return &quot;Shipping: &quot; + label + &quot;, Receiver: &quot; + found.ReceiverName +
+                   &quot;, Weight: &quot; + found.WeightKg + &quot; kg, Total Charge: &quot; + total.ToString(&quot;F2&quot;);
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            while (true)
+            {
+                Console.WriteLine(&quot;1. Add Parcel&quot;);
+                Console.WriteLine(&quot;2. List by Destination&quot;);
+                Console.WriteLine(&quot;3. Calculate Shipping Charge&quot;);
+                Console.WriteLine(&quot;4. Exit&quot;);
+                Console.WriteLine(&quot;Enter your choice:&quot;);
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine(&quot;Enter Parcel Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Receiver Name:&quot;);
+                    string receiver = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Destination:&quot;);
+                    string destination = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Weight (in kg):&quot;);
+                    int weight = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Rate Per Kg:&quot;);
+                    int rate = int.Parse(Console.ReadLine());
+
+                    program.AddParcel(id, receiver, destination, weight, rate);
+                    Console.WriteLine(&quot;Parcel record added successfully&quot;);
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine(&quot;Enter Destination:&quot;);
+                    string destination = Console.ReadLine();
+                    List&lt;Parcel&gt; list = program.GetParcelsByDestination(destination);
+
+                    if (list.Count == 0)
+                    {
+                        Console.WriteLine(&quot;No parcels found for destination &quot; + destination);
+                    }
+                    else
+                    {
+                        Console.WriteLine(&quot;ID Receiver Destination Weight Rate&quot;);
+                        foreach (Parcel p in list)
+                        {
+                            Console.WriteLine(p.ParcelId + &quot; &quot; + p.ReceiverName + &quot; &quot; + p.Destination +
+                                              &quot; &quot; + p.WeightKg + &quot; &quot; + p.RatePerKg);
+                        }
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine(&quot;Enter Parcel Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Delivery Type:&quot;);
+                    string deliveryType = Console.ReadLine();
+                    Console.WriteLine(program.CalculateShippingCharge(id, deliveryType));
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine(&quot;Exiting system. Goodbye!&quot;);
+                    break;
+                }
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q07_SmartCourier</code> and type the inputs from <b>List</b>. The last line printed should be:</div>
+      <pre class="console mini">No parcels found for destination Tokyo</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q07_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q8">
+  <div class="card-head">
+    <span class="qnum">Q8</span>
+    <h2>SmartStage Concert Booking</h2>
+    <span class="topic t-col">Class + List + Menu</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">A concert app that adds concerts, lists them by city, and calculates the booking amount with a seat surcharge and a group discount.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig8">Copy</button></div>
+  <pre class="code sig"><code id="sig8" class="cs">public void AddConcert(int id, string artist, string city, int seats, int price)
+public List&lt;Concert&gt; GetConcertsByCity(string city)
+public string CalculateBookingAmount(int id, int tickets, string seatType)</code></pre>
+  <ul class="rules"><li>Concert properties: <code>int ConcertId, string ArtistName, string City, int SeatsAvailable, int TicketPrice</code>.</li><li>Checks in order: not found → <code>"Concert not found"</code>; tickets ≤ 0 → <code>"Invalid ticket count"</code>; tickets &gt; seats → <code>"Insufficient seats"</code>; type not General/Premium/VIP (ignore case) → <code>"Invalid seat type"</code>.</li><li>base = TicketPrice × tickets. Surcharge: General → <b>General Admission</b> 0%; Premium → <b>Premium Seating</b> 30%; VIP → <b>VIP Experience</b> 80%.</li><li>If tickets ≥ 5, take <b>10% group discount</b> off the amount <b>after</b> the surcharge.</li><li>Format: <code>Booking: &lt;label&gt;, Artist: &lt;name&gt;, Tickets: &lt;n&gt;, Total Amount: &lt;2 decimals&gt;</code></li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Bookings</div><pre class="console">Enter your choice:
+<span class="in">3</span>
+Enter Concert Id:
+<span class="in">702</span>
+Enter Number of Tickets:
+<span class="in">4</span>
+Enter Seat Type:
+<span class="in">Premium</span>
+Booking: Premium Seating, Artist: Jonas Becker, Tickets: 4, Total Amount: 416.00
+Enter your choice:
+<span class="in">3</span>
+Enter Concert Id:
+<span class="in">703</span>
+Enter Number of Tickets:
+<span class="in">6</span>
+Enter Seat Type:
+<span class="in">VIP</span>
+Booking: VIP Experience, Artist: Camille Dubois, Tickets: 6, Total Amount: 1166.40</pre></div><div class="sample"><div class="sample-h">Errors</div><pre class="console">Enter your choice:
+<span class="in">3</span>
+Enter Concert Id:
+<span class="in">703</span>
+Enter Number of Tickets:
+<span class="in">50</span>
+Enter Seat Type:
+<span class="in">General</span>
+Insufficient seats
+Enter your choice:
+<span class="in">3</span>
+Enter Concert Id:
+<span class="in">701</span>
+Enter Number of Tickets:
+<span class="in">2</span>
+Enter Seat Type:
+<span class="in">Balcony</span>
+Invalid seat type</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Entity class</b><div>Create the class with auto-properties (<code>public int X { get; set; }</code>) using the <b>exact</b> property names from the table.</div></li><li><b>Add method</b><div>Create a new object, set every property from the parameters, then call <code>List.Add(obj)</code>. Print the success message in <b>Main</b>, not inside the method.</div></li><li><b>Get-by method</b><div>Make a new empty list, loop the static list, and add the items that match. Return the list, even if it is empty. Main prints the "No … found" message when <code>list.Count == 0</code>.</div></li><li><b>Four validations, in order</b><div>Return straight after the first failing check. Seat-type validation comes <b>last</b>.</div></li><li><b>Surcharge, then discount</b><div><code>amount = base + base * pct / 100;</code> then <code>if (tickets &gt;= 5) amount = amount - amount * 10 / 100;</code></div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Concert 703: 6 × 120 = 720, and 720 + 80% = 1296. Six tickets earns the 10% discount, giving 1166.40.</li><li>Main reads three inputs for choice 3: Id, then Number of Tickets, then Seat Type.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a8">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a8" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c8_0">Concert.cs</button><button class="tab active" data-target="c8_1">Program.cs</button></div>
+    <div class="pane" id="c8_0"><div class="codebar"><span>Q08_SmartStage/Concert.cs</span><button class="copy" data-copy="c8_0-code">Copy</button></div><pre class="code"><code id="c8_0-code" class="cs">namespace Q08_SmartStage
+{
+    public class Concert
+    {
+        public int ConcertId { get; set; }
+        public string ArtistName { get; set; }
+        public string City { get; set; }
+        public int SeatsAvailable { get; set; }
+        public int TicketPrice { get; set; }
+    }
+}
+</code></pre></div><div class="pane active" id="c8_1"><div class="codebar"><span>Q08_SmartStage/Program.cs</span><button class="copy" data-copy="c8_1-code">Copy</button></div><pre class="code"><code id="c8_1-code" class="cs">using System;
+using System.Collections.Generic;
+
+namespace Q08_SmartStage
+{
+    public class Program
+    {
+        // Provided in the code template
+        public static List&lt;Concert&gt; ConcertList = new List&lt;Concert&gt;();
+
+        public void AddConcert(int id, string artist, string city, int seats, int price)
+        {
+            Concert concert = new Concert();
+            concert.ConcertId = id;
+            concert.ArtistName = artist;
+            concert.City = city;
+            concert.SeatsAvailable = seats;
+            concert.TicketPrice = price;
+            ConcertList.Add(concert);
+        }
+
+        public List&lt;Concert&gt; GetConcertsByCity(string city)
+        {
+            List&lt;Concert&gt; result = new List&lt;Concert&gt;();
+            foreach (Concert c in ConcertList)
+            {
+                if (c.City == city)
+                    result.Add(c);
+            }
+            return result;
+        }
+
+        public string CalculateBookingAmount(int id, int tickets, string seatType)
+        {
+            Concert found = null;
+            foreach (Concert c in ConcertList)
+            {
+                if (c.ConcertId == id) { found = c; break; }
+            }
+
+            // Check in the SAME order as the question
+            if (found == null) return &quot;Concert not found&quot;;
+            if (tickets &lt;= 0) return &quot;Invalid ticket count&quot;;
+            if (tickets &gt; found.SeatsAvailable) return &quot;Insufficient seats&quot;;
+
+            string type = seatType == null ? &quot;&quot; : seatType.ToLower();
+            string label;
+            double surchargePercent;
+            if (type == &quot;general&quot;) { label = &quot;General Admission&quot;; surchargePercent = 0; }
+            else if (type == &quot;premium&quot;) { label = &quot;Premium Seating&quot;; surchargePercent = 30; }
+            else if (type == &quot;vip&quot;) { label = &quot;VIP Experience&quot;; surchargePercent = 80; }
+            else return &quot;Invalid seat type&quot;;
+
+            double baseAmount = (double)found.TicketPrice * tickets;
+            double amount = baseAmount + (baseAmount * surchargePercent / 100);
+
+            // group discount is applied AFTER the surcharge
+            if (tickets &gt;= 5) amount = amount - (amount * 10 / 100);
+
+            return &quot;Booking: &quot; + label + &quot;, Artist: &quot; + found.ArtistName +
+                   &quot;, Tickets: &quot; + tickets + &quot;, Total Amount: &quot; + amount.ToString(&quot;F2&quot;);
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+
+            while (true)
+            {
+                Console.WriteLine(&quot;1. Add Concert&quot;);
+                Console.WriteLine(&quot;2. List by City&quot;);
+                Console.WriteLine(&quot;3. Calculate Booking Amount&quot;);
+                Console.WriteLine(&quot;4. Exit&quot;);
+                Console.WriteLine(&quot;Enter your choice:&quot;);
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine(&quot;Enter Concert Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Artist Name:&quot;);
+                    string artist = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter City:&quot;);
+                    string city = Console.ReadLine();
+                    Console.WriteLine(&quot;Enter Seats Available:&quot;);
+                    int seats = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Ticket Price:&quot;);
+                    int price = int.Parse(Console.ReadLine());
+
+                    program.AddConcert(id, artist, city, seats, price);
+                    Console.WriteLine(&quot;Concert record added successfully&quot;);
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine(&quot;Enter City:&quot;);
+                    string city = Console.ReadLine();
+                    List&lt;Concert&gt; list = program.GetConcertsByCity(city);
+
+                    if (list.Count == 0)
+                    {
+                        Console.WriteLine(&quot;No concerts found in city &quot; + city);
+                    }
+                    else
+                    {
+                        Console.WriteLine(&quot;ID Artist City Seats Price&quot;);
+                        foreach (Concert c in list)
+                        {
+                            Console.WriteLine(c.ConcertId + &quot; &quot; + c.ArtistName + &quot; &quot; + c.City +
+                                              &quot; &quot; + c.SeatsAvailable + &quot; &quot; + c.TicketPrice);
+                        }
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine(&quot;Enter Concert Id:&quot;);
+                    int id = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Number of Tickets:&quot;);
+                    int tickets = int.Parse(Console.ReadLine());
+                    Console.WriteLine(&quot;Enter Seat Type:&quot;);
+                    string seatType = Console.ReadLine();
+                    Console.WriteLine(program.CalculateBookingAmount(id, tickets, seatType));
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine(&quot;Exiting system. Goodbye!&quot;);
+                    break;
+                }
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q08_SmartStage</code> and type the inputs from <b>Bookings</b>. The last line printed should be:</div>
+      <pre class="console mini">Booking: VIP Experience, Artist: Camille Dubois, Tickets: 6, Total Amount: 1166.40</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q08_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q9">
+  <div class="card-head">
+    <span class="qnum">Q9</span>
+    <h2>Employee Salary Processing</h2>
+    <span class="topic t-exc">Custom Exception</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Calculate an employee's final salary from basic salary, allowance and deduction. Invalid data throws a user-defined exception.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig9">Copy</button></div>
+  <pre class="code sig"><code id="sig9" class="cs">public double CalculateSalary(int employeeId, double basicSalary, double allowance, double deduction)   // in EmployeeSalaryValidator</code></pre>
+  <ul class="rules"><li>employeeId ≤ 0 → throw <code>EmployeeSalaryException("Invalid employee ID")</code>.</li><li>Total Salary = Basic + Allowance.</li><li>basic ≤ 0 or allowance ≤ 0 or deduction &lt; 0 → throw <code>"Invalid salary details"</code>.</li><li>deduction &gt; total salary → throw <code>"Invalid salary details"</code>.</li><li>Otherwise return Total − Deduction. Main prints <code>Final Salary: &lt;value&gt;</code> or <code>Error: &lt;message&gt;</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Employee ID:
+<span class="in">101</span>
+Enter Basic Salary:
+<span class="in">30000</span>
+Enter Allowance:
+<span class="in">5000</span>
+Enter Deduction:
+<span class="in">2000</span>
+Final Salary: 33000</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter Employee ID:
+<span class="in">0</span>
+Enter Basic Salary:
+<span class="in">30000</span>
+Enter Allowance:
+<span class="in">5000</span>
+Enter Deduction:
+<span class="in">2000</span>
+Error: Invalid employee ID</pre></div><div class="sample"><div class="sample-h">Sample 4</div><pre class="console">Enter Employee ID:
+<span class="in">103</span>
+Enter Basic Salary:
+<span class="in">30000</span>
+Enter Allowance:
+<span class="in">5000</span>
+Enter Deduction:
+<span class="in">40000</span>
+Error: Invalid salary details</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Create the exception class</b><div><code>public class EmployeeSalaryException : Exception</code> with a constructor <code>public EmployeeSalaryException(string message) : base(message) { }</code>. The base call stores the text in <code>ex.Message</code>.</div></li><li><b>Throw in rule order</b><div>In <code>CalculateSalary</code>, write each rule as an <code>if</code> that does <code>throw new EmployeeSalaryException("…");</code>. The first rule that fails stops the method.</div></li><li><b>Return on success</b><div>After all the checks pass, calculate the result and return it.</div></li><li><b>try / catch in Main</b><div>Put the input reading and the method call inside <code>try</code>. Use <code>catch (EmployeeSalaryException ex)</code> to print <code>"Error: " + ex.Message</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Print the double directly: <code>"Final Salary: " + finalSalary</code> gives <code>33000</code> (no <code>.00</code>), which matches the sample.</li><li>Only two messages are allowed. Every salary problem uses "Invalid salary details".</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a9">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a9" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c9_0">EmployeeSalaryException.cs</button><button class="tab" data-target="c9_1">EmployeeSalaryValidator.cs</button><button class="tab active" data-target="c9_2">Program.cs</button></div>
+    <div class="pane" id="c9_0"><div class="codebar"><span>Q09_EmployeeSalary/EmployeeSalaryException.cs</span><button class="copy" data-copy="c9_0-code">Copy</button></div><pre class="code"><code id="c9_0-code" class="cs">using System;
+
+namespace Q09_EmployeeSalary
+{
+    // User-defined exception: inherits from Exception
+    public class EmployeeSalaryException : Exception
+    {
+        public EmployeeSalaryException(string message) : base(message)
+        {
+        }
+    }
+}
+</code></pre></div><div class="pane" id="c9_1"><div class="codebar"><span>Q09_EmployeeSalary/EmployeeSalaryValidator.cs</span><button class="copy" data-copy="c9_1-code">Copy</button></div><pre class="code"><code id="c9_1-code" class="cs">namespace Q09_EmployeeSalary
+{
+    public class EmployeeSalaryValidator
+    {
+        public double CalculateSalary(int employeeId, double basicSalary, double allowance, double deduction)
+        {
+            // 1. Employee ID first
+            if (employeeId &lt;= 0)
+                throw new EmployeeSalaryException(&quot;Invalid employee ID&quot;);
+
+            // 2. Total salary
+            double totalSalary = basicSalary + allowance;
+
+            // 3. Basic / allowance / deduction checks
+            if (basicSalary &lt;= 0 || allowance &lt;= 0 || deduction &lt; 0)
+                throw new EmployeeSalaryException(&quot;Invalid salary details&quot;);
+
+            // 4. Deduction cannot be more than total salary
+            if (deduction &gt; totalSalary)
+                throw new EmployeeSalaryException(&quot;Invalid salary details&quot;);
+
+            // 5 &amp; 6. Final salary
+            return totalSalary - deduction;
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c9_2"><div class="codebar"><span>Q09_EmployeeSalary/Program.cs</span><button class="copy" data-copy="c9_2-code">Copy</button></div><pre class="code"><code id="c9_2-code" class="cs">using System;
+
+namespace Q09_EmployeeSalary
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            try
+            {
+                Console.WriteLine(&quot;Enter Employee ID:&quot;);
+                int employeeId = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Basic Salary:&quot;);
+                double basicSalary = double.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Allowance:&quot;);
+                double allowance = double.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Deduction:&quot;);
+                double deduction = double.Parse(Console.ReadLine());
+
+                EmployeeSalaryValidator validator = new EmployeeSalaryValidator();
+                double finalSalary = validator.CalculateSalary(employeeId, basicSalary, allowance, deduction);
+                Console.WriteLine(&quot;Final Salary: &quot; + finalSalary);
+            }
+            catch (EmployeeSalaryException ex)
+            {
+                Console.WriteLine(&quot;Error: &quot; + ex.Message);
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q09_EmployeeSalary</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Final Salary: 33000</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q09_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q10">
+  <div class="card-head">
+    <span class="qnum">Q10</span>
+    <h2>Electricity Bill Payment</h2>
+    <span class="topic t-exc">Custom Exception</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Pay an electricity bill from the available balance. Invalid input throws a user-defined exception.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig10">Copy</button></div>
+  <pre class="code sig"><code id="sig10" class="cs">public string PayElectricityBill(int consumerNumber, double billAmount, double availableBalance)   // in ElectricityBillValidator</code></pre>
+  <ul class="rules"><li>consumerNumber ≤ 0 → throw <code>ElectricityBillException("Invalid consumer number")</code>.</li><li>billAmount ≤ 0 or availableBalance &lt; 0 → throw <code>"Invalid payment details"</code>.</li><li>availableBalance &lt; billAmount → throw <code>"Invalid payment details"</code>.</li><li>Return <code>"Electricity bill payment successful. Remaining Balance: " + remaining</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Consumer Number:
+<span class="in">1001</span>
+Enter Bill Amount:
+<span class="in">2500</span>
+Enter Available Balance:
+<span class="in">5000</span>
+Electricity bill payment successful. Remaining Balance: 2500</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter Consumer Number:
+<span class="in">0</span>
+Enter Bill Amount:
+<span class="in">2500</span>
+Enter Available Balance:
+<span class="in">5000</span>
+Error: Invalid consumer number</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter Consumer Number:
+<span class="in">1004</span>
+Enter Bill Amount:
+<span class="in">6000</span>
+Enter Available Balance:
+<span class="in">4000</span>
+Error: Invalid payment details</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Create the exception class</b><div><code>public class ElectricityBillException : Exception</code> with a constructor <code>public ElectricityBillException(string message) : base(message) { }</code>. The base call stores the text in <code>ex.Message</code>.</div></li><li><b>Throw in rule order</b><div>In <code>PayElectricityBill</code>, write each rule as an <code>if</code> that does <code>throw new ElectricityBillException("…");</code>. The first rule that fails stops the method.</div></li><li><b>Return on success</b><div>After all the checks pass, calculate the result and return it.</div></li><li><b>try / catch in Main</b><div>Put the input reading and the method call inside <code>try</code>. Use <code>catch (ElectricityBillException ex)</code> to print <code>"Error: " + ex.Message</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>A balance of exactly 0 is allowed (only &lt; 0 is invalid), but it will still fail the "balance &lt; bill" check.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a10">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a10" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c10_0">ElectricityBillException.cs</button><button class="tab" data-target="c10_1">ElectricityBillValidator.cs</button><button class="tab active" data-target="c10_2">Program.cs</button></div>
+    <div class="pane" id="c10_0"><div class="codebar"><span>Q10_ElectricityBill/ElectricityBillException.cs</span><button class="copy" data-copy="c10_0-code">Copy</button></div><pre class="code"><code id="c10_0-code" class="cs">using System;
+
+namespace Q10_ElectricityBill
+{
+    public class ElectricityBillException : Exception
+    {
+        public ElectricityBillException(string message) : base(message)
+        {
+        }
+    }
+}
+</code></pre></div><div class="pane" id="c10_1"><div class="codebar"><span>Q10_ElectricityBill/ElectricityBillValidator.cs</span><button class="copy" data-copy="c10_1-code">Copy</button></div><pre class="code"><code id="c10_1-code" class="cs">namespace Q10_ElectricityBill
+{
+    public class ElectricityBillValidator
+    {
+        public string PayElectricityBill(int consumerNumber, double billAmount, double availableBalance)
+        {
+            // 1. Consumer number
+            if (consumerNumber &lt;= 0)
+                throw new ElectricityBillException(&quot;Invalid consumer number&quot;);
+
+            // 2. Bill amount / balance values
+            if (billAmount &lt;= 0 || availableBalance &lt; 0)
+                throw new ElectricityBillException(&quot;Invalid payment details&quot;);
+
+            // 3. Enough balance?
+            if (availableBalance &lt; billAmount)
+                throw new ElectricityBillException(&quot;Invalid payment details&quot;);
+
+            // 4-6. Success
+            double remainingBalance = availableBalance - billAmount;
+            return &quot;Electricity bill payment successful. Remaining Balance: &quot; + remainingBalance;
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c10_2"><div class="codebar"><span>Q10_ElectricityBill/Program.cs</span><button class="copy" data-copy="c10_2-code">Copy</button></div><pre class="code"><code id="c10_2-code" class="cs">using System;
+
+namespace Q10_ElectricityBill
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            try
+            {
+                Console.WriteLine(&quot;Enter Consumer Number:&quot;);
+                int consumerNumber = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Bill Amount:&quot;);
+                double billAmount = double.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Available Balance:&quot;);
+                double availableBalance = double.Parse(Console.ReadLine());
+
+                ElectricityBillValidator validator = new ElectricityBillValidator();
+                Console.WriteLine(validator.PayElectricityBill(consumerNumber, billAmount, availableBalance));
+            }
+            catch (ElectricityBillException ex)
+            {
+                Console.WriteLine(&quot;Error: &quot; + ex.Message);
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q10_ElectricityBill</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Electricity bill payment successful. Remaining Balance: 2500</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q10_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q11">
+  <div class="card-head">
+    <span class="qnum">Q11</span>
+    <h2>Smart Parking Slot Reservation</h2>
+    <span class="topic t-exc">Custom Exception</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Reserve a parking slot for the requested hours from the available hours. Invalid input throws a user-defined exception.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig11">Copy</button></div>
+  <pre class="code sig"><code id="sig11" class="cs">public string ReserveParkingSlot(int slotNumber, int requestedHours, int availableHours)   // in ParkingReservationValidator</code></pre>
+  <ul class="rules"><li>slotNumber ≤ 0 → throw <code>ParkingReservationException("Invalid parking slot number")</code>.</li><li>requestedHours ≤ 0 or availableHours &lt; 0 → throw <code>"Invalid parking reservation details"</code>.</li><li>availableHours &lt; requestedHours → throw <code>"Invalid parking reservation details"</code>.</li><li>Return <code>"Parking slot reserved successfully. Remaining Hours: " + remaining</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Parking Slot Number:
+<span class="in">12</span>
+Enter Requested Parking Hours:
+<span class="in">3</span>
+Enter Available Parking Hours:
+<span class="in">8</span>
+Parking slot reserved successfully. Remaining Hours: 5</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter Parking Slot Number:
+<span class="in">0</span>
+Enter Requested Parking Hours:
+<span class="in">3</span>
+Enter Available Parking Hours:
+<span class="in">8</span>
+Error: Invalid parking slot number</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter Parking Slot Number:
+<span class="in">21</span>
+Enter Requested Parking Hours:
+<span class="in">7</span>
+Enter Available Parking Hours:
+<span class="in">4</span>
+Error: Invalid parking reservation details</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Create the exception class</b><div><code>public class ParkingReservationException : Exception</code> with a constructor <code>public ParkingReservationException(string message) : base(message) { }</code>. The base call stores the text in <code>ex.Message</code>.</div></li><li><b>Throw in rule order</b><div>In <code>ReserveParkingSlot</code>, write each rule as an <code>if</code> that does <code>throw new ParkingReservationException("…");</code>. The first rule that fails stops the method.</div></li><li><b>Return on success</b><div>After all the checks pass, calculate the result and return it.</div></li><li><b>try / catch in Main</b><div>Put the input reading and the method call inside <code>try</code>. Use <code>catch (ParkingReservationException ex)</code> to print <code>"Error: " + ex.Message</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>This one has the same shape as Q10. Once one exception question works, the others are mostly copy-and-rename.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a11">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a11" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c11_0">ParkingReservationException.cs</button><button class="tab" data-target="c11_1">ParkingReservationValidator.cs</button><button class="tab active" data-target="c11_2">Program.cs</button></div>
+    <div class="pane" id="c11_0"><div class="codebar"><span>Q11_ParkingReservation/ParkingReservationException.cs</span><button class="copy" data-copy="c11_0-code">Copy</button></div><pre class="code"><code id="c11_0-code" class="cs">using System;
+
+namespace Q11_ParkingReservation
+{
+    public class ParkingReservationException : Exception
+    {
+        public ParkingReservationException(string message) : base(message)
+        {
+        }
+    }
+}
+</code></pre></div><div class="pane" id="c11_1"><div class="codebar"><span>Q11_ParkingReservation/ParkingReservationValidator.cs</span><button class="copy" data-copy="c11_1-code">Copy</button></div><pre class="code"><code id="c11_1-code" class="cs">namespace Q11_ParkingReservation
+{
+    public class ParkingReservationValidator
+    {
+        public string ReserveParkingSlot(int slotNumber, int requestedHours, int availableHours)
+        {
+            // 1. Slot number
+            if (slotNumber &lt;= 0)
+                throw new ParkingReservationException(&quot;Invalid parking slot number&quot;);
+
+            // 2. Hours values
+            if (requestedHours &lt;= 0 || availableHours &lt; 0)
+                throw new ParkingReservationException(&quot;Invalid parking reservation details&quot;);
+
+            // 3. Enough hours?
+            if (availableHours &lt; requestedHours)
+                throw new ParkingReservationException(&quot;Invalid parking reservation details&quot;);
+
+            // 4-6. Success
+            int remainingHours = availableHours - requestedHours;
+            return &quot;Parking slot reserved successfully. Remaining Hours: &quot; + remainingHours;
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c11_2"><div class="codebar"><span>Q11_ParkingReservation/Program.cs</span><button class="copy" data-copy="c11_2-code">Copy</button></div><pre class="code"><code id="c11_2-code" class="cs">using System;
+
+namespace Q11_ParkingReservation
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            try
+            {
+                Console.WriteLine(&quot;Enter Parking Slot Number:&quot;);
+                int slotNumber = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Requested Parking Hours:&quot;);
+                int requestedHours = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Available Parking Hours:&quot;);
+                int availableHours = int.Parse(Console.ReadLine());
+
+                ParkingReservationValidator validator = new ParkingReservationValidator();
+                Console.WriteLine(validator.ReserveParkingSlot(slotNumber, requestedHours, availableHours));
+            }
+            catch (ParkingReservationException ex)
+            {
+                Console.WriteLine(&quot;Error: &quot; + ex.Message);
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q11_ParkingReservation</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Parking slot reserved successfully. Remaining Hours: 5</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q11_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q12">
+  <div class="card-head">
+    <span class="qnum">Q12</span>
+    <h2>Hospital Medicine Stock Management</h2>
+    <span class="topic t-exc">Custom Exception</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Dispense medicine from the available stock. Invalid input throws a user-defined exception.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig12">Copy</button></div>
+  <pre class="code sig"><code id="sig12" class="cs">public string DispenseMedicine(int medicineId, int availableStock, int requestedQuantity)   // in MedicineStockValidator</code></pre>
+  <ul class="rules"><li>medicineId ≤ 0 → throw <code>MedicineStockException("Invalid medicine ID")</code>.</li><li>availableStock &lt; 0 or requestedQuantity ≤ 0 → throw <code>"Invalid medicine stock details"</code>.</li><li>requestedQuantity &gt; availableStock → throw <code>"Invalid medicine stock details"</code>.</li><li>Return <code>"Medicine dispensed successfully. Remaining Stock: " + remaining</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Medicine ID:
+<span class="in">501</span>
+Enter Available Stock:
+<span class="in">100</span>
+Enter Requested Quantity:
+<span class="in">20</span>
+Medicine dispensed successfully. Remaining Stock: 80</pre></div><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter Medicine ID:
+<span class="in">-5</span>
+Enter Available Stock:
+<span class="in">100</span>
+Enter Requested Quantity:
+<span class="in">20</span>
+Error: Invalid medicine ID</pre></div><div class="sample"><div class="sample-h">Sample 4</div><pre class="console">Enter Medicine ID:
+<span class="in">501</span>
+Enter Available Stock:
+<span class="in">10</span>
+Enter Requested Quantity:
+<span class="in">20</span>
+Error: Invalid medicine stock details</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Create the exception class</b><div><code>public class MedicineStockException : Exception</code> with a constructor <code>public MedicineStockException(string message) : base(message) { }</code>. The base call stores the text in <code>ex.Message</code>.</div></li><li><b>Throw in rule order</b><div>In <code>DispenseMedicine</code>, write each rule as an <code>if</code> that does <code>throw new MedicineStockException("…");</code>. The first rule that fails stops the method.</div></li><li><b>Return on success</b><div>After all the checks pass, calculate the result and return it.</div></li><li><b>try / catch in Main</b><div>Put the input reading and the method call inside <code>try</code>. Use <code>catch (MedicineStockException ex)</code> to print <code>"Error: " + ex.Message</code>.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Watch the capitals: the prompt is <code>Enter Medicine ID:</code> (capital ID), unlike Q6's <code>Enter Medicine Id:</code>.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a12">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a12" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c12_0">MedicineStockException.cs</button><button class="tab" data-target="c12_1">MedicineStockValidator.cs</button><button class="tab active" data-target="c12_2">Program.cs</button></div>
+    <div class="pane" id="c12_0"><div class="codebar"><span>Q12_MedicineStock/MedicineStockException.cs</span><button class="copy" data-copy="c12_0-code">Copy</button></div><pre class="code"><code id="c12_0-code" class="cs">using System;
+
+namespace Q12_MedicineStock
+{
+    public class MedicineStockException : Exception
+    {
+        public MedicineStockException(string message) : base(message)
+        {
+        }
+    }
+}
+</code></pre></div><div class="pane" id="c12_1"><div class="codebar"><span>Q12_MedicineStock/MedicineStockValidator.cs</span><button class="copy" data-copy="c12_1-code">Copy</button></div><pre class="code"><code id="c12_1-code" class="cs">namespace Q12_MedicineStock
+{
+    public class MedicineStockValidator
+    {
+        public string DispenseMedicine(int medicineId, int availableStock, int requestedQuantity)
+        {
+            // 1. Medicine ID
+            if (medicineId &lt;= 0)
+                throw new MedicineStockException(&quot;Invalid medicine ID&quot;);
+
+            // 2. Stock / quantity values
+            if (availableStock &lt; 0 || requestedQuantity &lt;= 0)
+                throw new MedicineStockException(&quot;Invalid medicine stock details&quot;);
+
+            // 3. Enough stock?
+            if (requestedQuantity &gt; availableStock)
+                throw new MedicineStockException(&quot;Invalid medicine stock details&quot;);
+
+            // 4-6. Success
+            int remainingStock = availableStock - requestedQuantity;
+            return &quot;Medicine dispensed successfully. Remaining Stock: &quot; + remainingStock;
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c12_2"><div class="codebar"><span>Q12_MedicineStock/Program.cs</span><button class="copy" data-copy="c12_2-code">Copy</button></div><pre class="code"><code id="c12_2-code" class="cs">using System;
+
+namespace Q12_MedicineStock
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            try
+            {
+                Console.WriteLine(&quot;Enter Medicine ID:&quot;);
+                int medicineId = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Available Stock:&quot;);
+                int availableStock = int.Parse(Console.ReadLine());
+                Console.WriteLine(&quot;Enter Requested Quantity:&quot;);
+                int requestedQuantity = int.Parse(Console.ReadLine());
+
+                MedicineStockValidator validator = new MedicineStockValidator();
+                Console.WriteLine(validator.DispenseMedicine(medicineId, availableStock, requestedQuantity));
+            }
+            catch (MedicineStockException ex)
+            {
+                Console.WriteLine(&quot;Error: &quot; + ex.Message);
+            }
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q12_MedicineStock</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Medicine dispensed successfully. Remaining Stock: 80</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q12_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q13">
+  <div class="card-head">
+    <span class="qnum">Q13</span>
+    <h2>Smart Parking Management (2D Array)</h2>
+    <span class="topic t-arr">2D Array</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Track parking slots across several floors in an <code>int[,]</code> (0 = available, 1 = occupied) and report counts per floor and overall.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig13">Copy</button></div>
+  <pre class="code sig"><code id="sig13" class="cs">public string EvaluateParkingAvailability(int[,] parkingSlots, int floorCount, int slotsPerFloor)   // in ParkingManagementValidator</code></pre>
+  <ul class="rules"><li>Array not null; dimensions must match floorCount × slotsPerFloor; each value must be 0 or 1. Any failure → <code>"Invalid Input"</code>.</li><li>For each floor: available slots (0s) and occupied slots (1s). Then the overall totals.</li><li>At least one available → <code>Parking Available</code>; none → <code>Parking Full</code>.</li><li>Main: floors and slots per floor must be &gt; 0, otherwise print <code>Invalid Input</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Number of Floors:
+<span class="in">2</span>
+Enter Number of Parking Slots per Floor:
+<span class="in">5</span>
+Enter Parking Status for Floor 1:
+<span class="in">0</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">0</span>
+<span class="in">1</span>
+Enter Parking Status for Floor 2:
+<span class="in">1</span>
+<span class="in">0</span>
+<span class="in">0</span>
+<span class="in">1</span>
+<span class="in">0</span>
+Floor 1:
+Available Slots: 2
+Occupied Slots: 3
+Floor 2:
+Available Slots: 3
+Occupied Slots: 2
+Overall Available Slots: 5
+Overall Occupied Slots: 5
+Parking Status: Parking Available</pre></div><div class="sample"><div class="sample-h">Sample 3</div><pre class="console">Enter Number of Floors:
+<span class="in">2</span>
+Enter Number of Parking Slots per Floor:
+<span class="in">3</span>
+Enter Parking Status for Floor 1:
+<span class="in">0</span>
+<span class="in">1</span>
+<span class="in">2</span>
+Enter Parking Status for Floor 2:
+<span class="in">0</span>
+<span class="in">1</span>
+<span class="in">1</span>
+Invalid Input</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter Number of Floors:
+<span class="in">0</span>
+Enter Number of Parking Slots per Floor:
+<span class="in">3</span>
+Invalid Input</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate inside the method</b><div>Return <code>"Invalid Input"</code> when: the array is <code>null</code>; either count is ≤ 0; <code>arr.GetLength(0) != floorCount</code> or <code>arr.GetLength(1) != slotsPerFloor</code>; or any value is outside the allowed range.</div></li><li><b>Nested loop to count</b><div>The outer loop goes over rows, the inner loop over columns. Count 0s (available) and 1s (occupied) per row, and add them to the overall totals.</div></li><li><b>Build the output as lines</b><div>Add each line to a <code>List&lt;string&gt;</code>, then <code>return string.Join("\n", lines);</code>. That avoids a stray blank line at the end.</div></li><li><b>Main reads, then calls</b><div>Read both counts. If either is ≤ 0, print <code>Invalid Input</code> and <code>return;</code>. Otherwise create <code>new int[rows, cols]</code>, fill it row by row (print the "Enter … for X i:" prompt once per row), call the method and print the result.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>In the question the result format shows bullets. Those are Word formatting only: the sample output has <b>no</b> bullets or dashes.</li><li>Sample 3 contains the value 2. Main still reads every value; the <b>method</b> rejects it.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a13">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a13" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c13_0">ParkingManagementValidator.cs</button><button class="tab active" data-target="c13_1">Program.cs</button></div>
+    <div class="pane" id="c13_0"><div class="codebar"><span>Q13_ParkingManagement/ParkingManagementValidator.cs</span><button class="copy" data-copy="c13_0-code">Copy</button></div><pre class="code"><code id="c13_0-code" class="cs">using System.Collections.Generic;
+
+namespace Q13_ParkingManagement
+{
+    public class ParkingManagementValidator
+    {
+        public string EvaluateParkingAvailability(int[,] parkingSlots, int floorCount, int slotsPerFloor)
+        {
+            // ---- Validation ----
+            if (parkingSlots == null) return &quot;Invalid Input&quot;;
+            if (floorCount &lt;= 0 || slotsPerFloor &lt;= 0) return &quot;Invalid Input&quot;;
+            if (parkingSlots.GetLength(0) != floorCount || parkingSlots.GetLength(1) != slotsPerFloor)
+                return &quot;Invalid Input&quot;;
+
+            for (int f = 0; f &lt; floorCount; f++)
+                for (int s = 0; s &lt; slotsPerFloor; s++)
+                    if (parkingSlots[f, s] != 0 &amp;&amp; parkingSlots[f, s] != 1)
+                        return &quot;Invalid Input&quot;;
+
+            // ---- Counting ----
+            List&lt;string&gt; lines = new List&lt;string&gt;();
+            int totalAvailable = 0, totalOccupied = 0;
+
+            for (int f = 0; f &lt; floorCount; f++)
+            {
+                int available = 0, occupied = 0;
+                for (int s = 0; s &lt; slotsPerFloor; s++)
+                {
+                    if (parkingSlots[f, s] == 0) available++;
+                    else occupied++;
+                }
+                totalAvailable += available;
+                totalOccupied += occupied;
+
+                lines.Add(&quot;Floor &quot; + (f + 1) + &quot;:&quot;);
+                lines.Add(&quot;Available Slots: &quot; + available);
+                lines.Add(&quot;Occupied Slots: &quot; + occupied);
+            }
+
+            lines.Add(&quot;Overall Available Slots: &quot; + totalAvailable);
+            lines.Add(&quot;Overall Occupied Slots: &quot; + totalOccupied);
+            lines.Add(&quot;Parking Status: &quot; + (totalAvailable &gt; 0 ? &quot;Parking Available&quot; : &quot;Parking Full&quot;));
+
+            return string.Join(&quot;\n&quot;, lines);
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c13_1"><div class="codebar"><span>Q13_ParkingManagement/Program.cs</span><button class="copy" data-copy="c13_1-code">Copy</button></div><pre class="code"><code id="c13_1-code" class="cs">using System;
+
+namespace Q13_ParkingManagement
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine(&quot;Enter Number of Floors:&quot;);
+            int floorCount = int.Parse(Console.ReadLine());
+            Console.WriteLine(&quot;Enter Number of Parking Slots per Floor:&quot;);
+            int slotsPerFloor = int.Parse(Console.ReadLine());
+
+            if (floorCount &lt;= 0 || slotsPerFloor &lt;= 0)
+            {
+                Console.WriteLine(&quot;Invalid Input&quot;);
+                return;   // ends Main - do NOT use Environment.Exit()
+            }
+
+            int[,] parkingSlots = new int[floorCount, slotsPerFloor];
+            for (int f = 0; f &lt; floorCount; f++)
+            {
+                Console.WriteLine(&quot;Enter Parking Status for Floor &quot; + (f + 1) + &quot;:&quot;);
+                for (int s = 0; s &lt; slotsPerFloor; s++)
+                {
+                    parkingSlots[f, s] = int.Parse(Console.ReadLine());
+                }
+            }
+
+            ParkingManagementValidator validator = new ParkingManagementValidator();
+            Console.WriteLine(validator.EvaluateParkingAvailability(parkingSlots, floorCount, slotsPerFloor));
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q13_ParkingManagement</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Parking Status: Parking Available</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q13_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q14">
+  <div class="card-head">
+    <span class="qnum">Q14</span>
+    <h2>Student Marks Evaluation (2D Array)</h2>
+    <span class="topic t-arr">2D Array</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Store marks for several students and subjects in an <code>int[,]</code>, total each student and decide Pass/Fail.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig14">Copy</button></div>
+  <pre class="code sig"><code id="sig14" class="cs">public string EvaluateStudentMarks(int[,] marks, int studentCount, int subjectCount)   // in StudentMarksValidator</code></pre>
+  <ul class="rules"><li>Array not null; dimensions must match; each mark must be <b>0–100 inclusive</b>. Any failure → <code>"Invalid Input"</code>.</li><li>Pass only if <b>every</b> subject ≥ 40; any subject below 40 → Fail.</li><li>Output per student: <code>Student i:</code> / <code>Total Marks: X</code> / <code>Result: Pass|Fail</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Number of Students:
+<span class="in">3</span>
+Enter Number of Subjects:
+<span class="in">3</span>
+Enter Marks for Student 1:
+<span class="in">80</span>
+<span class="in">75</span>
+<span class="in">90</span>
+Enter Marks for Student 2:
+<span class="in">60</span>
+<span class="in">35</span>
+<span class="in">70</span>
+Enter Marks for Student 3:
+<span class="in">85</span>
+<span class="in">90</span>
+<span class="in">95</span>
+Student 1:
+Total Marks: 245
+Result: Pass
+Student 2:
+Total Marks: 165
+Result: Fail
+Student 3:
+Total Marks: 270
+Result: Pass</pre></div><div class="sample"><div class="sample-h">Sample 3</div><pre class="console">Enter Number of Students:
+<span class="in">2</span>
+Enter Number of Subjects:
+<span class="in">2</span>
+Enter Marks for Student 1:
+<span class="in">80</span>
+<span class="in">110</span>
+Enter Marks for Student 2:
+<span class="in">67</span>
+<span class="in">89</span>
+Invalid Input</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate inside the method</b><div>Return <code>"Invalid Input"</code> when: the array is <code>null</code>; either count is ≤ 0; <code>arr.GetLength(0) != studentCount</code> or <code>arr.GetLength(1) != subjectCount</code>; or any value is outside the allowed range.</div></li><li><b>Total + pass flag per student</b><div>For each row: <code>int total = 0; bool passed = true;</code>. In the inner loop add each mark, and set <code>passed = false</code> when a mark is <code>&lt; 40</code>.</div></li><li><b>Build the output as lines</b><div>Add each line to a <code>List&lt;string&gt;</code>, then <code>return string.Join("\n", lines);</code>. That avoids a stray blank line at the end.</div></li><li><b>Main reads, then calls</b><div>Read both counts. If either is ≤ 0, print <code>Invalid Input</code> and <code>return;</code>. Otherwise create <code>new int[rows, cols]</code>, fill it row by row (print the "Enter … for X i:" prompt once per row), call the method and print the result.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>40 is a pass: the check is <code>&lt; 40</code>, not <code>&lt;= 40</code> (Sample 4 has 40, 40 → Pass).</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a14">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a14" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c14_0">StudentMarksValidator.cs</button><button class="tab active" data-target="c14_1">Program.cs</button></div>
+    <div class="pane" id="c14_0"><div class="codebar"><span>Q14_StudentMarks/StudentMarksValidator.cs</span><button class="copy" data-copy="c14_0-code">Copy</button></div><pre class="code"><code id="c14_0-code" class="cs">using System.Collections.Generic;
+
+namespace Q14_StudentMarks
+{
+    public class StudentMarksValidator
+    {
+        public string EvaluateStudentMarks(int[,] marks, int studentCount, int subjectCount)
+        {
+            // ---- Validation ----
+            if (marks == null) return &quot;Invalid Input&quot;;
+            if (studentCount &lt;= 0 || subjectCount &lt;= 0) return &quot;Invalid Input&quot;;
+            if (marks.GetLength(0) != studentCount || marks.GetLength(1) != subjectCount)
+                return &quot;Invalid Input&quot;;
+
+            for (int i = 0; i &lt; studentCount; i++)
+                for (int j = 0; j &lt; subjectCount; j++)
+                    if (marks[i, j] &lt; 0 || marks[i, j] &gt; 100)
+                        return &quot;Invalid Input&quot;;
+
+            // ---- Total + Pass/Fail ----
+            List&lt;string&gt; lines = new List&lt;string&gt;();
+            for (int i = 0; i &lt; studentCount; i++)
+            {
+                int total = 0;
+                bool passed = true;
+                for (int j = 0; j &lt; subjectCount; j++)
+                {
+                    total += marks[i, j];
+                    if (marks[i, j] &lt; 40) passed = false;   // below 40 in ANY subject = Fail
+                }
+                lines.Add(&quot;Student &quot; + (i + 1) + &quot;:&quot;);
+                lines.Add(&quot;Total Marks: &quot; + total);
+                lines.Add(&quot;Result: &quot; + (passed ? &quot;Pass&quot; : &quot;Fail&quot;));
+            }
+            return string.Join(&quot;\n&quot;, lines);
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c14_1"><div class="codebar"><span>Q14_StudentMarks/Program.cs</span><button class="copy" data-copy="c14_1-code">Copy</button></div><pre class="code"><code id="c14_1-code" class="cs">using System;
+
+namespace Q14_StudentMarks
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine(&quot;Enter Number of Students:&quot;);
+            int studentCount = int.Parse(Console.ReadLine());
+            Console.WriteLine(&quot;Enter Number of Subjects:&quot;);
+            int subjectCount = int.Parse(Console.ReadLine());
+
+            if (studentCount &lt;= 0 || subjectCount &lt;= 0)
+            {
+                Console.WriteLine(&quot;Invalid Input&quot;);
+                return;
+            }
+
+            int[,] marks = new int[studentCount, subjectCount];
+            for (int i = 0; i &lt; studentCount; i++)
+            {
+                Console.WriteLine(&quot;Enter Marks for Student &quot; + (i + 1) + &quot;:&quot;);
+                for (int j = 0; j &lt; subjectCount; j++)
+                {
+                    marks[i, j] = int.Parse(Console.ReadLine());
+                }
+            }
+
+            StudentMarksValidator validator = new StudentMarksValidator();
+            Console.WriteLine(validator.EvaluateStudentMarks(marks, studentCount, subjectCount));
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q14_StudentMarks</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Result: Pass</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q14_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q15">
+  <div class="card-head">
+    <span class="qnum">Q15</span>
+    <h2>Employee Attendance (2D Array)</h2>
+    <span class="topic t-arr">2D Array</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Track attendance for employees across working days (1 = present, 0 = absent), then calculate percentages and eligibility.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig15">Copy</button></div>
+  <pre class="code sig"><code id="sig15" class="cs">public string EvaluateEmployeeAttendance(int[,] attendanceRecords, int employeeCount, int workingDays)   // in EmployeeAttendanceValidator</code></pre>
+  <ul class="rules"><li>Array not null; dimensions must match; counts &gt; 0; each value 0 or 1. Any failure → <code>"Invalid Input"</code>.</li><li>Per employee: present days, absent days, <b>integer</b> percentage = present × 100 / workingDays.</li><li>Percentage ≥ 75 → <code>Eligible</code>; &lt; 75 → <code>Not Eligible</code>.</li><li>Finish with <code>Overall Present Records</code> and <code>Overall Absent Records</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 1</div><pre class="console">Enter Number of Employees:
+<span class="in">2</span>
+Enter Number of Working Days:
+<span class="in">5</span>
+Enter Attendance for Employee 1:
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">0</span>
+<span class="in">1</span>
+<span class="in">0</span>
+Enter Attendance for Employee 2:
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">0</span>
+Employee 1:
+Present Days: 3
+Absent Days: 2
+Attendance Percentage: 60%
+Attendance Status: Not Eligible
+Employee 2:
+Present Days: 4
+Absent Days: 1
+Attendance Percentage: 80%
+Attendance Status: Eligible
+Overall Present Records: 7
+Overall Absent Records: 3</pre></div><div class="sample"><div class="sample-h">Sample 5</div><pre class="console">Enter Number of Employees:
+<span class="in">0</span>
+Enter Number of Working Days:
+<span class="in">5</span>
+Invalid Input</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate inside the method</b><div>Return <code>"Invalid Input"</code> when: the array is <code>null</code>; either count is ≤ 0; <code>arr.GetLength(0) != employeeCount</code> or <code>arr.GetLength(1) != workingDays</code>; or any value is outside the allowed range.</div></li><li><b>Nested loop to count</b><div>The outer loop goes over rows, the inner loop over columns. Count 1s (present) and 0s (absent) per row, and add them to the overall totals.</div></li><li><b>Integer percentage</b><div><code>int percentage = (present * 100) / workingDays;</code> Multiply <b>before</b> dividing, otherwise integer division gives 0.</div></li><li><b>Build the output as lines</b><div>Add each line to a <code>List&lt;string&gt;</code>, then <code>return string.Join("\n", lines);</code>. That avoids a stray blank line at the end.</div></li><li><b>Main reads, then calls</b><div>Read both counts. If either is ≤ 0, print <code>Invalid Input</code> and <code>return;</code>. Otherwise create <code>new int[rows, cols]</code>, fill it row by row (print the "Enter … for X i:" prompt once per row), call the method and print the result.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>Exactly 75% is <b>Eligible</b> (≥ 75).</li><li>Here 1 means present. That is the <b>opposite</b> of Q13/Q16, where 1 means occupied.</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a15">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a15" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c15_0">EmployeeAttendanceValidator.cs</button><button class="tab active" data-target="c15_1">Program.cs</button></div>
+    <div class="pane" id="c15_0"><div class="codebar"><span>Q15_EmployeeAttendance/EmployeeAttendanceValidator.cs</span><button class="copy" data-copy="c15_0-code">Copy</button></div><pre class="code"><code id="c15_0-code" class="cs">using System.Collections.Generic;
+
+namespace Q15_EmployeeAttendance
+{
+    public class EmployeeAttendanceValidator
+    {
+        public string EvaluateEmployeeAttendance(int[,] attendanceRecords, int employeeCount, int workingDays)
+        {
+            // ---- Validation ----
+            if (attendanceRecords == null) return &quot;Invalid Input&quot;;
+            if (employeeCount &lt;= 0 || workingDays &lt;= 0) return &quot;Invalid Input&quot;;
+            if (attendanceRecords.GetLength(0) != employeeCount || attendanceRecords.GetLength(1) != workingDays)
+                return &quot;Invalid Input&quot;;
+
+            for (int e = 0; e &lt; employeeCount; e++)
+                for (int d = 0; d &lt; workingDays; d++)
+                    if (attendanceRecords[e, d] != 0 &amp;&amp; attendanceRecords[e, d] != 1)
+                        return &quot;Invalid Input&quot;;
+
+            // ---- Counting ----
+            List&lt;string&gt; lines = new List&lt;string&gt;();
+            int overallPresent = 0, overallAbsent = 0;
+
+            for (int e = 0; e &lt; employeeCount; e++)
+            {
+                int present = 0, absent = 0;
+                for (int d = 0; d &lt; workingDays; d++)
+                {
+                    if (attendanceRecords[e, d] == 1) present++;
+                    else absent++;
+                }
+                overallPresent += present;
+                overallAbsent += absent;
+
+                int percentage = (present * 100) / workingDays;   // integer percentage
+                string status = percentage &gt;= 75 ? &quot;Eligible&quot; : &quot;Not Eligible&quot;;
+
+                lines.Add(&quot;Employee &quot; + (e + 1) + &quot;:&quot;);
+                lines.Add(&quot;Present Days: &quot; + present);
+                lines.Add(&quot;Absent Days: &quot; + absent);
+                lines.Add(&quot;Attendance Percentage: &quot; + percentage + &quot;%&quot;);
+                lines.Add(&quot;Attendance Status: &quot; + status);
+            }
+
+            lines.Add(&quot;Overall Present Records: &quot; + overallPresent);
+            lines.Add(&quot;Overall Absent Records: &quot; + overallAbsent);
+            return string.Join(&quot;\n&quot;, lines);
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c15_1"><div class="codebar"><span>Q15_EmployeeAttendance/Program.cs</span><button class="copy" data-copy="c15_1-code">Copy</button></div><pre class="code"><code id="c15_1-code" class="cs">using System;
+
+namespace Q15_EmployeeAttendance
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine(&quot;Enter Number of Employees:&quot;);
+            int employeeCount = int.Parse(Console.ReadLine());
+            Console.WriteLine(&quot;Enter Number of Working Days:&quot;);
+            int workingDays = int.Parse(Console.ReadLine());
+
+            if (employeeCount &lt;= 0 || workingDays &lt;= 0)
+            {
+                Console.WriteLine(&quot;Invalid Input&quot;);
+                return;
+            }
+
+            int[,] attendanceRecords = new int[employeeCount, workingDays];
+            for (int e = 0; e &lt; employeeCount; e++)
+            {
+                Console.WriteLine(&quot;Enter Attendance for Employee &quot; + (e + 1) + &quot;:&quot;);
+                for (int d = 0; d &lt; workingDays; d++)
+                {
+                    attendanceRecords[e, d] = int.Parse(Console.ReadLine());
+                }
+            }
+
+            EmployeeAttendanceValidator validator = new EmployeeAttendanceValidator();
+            Console.WriteLine(validator.EvaluateEmployeeAttendance(attendanceRecords, employeeCount, workingDays));
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q15_EmployeeAttendance</code> and type the inputs from <b>Sample 1</b>. The last line printed should be:</div>
+      <pre class="console mini">Overall Absent Records: 3</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q15_"</code></div>
+    </div>
+  </div>
+</section>
+<section class="card" id="q16">
+  <div class="card-head">
+    <span class="qnum">Q16</span>
+    <h2>Hospital Bed Allocation (2D Array)</h2>
+    <span class="topic t-arr">2D Array</span>
+  </div>
+
+  <h3><span class="ico">📄</span> Question</h3>
+  <p class="scenario">Track beds across hospital wards in an <code>int[,]</code> (0 = available, 1 = occupied) and report counts per ward and overall.</p>
+  <div class="codebar small"><span>Method(s) to implement</span><button class="copy" data-copy="sig16">Copy</button></div>
+  <pre class="code sig"><code id="sig16" class="cs">public string EvaluateBedAvailability(int[,] hospitalBeds, int wardCount, int bedsPerWard)   // in HospitalBedAllocationValidator</code></pre>
+  <ul class="rules"><li>Array not null; dimensions must match; counts &gt; 0; each value 0 or 1. Any failure → <code>"Invalid Input"</code>.</li><li>Per ward: available beds (0s) and occupied beds (1s). Then the overall totals.</li><li>At least one free bed → <code>Beds Available</code>; none → <code>Hospital Full</code>.</li></ul>
+  <div class="samples-h">Sample input / output <span class="legend"><span class="in">green</span> = what you type</span></div>
+  <div class="samples"><div class="sample"><div class="sample-h">Sample 2</div><pre class="console">Enter Number of Wards:
+<span class="in">3</span>
+Enter Number of Beds per Ward:
+<span class="in">4</span>
+Enter Bed Status for Ward 1:
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+Enter Bed Status for Ward 2:
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+Enter Bed Status for Ward 3:
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+<span class="in">1</span>
+Ward 1:
+Available Beds: 0
+Occupied Beds: 4
+Ward 2:
+Available Beds: 0
+Occupied Beds: 4
+Ward 3:
+Available Beds: 0
+Occupied Beds: 4
+Overall Available Beds: 0
+Overall Occupied Beds: 12
+Hospital Status: Hospital Full</pre></div><div class="sample"><div class="sample-h">Sample 4</div><pre class="console">Enter Number of Wards:
+<span class="in">2</span>
+Enter Number of Beds per Ward:
+<span class="in">2</span>
+Enter Bed Status for Ward 1:
+<span class="in">0</span>
+<span class="in">0</span>
+Enter Bed Status for Ward 2:
+<span class="in">1</span>
+<span class="in">0</span>
+Ward 1:
+Available Beds: 2
+Occupied Beds: 0
+Ward 2:
+Available Beds: 1
+Occupied Beds: 1
+Overall Available Beds: 3
+Overall Occupied Beds: 1
+Hospital Status: Beds Available</pre></div></div>
+
+  <h3><span class="ico">🧭</span> How to solve it</h3>
+  <ol class="steps"><li><b>Validate inside the method</b><div>Return <code>"Invalid Input"</code> when: the array is <code>null</code>; either count is ≤ 0; <code>arr.GetLength(0) != wardCount</code> or <code>arr.GetLength(1) != bedsPerWard</code>; or any value is outside the allowed range.</div></li><li><b>Nested loop to count</b><div>The outer loop goes over rows, the inner loop over columns. Count 0s (available) and 1s (occupied) per row, and add them to the overall totals.</div></li><li><b>Build the output as lines</b><div>Add each line to a <code>List&lt;string&gt;</code>, then <code>return string.Join("\n", lines);</code>. That avoids a stray blank line at the end.</div></li><li><b>Main reads, then calls</b><div>Read both counts. If either is ≤ 0, print <code>Invalid Input</code> and <code>return;</code>. Otherwise create <code>new int[rows, cols]</code>, fill it row by row (print the "Enter … for X i:" prompt once per row), call the method and print the result.</div></li></ol>
+  <div class="callout warn"><div class="callout-h">⚠️ Gotchas</div><ul><li>This is the same program as Q13 with different words: Floor becomes Ward, Slots become Beds, and "Parking Status" becomes "Hospital Status".</li></ul></div>
+
+  <div class="answer-bar">
+    <button class="show-btn" data-answer="a16">👁 Show Answer</button>
+    <span class="hint">Try it yourself first, then compare.</span>
+  </div>
+  <div class="answer" id="a16" hidden>
+    <h3><span class="ico">✅</span> Answer</h3>
+    <div class="tabs"><button class="tab" data-target="c16_0">HospitalBedAllocationValidator.cs</button><button class="tab active" data-target="c16_1">Program.cs</button></div>
+    <div class="pane" id="c16_0"><div class="codebar"><span>Q16_HospitalBeds/HospitalBedAllocationValidator.cs</span><button class="copy" data-copy="c16_0-code">Copy</button></div><pre class="code"><code id="c16_0-code" class="cs">using System.Collections.Generic;
+
+namespace Q16_HospitalBeds
+{
+    public class HospitalBedAllocationValidator
+    {
+        public string EvaluateBedAvailability(int[,] hospitalBeds, int wardCount, int bedsPerWard)
+        {
+            // ---- Validation ----
+            if (hospitalBeds == null) return &quot;Invalid Input&quot;;
+            if (wardCount &lt;= 0 || bedsPerWard &lt;= 0) return &quot;Invalid Input&quot;;
+            if (hospitalBeds.GetLength(0) != wardCount || hospitalBeds.GetLength(1) != bedsPerWard)
+                return &quot;Invalid Input&quot;;
+
+            for (int w = 0; w &lt; wardCount; w++)
+                for (int b = 0; b &lt; bedsPerWard; b++)
+                    if (hospitalBeds[w, b] != 0 &amp;&amp; hospitalBeds[w, b] != 1)
+                        return &quot;Invalid Input&quot;;
+
+            // ---- Counting ----
+            List&lt;string&gt; lines = new List&lt;string&gt;();
+            int totalAvailable = 0, totalOccupied = 0;
+
+            for (int w = 0; w &lt; wardCount; w++)
+            {
+                int available = 0, occupied = 0;
+                for (int b = 0; b &lt; bedsPerWard; b++)
+                {
+                    if (hospitalBeds[w, b] == 0) available++;
+                    else occupied++;
+                }
+                totalAvailable += available;
+                totalOccupied += occupied;
+
+                lines.Add(&quot;Ward &quot; + (w + 1) + &quot;:&quot;);
+                lines.Add(&quot;Available Beds: &quot; + available);
+                lines.Add(&quot;Occupied Beds: &quot; + occupied);
+            }
+
+            lines.Add(&quot;Overall Available Beds: &quot; + totalAvailable);
+            lines.Add(&quot;Overall Occupied Beds: &quot; + totalOccupied);
+            lines.Add(&quot;Hospital Status: &quot; + (totalAvailable &gt; 0 ? &quot;Beds Available&quot; : &quot;Hospital Full&quot;));
+            return string.Join(&quot;\n&quot;, lines);
+        }
+    }
+}
+</code></pre></div><div class="pane active" id="c16_1"><div class="codebar"><span>Q16_HospitalBeds/Program.cs</span><button class="copy" data-copy="c16_1-code">Copy</button></div><pre class="code"><code id="c16_1-code" class="cs">using System;
+
+namespace Q16_HospitalBeds
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Console.WriteLine(&quot;Enter Number of Wards:&quot;);
+            int wardCount = int.Parse(Console.ReadLine());
+            Console.WriteLine(&quot;Enter Number of Beds per Ward:&quot;);
+            int bedsPerWard = int.Parse(Console.ReadLine());
+
+            if (wardCount &lt;= 0 || bedsPerWard &lt;= 0)
+            {
+                Console.WriteLine(&quot;Invalid Input&quot;);
+                return;
+            }
+
+            int[,] hospitalBeds = new int[wardCount, bedsPerWard];
+            for (int w = 0; w &lt; wardCount; w++)
+            {
+                Console.WriteLine(&quot;Enter Bed Status for Ward &quot; + (w + 1) + &quot;:&quot;);
+                for (int b = 0; b &lt; bedsPerWard; b++)
+                {
+                    hospitalBeds[w, b] = int.Parse(Console.ReadLine());
+                }
+            }
+
+            HospitalBedAllocationValidator validator = new HospitalBedAllocationValidator();
+            Console.WriteLine(validator.EvaluateBedAvailability(hospitalBeds, wardCount, bedsPerWard));
+        }
+    }
+}
+</code></pre></div>
+    <div class="callout ok">
+      <div class="callout-h">✔ Success check</div>
+      <div>Run <code>dotnet run --project src/Q16_HospitalBeds</code> and type the inputs from <b>Sample 2</b>. The last line printed should be:</div>
+      <pre class="console mini">Hospital Status: Hospital Full</pre>
+      <div>Unit tests for this question: <code>dotnet test --filter "FullyQualifiedName~Q16_"</code></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<a href="#top" class="toplink">↑ Top</a>
+<script>
+// ---- tiny C# syntax highlighter ----
+(function () {
+  var KW = "using namespace public private protected internal static void class new return if else for foreach while in break continue true false null throw try catch finally base this out ref readonly const var";
+  var TY = "string int double bool char object List Dictionary KeyValuePair Console Exception StringBuilder Array StringComparison";
+  var kw = new Set(KW.split(" ")), ty = new Set(TY.split(" "));
+  var re = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|('(?:\\.|[^'\\])')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+  function escH(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  document.querySelectorAll("code.cs").forEach(function (el) {
+    var src = el.textContent, out = "", last = 0, m;
+    while ((m = re.exec(src)) !== null) {
+      out += escH(src.slice(last, m.index));
+      var t = escH(m[0]);
+      if (m[1]) out += '<span class="cm">' + t + '</span>';
+      else if (m[2] || m[3]) out += '<span class="st">' + t + '</span>';
+      else if (m[4]) out += '<span class="nu">' + t + '</span>';
+      else if (kw.has(m[0])) out += '<span class="kw">' + t + '</span>';
+      else if (ty.has(m[0]) || /Exception$|Validator$/.test(m[0])) out += '<span class="ty">' + t + '</span>';
+      else out += t;
+      last = re.lastIndex;
+    }
+    out += escH(src.slice(last));
+    el.innerHTML = out;
+  });
+})();
+
+// ---- show / hide answer ----
+document.querySelectorAll(".show-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var box = document.getElementById(btn.dataset.answer);
+    var open = box.hasAttribute("hidden");
+    if (open) box.removeAttribute("hidden"); else box.setAttribute("hidden", "");
+    btn.textContent = open ? "🙈 Hide Answer" : "👁 Show Answer";
+    btn.classList.toggle("open", open);
+  });
+});
+
+// ---- file tabs ----
+document.querySelectorAll(".tabs").forEach(function (tabs) {
+  tabs.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var answer = tabs.parentElement;
+      answer.querySelectorAll(".tab").forEach(function (t) { t.classList.remove("active"); });
+      answer.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.target).classList.add("active");
+    });
+  });
+});
+
+// ---- copy buttons ----
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var text = document.getElementById(b.dataset.copy).textContent;
+    function done() { b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+    else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+  });
+});
+</script>
+</body>
+</html>
