@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# Organized Questions — 8 questions</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("csharp-org-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+  /* Design system: Minimalism & Swiss Style (ui-ux-pro-max, "developer documentation"),
+     JetBrains Mono headings + IBM Plex Sans body, slate neutrals, one green accent. */
+  :root {
+    color-scheme: light;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --hover: #EEF2F7;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #475569;
+    --faint: #64748B;
+    --rule: #E2E8F0;
+    --rule-strong: #CBD5E1;
+    --accent: #15803D;
+    --accent-ink: #14532D;
+    --accent-soft: #DCFCE7;
+    --on-accent: #FFFFFF;
+    --ring: #15803D;
+    --red: #B91C1C;
+    --red-soft: #FEE2E2;
+    --amber: #92400E;
+    --amber-line: #D97706;
+    --amber-soft: #FEF3C7;
+    --blue: #1D4ED8;
+    --blue-soft: #DBEAFE;
+    --code-bg: #0F172A;
+    --code-bar: #1E293B;
+    --code-rule: #334155;
+    --code-ink: #E2E8F0;
+    --code-muted: #94A3B8;
+    --code-no: #7D8BA1;
+    --code-in: #86EFAC;
+    --scrim: rgba(15, 23, 42, .45);
+    --shadow: 0 12px 40px rgba(15, 23, 42, .18);
+    --selection: #BBF7D0;
+    --display: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --radius: 8px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #020617;
+    --surface: #0E1223;
+    --surface-2: #161B2E;
+    --hover: #1A2036;
+    --ink: #F8FAFC;
+    --ink-2: #CBD5E1;
+    --muted: #A3B1C6;
+    --faint: #8D9AB0;
+    --rule: #263048;
+    --rule-strong: #3A4762;
+    --accent: #4ADE80;
+    --accent-ink: #A7F3C0;
+    --accent-soft: rgba(74, 222, 128, .13);
+    --on-accent: #052E16;
+    --ring: #4ADE80;
+    --red: #FCA5A5;
+    --red-soft: rgba(248, 113, 113, .15);
+    --amber: #FCD34D;
+    --amber-line: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, .13);
+    --blue: #93C5FD;
+    --blue-soft: rgba(147, 197, 253, .14);
+    --code-bg: #060A16;
+    --code-bar: #0F1526;
+    --code-rule: #263048;
+    --scrim: rgba(0, 0, 0, .62);
+    --shadow: 0 12px 40px rgba(0, 0, 0, .55);
+    --selection: rgba(74, 222, 128, .32);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); -webkit-text-size-adjust: 100%; }
+  code, kbd, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: var(--selection); color: var(--ink); }
+  input, select { caret-color: var(--accent); }
+  * { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
+  button, summary, select, .chip, mark.sq, .index-list a { cursor: pointer; }
+  button, .chip, .btn, .index-list a, .seg button, .toolbar button, details.code > summary, .search, .sel {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, opacity .18s ease;
+  }
+  .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* ---------- Layout ---------- */
+  .shell { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+  main { min-width: 0; padding: 40px clamp(24px, 3.2vw, 56px) 80px; max-width: 1320px; }
+
+  /* ---------- Index sidebar ---------- */
+  .index { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; border-right: 1px solid var(--rule); background: var(--bg); z-index: 30; }
+  .index-top { padding: 20px 18px 14px; display: grid; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand b { font: 700 19px/1.1 var(--display); letter-spacing: -.02em; }
+  .brand b span, .hero h1 .hash { color: var(--accent); }
+  .brand small { display: block; font: 13px/1.3 var(--body); color: var(--muted); margin-top: 2px; }
+  .brand .theme-btn { margin-left: auto; }
+  .theme-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); padding: 0; }
+  .theme-btn:hover { border-color: var(--rule-strong); color: var(--ink); background: var(--hover); }
+  .theme-btn svg { width: 18px; height: 18px; }
+  .theme-btn .sun { display: none; }
+  [data-theme="dark"] .theme-btn .sun { display: block; }
+  [data-theme="dark"] .theme-btn .moon { display: none; }
+  .search { width: 100%; padding: 9px 12px; border: 1px solid var(--rule); border-radius: var(--radius); font: 15px var(--body); background: var(--surface); color: var(--ink); }
+  .search::placeholder { color: var(--faint); }
+  .search:hover, .sel:hover { border-color: var(--rule-strong); }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+  .seg button { border: 0; border-radius: 5px; background: transparent; padding: 5px 2px 4px; font: 600 14px/1.2 var(--body); color: var(--muted); display: grid; justify-items: center; }
+  .seg button small { font: 500 12px/1.3 var(--display); font-variant-numeric: tabular-nums; }
+  .seg button:hover { color: var(--ink); background: var(--hover); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .sel { width: 100%; padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--radius); font: 15px var(--body); background: var(--surface); color: var(--ink); }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
+  .toggle-row label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .toggle-row input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .showing { font: 12.5px var(--display); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .index-list { list-style: none; margin: 0; padding: 6px 10px 12px; overflow-y: auto; flex: 1; border-top: 1px solid var(--rule); }
+  .index-list a { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-size: 14.5px; line-height: 1.3; }
+  .index-list .n { font: 600 12.5px var(--display); color: var(--faint); font-variant-numeric: tabular-nums; }
+  .index-list .t { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-wrap: pretty; }
+  .index-list .m { display: inline-flex; align-items: center; gap: 7px; }
+  .ticks { display: inline-flex; gap: 2px; }
+  .ticks i { width: 3px; height: 11px; border-radius: 1px; background: var(--rule-strong); }
+  .ticks i.on { background: var(--ink-2); }
+  .flag { display: inline-grid; justify-items: center; gap: 1px; min-width: 14px; font: 700 12.5px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .flag svg { width: 13px; height: 4px; overflow: visible; }
+  .flag.err { color: var(--red); }
+  .flag.warn { color: var(--amber); }
+  .index-list a:hover { background: var(--hover); color: var(--ink); }
+  .index-list a[aria-current="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+  .index-list a[aria-current="true"] .n { color: var(--accent); }
+  .index-list a[aria-current="true"] .t { font-weight: 600; }
+  .index-list li.off a { opacity: .5; }
+  .index-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--rule); }
+  .btn { border: 1px solid var(--rule); background: var(--surface); border-radius: var(--radius); padding: 8px 10px; font: 600 14px var(--body); color: var(--ink); white-space: nowrap; }
+  .btn:hover { border-color: var(--rule-strong); background: var(--hover); }
+  .chip { border: 1px solid var(--rule); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 5px 13px; font: 14.5px var(--body); }
+  .chip:hover { border-color: var(--rule-strong); color: var(--ink); }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+  .minibar, .scrim { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px 56px; align-items: start; margin-bottom: 40px; }
+  .hero h1 { font: 800 48px/1.04 var(--display); letter-spacing: -.04em; margin: 0 0 16px; text-wrap: balance; }
+  .hero p.lede { margin: 0 0 18px; color: var(--muted); font-size: 18px; max-width: 62ch; }
+  .facts { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 2px; font: 14.5px/1.6 var(--display); color: var(--ink-2); }
+  .facts b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .facts .sep { color: var(--rule-strong); margin: 0 10px; }
+  .facts .fact { white-space: nowrap; }
+  .legend { border-top: 2px solid var(--ink); padding-top: 14px; font-size: 16px; color: var(--ink-2); }
+  .legend h2 { font: 700 16px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); margin: 0 0 8px; }
+  .legend ul { margin: 0; padding-left: 20px; }
+  .legend li { margin: 6px 0; }
+  .legend b { color: var(--ink); }
+  @media (max-width: 1240px) { .hero { grid-template-columns: minmax(0, 1fr); } .legend { max-width: 80ch; } }
+
+  /* ---------- Phones and narrow windows: index becomes a drawer ---------- */
+  @media (max-width: 1000px) {
+    html { scroll-padding-top: 72px; }
+    .shell { display: block; }
+    main { padding: 24px 20px 60px; }
+    .minibar { display: flex; position: sticky; top: 0; z-index: 25; align-items: center; gap: 12px; padding: 10px 16px; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .minibar .open-index { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); background: var(--surface); border-radius: var(--radius); padding: 0 14px; height: 44px; font: 600 15px var(--body); color: var(--ink); }
+    .minibar .open-index svg { width: 18px; height: 18px; }
+    .minibar .where { min-width: 0; flex: 1; font: 13.5px var(--display); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .minibar .where b { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .minibar .theme-btn { height: 44px; width: 44px; }
+    .index { position: fixed; left: 0; top: 0; width: min(320px, 88vw); transform: translateX(-102%); transition: transform .28s var(--ease), visibility .28s; box-shadow: var(--shadow); visibility: hidden; background: var(--surface); }
+    .index.open { transform: none; visibility: visible; }
+    .index .brand .theme-btn { display: none; }
+    .scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 29; }
+    .scrim.show { display: block; }
+    .index-list a { padding: 10px 8px; font-size: 15.5px; }
+  }
+
+  /* ---------- Difficulty meter ---------- */
+  .lvl { display: inline-flex; align-items: center; gap: 8px; font: 600 14.5px var(--body); color: var(--ink-2); }
+  .lvl .bars { display: inline-flex; gap: 3px; }
+  .lvl .bars i { width: 6px; height: 15px; border-radius: 2px; background: var(--rule-strong); display: block; }
+  .lvl .bars i.on { background: var(--ink); }
+
+  /* ---------- Question card ---------- */
+  article.q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; margin-bottom: 32px; overflow: hidden; overflow: clip; container-type: inline-size; }
+  article.q.hidden { display: none; }
+  .q-head { padding: 22px 32px 18px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; }
+  .q-head h2 { font: 700 28px/1.2 var(--display); letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+  .q-head h2 .qn { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .45em; }
+  .q-head h2 .qn { background: #FDE047; color: #1C1917; padding: 0 .32em; border-radius: 2px; }
+  table.spec td.prop { font-family: var(--mono); font-size: 14.5px; font-weight: 600; }
+  .q-head h2 small { display: block; font: 500 16.5px/1.4 var(--body); letter-spacing: 0; color: var(--muted); margin-top: 4px; }
+  .q-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .badge { font: 600 13.5px/1.3 var(--body); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+  .badge.issues { background: var(--amber-soft); color: var(--amber); }
+  .badge.clean { background: var(--accent-soft); color: var(--accent-ink); }
+  .q-body { padding: 6px 32px 28px; }
+  .q-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; align-items: start; }
+  .q-main, .q-side { min-width: 0; }
+  .q-side .samples { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  @container (min-width: 960px) {
+    .q-cols { grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); }
+    .q-side .samples, .q-side .samples.wide { grid-template-columns: minmax(0, 1fr); }
+    .q-side.stick { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; scrollbar-gutter: stable; }
+    .q-side.stick > h3:first-child { margin-top: 26px; }
+  }
+  .q-body h3 { font: 700 12.5px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 28px 0 12px; }
+  .q-body p { margin: 0 0 12px; }
+  .q-body ul, .q-body ol { margin: 0 0 12px; padding-left: 24px; }
+  .q-body li { margin: 5px 0; }
+  .q-body code, .hero code { background: var(--surface-2); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; font-size: .86em; color: var(--ink); overflow-wrap: anywhere; }
+  .table-scroll { overflow-x: auto; margin: 4px 0 14px; border: 1px solid var(--rule); border-radius: var(--radius); }
+  table.spec { border-collapse: collapse; width: 100%; font-size: 16px; }
+  .table-scroll > table.spec { margin: 0; }
+  table.spec th, table.spec td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--rule); }
+  table.spec tr:last-child td { border-bottom: 0; }
+  table.spec th { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+  table.spec td + td, table.spec th + th { border-left: 1px solid var(--rule); }
+  table.spec td[rowspan] { border-bottom: 0; }
+  table.spec td:first-child { white-space: nowrap; }
+  table.spec td.sig { font-family: var(--mono); font-size: 14.5px; white-space: normal; width: 36%; min-width: 220px; color: var(--ink); overflow-wrap: break-word; }
+  table.spec:has(td.sig) { min-width: 36rem; }
+  table.spec td.lbl { width: 1%; white-space: nowrap; }
+  table.spec.grouped tr:nth-last-child(n+3) td[rowspan] { border-bottom: 1px solid var(--rule); }
+  table.spec.grouped td[rowspan] { vertical-align: middle; }
+  table.spec td ul, table.spec td ol { margin: 6px 0 0; }
+  table.spec table.spec { border: 1px solid var(--rule); margin-top: 8px; }
+  .cautions { font-size: 15px; color: var(--muted); border-top: 1px solid var(--rule); padding: 10px 0 0; margin-top: 16px !important; }
+  .cautions b { color: var(--ink-2); }
+  .q-foot { border-top: 1px solid var(--rule); background: var(--surface-2); padding: 14px 32px; display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+  .q-foot .label { font: 700 12px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+
+  /* ---------- Squiggles (issues in the question text) ---------- */
+  mark.sq { background: none; color: inherit; text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 3px; padding: 0 1px; border-radius: 2px; }
+  mark.sq.err { text-decoration-color: var(--red); background: var(--red-soft); }
+  mark.sq.warn { text-decoration-color: var(--amber-line); background: var(--amber-soft); }
+  mark.sq sup { font: 700 10px var(--mono); margin-left: 2px; }
+  mark.sq.err sup { color: var(--red); }
+  mark.sq.warn sup { color: var(--amber); }
+
+  /* ---------- Errata ---------- */
+  .errata { margin-top: 28px; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  .errata h3 { margin: 0 !important; padding: 13px 18px; background: var(--surface-2); border-bottom: 1px solid var(--rule); color: var(--ink) !important; }
+  .errata ol { list-style: none; margin: 0; padding: 0; }
+  .errata li { padding: 16px 20px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; margin: 0; font-size: 16px; }
+  .errata li > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 32px; align-items: start; }
+  .errata li > div > p { max-width: 75ch; }
+  @container (min-width: 860px) {
+    .errata li > div:has(> .pdf) { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); }
+    .errata li > div:has(> .pdf) > p { max-width: none; }
+    .errata li > div > .pdf { margin: 0; }
+  }
+  .errata li:last-child { border-bottom: 0; }
+  .errata li.flash { animation: flash 1.4s ease-out; }
+  @keyframes flash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
+  .errata .num { font: 700 12px var(--mono); width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; }
+  .errata li.err .num { background: var(--red-soft); color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+  .errata li.warn .num { background: var(--amber-soft); color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber-line); }
+  .errata .kind { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; margin-right: 8px; }
+  .errata li.err .kind { color: var(--red); }
+  .errata li.warn .kind { color: var(--amber); }
+  .errata p { margin: 0 0 4px !important; }
+  .errata .pdf { display: block; margin: 8px 0 2px; padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 6px; font: 14px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+  .errata .pdf::before { content: "Document says\A"; white-space: pre; font: 700 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Console samples ---------- */
+  .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .samples.wide { grid-template-columns: minmax(0, 1fr); }
+  .console { background: var(--code-bg); color: var(--code-ink); border: 1px solid var(--code-rule); border-radius: var(--radius); overflow: hidden; font: 14.5px/1.6 var(--mono); min-width: 0; }
+  .console .bar { display: flex; justify-content: space-between; padding: 7px 14px; background: var(--code-bar); border-bottom: 1px solid var(--code-rule); font: 600 11.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--code-muted); }
+  .console .lines { padding: 12px 16px 14px; overflow-x: auto; white-space: pre; }
+  .samples.wide .console .lines { max-height: 560px; overflow: auto; }
+  .console .lines > span { display: block; min-height: 1.6em; }
+  .console .in { color: var(--code-in); }
+  .console .in::before { content: "> "; color: var(--code-no); }
+  .console .ii { color: var(--code-in); }
+  .console .in.blank { color: var(--code-muted); font-style: italic; }
+  .console .lines > .note { display: flex; gap: 8px; white-space: pre-wrap; margin: 6px -16px; padding: 6px 16px; background: rgba(251, 191, 36, .12); color: #FCD34D; font-size: 13.5px; }
+  .console .note::before { content: ""; flex: none; width: 15px; height: 15px; margin-top: 3px; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat; }
+  figure.sample { margin: 0; display: grid; align-content: start; gap: 8px; min-width: 0; }
+  figure.sample figcaption { font-size: 15px; line-height: 1.55; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 10px 14px; }
+  figure.sample figcaption b { color: var(--ink); }
+  figure.sample figcaption ul { margin: 4px 0 0; padding-left: 18px; }
+  figure.sample figcaption li { margin: 4px 0; }
+  .console .lines > .sub { display: block; margin: 10px -16px 8px; padding: 5px 16px; background: var(--code-bar); border-top: 1px solid var(--code-rule); border-bottom: 1px solid var(--code-rule); font: 600 11.5px/1.6 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--code-muted); }
+  table.spec td .steps-lead { margin: 10px 0 0; }
+  table.spec td ol.steps { margin: 6px 0 10px; padding-left: 22px; }
+  table.spec td ol.steps > li { margin: 8px 0; }
+  table.spec td ol.steps > li::marker { font: 600 13px var(--display); color: var(--muted); }
+  table.spec td ol.steps ul { margin: 4px 0 0; padding-left: 20px; }
+  .site-foot a { color: var(--accent-ink); }
+  .q-body code.ws { white-space: pre; }
+  .io-legend { font-size: 14.5px; color: var(--muted); margin: 0 0 10px !important; }
+  .io-legend .k { color: var(--accent); font-family: var(--mono); }
+
+  /* ---------- Code dropdown ---------- */
+  details.code { margin-top: 22px; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow: hidden; }
+  details.code > summary { list-style: none; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font: 600 16.5px var(--body); background: var(--surface-2); color: var(--ink); user-select: none; }
+  details.code > summary:hover { background: var(--hover); }
+  details.code > summary::-webkit-details-marker { display: none; }
+  details.code > summary .chev { width: 18px; height: 18px; flex: none; color: var(--accent); transition: transform .2s var(--ease); }
+  details.code[open] > summary .chev { transform: rotate(90deg); }
+  details.code[open] > summary { border-bottom: 1px solid var(--code-rule); }
+  details.code > summary .files { font-weight: 400; color: var(--muted); font-size: 15px; }
+  details.code > summary .badge { margin-left: auto; }
+  .badge.fixed { background: var(--accent-soft); color: var(--accent-ink); }
+  .badge.added { background: var(--blue-soft); color: var(--blue); }
+  .badge.simple { background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+  .code-note code { background: rgba(148, 163, 184, .16); border-color: var(--code-rule); color: var(--code-ink); }
+  .codebox { background: var(--code-bg); }
+  .code-note { background: var(--code-bar); color: var(--code-ink); font-size: 15px; padding: 11px 18px; border-bottom: 1px solid var(--code-rule); }
+  .code-note b { color: #FFFFFF; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--code-bar); border-bottom: 1px solid var(--code-rule); }
+  .tabs, .vers { display: flex; gap: 4px; flex-wrap: wrap; }
+  .toolbar button { border: 1px solid transparent; background: transparent; color: var(--code-muted); font: 600 13.5px var(--mono); padding: 6px 12px; border-radius: 6px; }
+  .toolbar button:hover { color: #FFFFFF; background: rgba(148, 163, 184, .14); }
+  .toolbar button[aria-pressed="true"] { background: rgba(148, 163, 184, .2); color: #FFFFFF; border-color: #475569; }
+  .toolbar :focus-visible { outline-color: #4ADE80; }
+  .vers { margin-left: auto; border-left: 1px solid var(--code-rule); padding-left: 8px; }
+  .vers button[data-v="fixed"][aria-pressed="true"] { background: rgba(74, 222, 128, .16); border-color: #22C55E; color: #A7F3C0; }
+  .vers button[data-v="orig"][aria-pressed="true"] { background: rgba(248, 113, 113, .16); border-color: #EF4444; color: #FECACA; }
+  .toolbar .copy { font-family: var(--body); }
+  .vers + .copy, .tabs + .copy { margin-left: auto; }
+  .vers ~ .copy { margin-left: 0; }
+  pre.src code { background: none; border: 0; padding: 0; border-radius: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
+  pre.src { margin: 0; padding: 14px 0 16px; color: var(--code-ink); font: 14.5px/1.65 var(--mono); max-height: 80vh; overflow: auto; tab-size: 4; }
+  pre.src .row { display: block; padding: 0 16px 0 0; min-width: max-content; }
+  pre.src .no { display: inline-block; width: 52px; padding-right: 14px; text-align: right; color: var(--code-no); user-select: none; }
+  pre.src .row.add .no, pre.src .row.rem .no { color: var(--code-muted); }
+  pre.src .row.add { background: rgba(74, 222, 128, .13); box-shadow: inset 3px 0 #22C55E; }
+  pre.src .row.rem { background: rgba(248, 113, 113, .14); box-shadow: inset 3px 0 #EF4444; }
+  .t-kw { color: #C4B5FD; }
+  .t-type { color: #5EEAD4; }
+  .t-str { color: #FDBA74; }
+  .t-num { color: #BEF264; }
+  .t-com { color: #8391A7; font-style: italic; }
+
+  .empty { display: none; background: var(--surface); border: 1px dashed var(--rule-strong); border-radius: 12px; padding: 40px; text-align: center; color: var(--muted); }
+  .empty.show { display: block; }
+  .site-foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 30px; }
+
+  /* Comfortable tap targets on touch screens and phones */
+  @media (pointer: coarse), (max-width: 640px) {
+    .chip, .btn, .toolbar button, .seg button, .theme-btn, .search, .sel { min-height: 44px; }
+    .chip, .toolbar button { display: inline-flex; align-items: center; }
+    details.code > summary { min-height: 52px; }
+    .toggle-row label { min-height: 44px; }
+    .toggle-row input { width: 20px; height: 20px; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16.5px; }
+    main { padding: 18px 14px 60px; }
+    .hero h1 { font-size: 36px; }
+    .q-head { grid-template-columns: minmax(0, 1fr); padding: 18px 18px 14px; }
+    .q-head h2 { font-size: 23px; }
+    .q-meta { justify-content: flex-start; }
+    .q-body { padding: 2px 18px 20px; }
+    .q-foot { padding: 12px 18px; }
+    .errata li { padding: 12px 14px; }
+    .console { font-size: 13.5px; }
+    pre.src { font-size: 13.5px; }
+    pre.src .no { width: 40px; padding-right: 10px; }
+    table.spec th, table.spec td { padding: 9px 10px; }
+    table.spec td:first-child { white-space: normal; }
+  }
+
+  @media print {
+    :root, [data-theme="dark"] { color-scheme: light; --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F1F5F9; --ink: #0F172A; --ink-2: #334155; --muted: #475569; --rule: #CBD5E1; --rule-strong: #94A3B8; }
+    .index, .minibar, .scrim, .theme-btn { display: none !important; }
+    .shell { display: block; }
+    main { padding: 0; max-width: none; }
+    article.q { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="minibar">
+  <button type="button" class="open-index" id="openIndex" aria-controls="index" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    Questions
+  </button>
+  <span class="where" id="where"></span>
+  <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Night mode" title="Night mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+<aside class="index" id="index" aria-label="Questions">
+  <div class="index-top">
+    <div class="brand"><div><b><span>C#</span> Organized</b><small>Capgemini training</small></div><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Night mode" title="Night mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+    <input id="search" class="search" type="search" placeholder="Search questions and code" aria-label="Search questions and code" autocomplete="off">
+    <div class="seg" role="group" aria-label="Filter by difficulty">
+      <button type="button" data-level="all" aria-pressed="true">All<small data-count="all"></small></button>
+      <button type="button" data-level="easy" aria-pressed="false">Easy<small data-count="easy"></small></button>
+      <button type="button" data-level="medium" aria-pressed="false">Medium<small data-count="medium"></small></button>
+      <button type="button" data-level="hard" aria-pressed="false">Hard<small data-count="hard"></small></button>
+    </div>
+    <select id="topicSel" class="sel" aria-label="Filter by topic"><option value="">All topics</option></select>
+    <div class="toggle-row">
+      <span></span>
+      <span class="showing" id="showing" aria-live="polite"></span>
+    </div>
+  </div>
+  <ol class="index-list" id="indexList"></ol>
+  <div class="index-foot">
+    <button type="button" class="btn" id="openAll">Show all code</button>
+    <button type="button" class="btn" id="closeAll">Hide all code</button>
+  </div>
+</aside>
+<main id="main">
+  <header class="hero">
+    <div>
+      <h1><span class="hash">C#</span> Organized Questions</h1>
+      <p class="lede">All 8 questions from the organized C# paper. Each question keeps the wording, the tables and the sample run exactly as the paper prints them. The solution under each question uses classes, lists, dictionaries, loops and <code>if</code> checks. No LINQ.</p>
+      <p class="facts" id="facts"></p>
+    </div>
+    <div class="legend">
+      <h2>How to read this page</h2>
+      <ul>
+        <li>The yellow number is the question number.</li>
+        <li>Each sample box shows the run in order. Green text is what the user types. Lines starting with <code>&gt;</code> are typed on their own line. Everything else is printed by the program.</li>
+        <li>Solution code is hidden. Open <b>Show solution code</b> under a question. Each class is in its own tab, the way the exam template splits the files.</li>
+      </ul>
+    </div>
+  </header>
+
+  <article class="q" id="q1" data-level="medium" data-topics="String Processing|StringBuilder|Multi-line Input">
+    <header class="q-head">
+      <h2><span class="qn">1</span>HTML Text Processor <small>ContentShield Systems</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p>At ContentShield Systems, the content moderation team receives blog articles, user comments, and web content from various external sources. These contents often contain HTML tags such as <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;b&gt;</code>, hyperlinks, inline styling, embedded scripts, and even hidden HTML comments.</p>
+      <p>Before storing this content in the company's secure database or displaying it inside their mobile application, the system must clean the raw HTML input and extract only the readable plain text.</p>
+      <p>During testing, developers noticed that some inputs include:</p>
+      <ul>
+        <li>Nested HTML tags</li>
+        <li>Malicious <code>&lt;script&gt;</code> content</li>
+        <li>Hidden HTML comments</li>
+        <li>Unnecessary formatting tags</li>
+        <li>Extra blank lines and spaces</li>
+      </ul>
+      <p>To solve this problem, the development team builds the "HTML Text Processor" — a program that reads raw HTML input from the user, removes all unwanted tags and scripts, and outputs only clean readable text.</p>
+      <p>The program processes the content exactly as if it were preparing user-generated content for secure publishing.</p>
+      <p>In the class Program, implement the below-given method.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public string RemoveHtml(string input)</td>
+        <td>
+          <p>This method processes raw HTML content and removes all HTML-related elements, returning only the clean text.</p>
+          <p>The method performs the following operations:</p>
+          <ul>
+            <li>Removes complete <code>&lt;script&gt;</code> sections including their content</li>
+            <li>Removes HTML comments (<code>&lt;!-- comment --&gt;</code>)</li>
+            <li>Removes all remaining HTML tags (<code>&lt; &gt;</code>)</li>
+            <li>Removes extra blank lines and spaces</li>
+            <li>Preserves readable text and its structure</li>
+          </ul>
+          <p><b>Parameter:</b></p>
+          <ul><li>input - A string representing raw multi-line HTML content entered by the user.</li></ul>
+          <p><b>Return Value:</b></p>
+          <ul><li>A string containing only the cleaned plain text. If the input contains no readable content after cleaning, return: <code>"No readable content found"</code></li></ul>
+          <p><b>Command Rules</b></p>
+          <ul>
+            <li><code>&lt;script&gt; ... &lt;/script&gt;</code> - Remove completely</li>
+            <li><code>&lt;!-- comment --&gt;</code> - Remove completely</li>
+            <li><code>&lt;anyTag&gt;</code> - Remove tag but keep inner text</li>
+            <li>Extra blank lines → Remove.</li>
+            <li>Extra spaces → Trim</li>
+          </ul>
+          <p><b>For Example 1:</b></p>
+          <pre class="io" data-title="Example 1">&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p&gt;This is &lt;b&gt;important&lt;/b&gt; text.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+== Output
+My Page
+Welcome
+This is important text.</pre>
+          <p class="steps-lead"><b>Explanation:</b></p>
+          <p>1) <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> - Tags removed<br>2) Inner text preserved<br>3) Structure maintained</p>
+        </td></tr>
+      </tbody></table></div>
+      <h3>In the Program class, the Main method,</h3>
+      <ul>
+        <li>Get multi-line HTML input from the user until the user types END (Case-Sensitive).</li>
+        <li>Input ends when the user types END in a new line.</li>
+        <li>Use StringBuilder to efficiently collect all the entered lines, preserving the structure of the content. Once the input process is complete, it converts the accumulated text into a single string and passes it to the RemoveHtml method for processing. Finally print the output</li>
+        <li>Print the output in the format:<br><code>Cleaned Content:</code><br><code>&lt;result&gt;</code></li>
+        <li>Refer to the sample inputs/outputs.</li>
+      </ul>
+      <h3>Note</h3>
+      <ul>
+        <li>Do not edit the existing code template.</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user, and the rest of the text represents the output.</li>
+        <li>Implement the business requirements within the main method. Please do not change the class name.</li>
+        <li>Do not use the <code>Environment.Exit()</code> to terminate the program.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples">
+        <figure class="sample"><pre class="io" data-title="Sample Input 1">Enter HTML content (Type END to finish):
+&gt; &lt;html&gt;
+&gt; &lt;h1&gt;Welcome&lt;/h1&gt;
+&gt; &lt;p&gt;This is &lt;b&gt;important&lt;/b&gt; content.&lt;/p&gt;
+&gt; END
+== Sample Output 1
+Cleaned Content:
+Welcome
+This is important content.</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 2">Enter HTML content (Type END to finish):
+&gt; &lt;div&gt;
+&gt; &lt;script&gt;alert('Hack');&lt;/script&gt;
+&gt; &lt;p&gt;Safe Text&lt;/p&gt;
+&gt; &lt;!-- hidden comment --&gt;
+&gt; &lt;/div&gt;
+&gt; END
+== Sample Output 2
+Cleaned Content:
+Safe Text</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 3">Enter HTML content (Type END to finish):
+&gt; END
+== Sample Output 3
+No readable content found</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 4">Enter HTML content (Type END to finish):
+&gt; &lt;script&gt;alert('Test');&lt;/script&gt;
+&gt; &lt;!-- Nothing here --&gt;
+&gt; END
+== Sample Output 4
+No readable content found</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "Program.cs", "src": "q1-program"}]'></div></details>
+<textarea hidden id="q1-program">
+using System;
+using System.Text;
+
+namespace Q01_ContentShield
+{
+    public class Program
+    {
+        public string RemoveHtml(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return "No readable content found";
+
+            string text = input;
+
+            // 1) Remove every &lt;script&gt; ... &lt;/script&gt; section with its content
+            int start = text.IndexOf("&lt;script", StringComparison.OrdinalIgnoreCase);
+            while (start &gt;= 0)
+            {
+                int end = text.IndexOf("&lt;/script&gt;", start, StringComparison.OrdinalIgnoreCase);
+                if (end &lt; 0)
+                    text = text.Substring(0, start);
+                else
+                    text = text.Remove(start, end + "&lt;/script&gt;".Length - start);
+                start = text.IndexOf("&lt;script", StringComparison.OrdinalIgnoreCase);
+            }
+
+            // 2) Remove every &lt;!-- comment --&gt;
+            start = text.IndexOf("&lt;!--");
+            while (start &gt;= 0)
+            {
+                int end = text.IndexOf("--&gt;", start);
+                if (end &lt; 0)
+                    text = text.Substring(0, start);
+                else
+                    text = text.Remove(start, end + 3 - start);
+                start = text.IndexOf("&lt;!--");
+            }
+
+            // 3) Remove all remaining tags &lt; ... &gt; but keep the text between them
+            StringBuilder noTags = new StringBuilder();
+            bool insideTag = false;
+            foreach (char c in text)
+            {
+                if (c == '&lt;') insideTag = true;
+                else if (c == '&gt;') insideTag = false;
+                else if (!insideTag) noTags.Append(c);
+            }
+
+            // 4) Remove blank lines and extra spaces, keep one line per text line
+            string[] lines = noTags.ToString().Replace("\r", "").Split('\n');
+            StringBuilder result = new StringBuilder();
+            foreach (string raw in lines)
+            {
+                string line = raw.Trim();
+                while (line.Contains("  "))
+                    line = line.Replace("  ", " ");
+                if (line == "") continue;
+
+                if (result.Length &gt; 0) result.Append("\n");
+                result.Append(line);
+            }
+
+            if (result.Length == 0)
+                return "No readable content found";
+            return result.ToString();
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+            StringBuilder content = new StringBuilder();
+
+            Console.WriteLine("Enter HTML content (Type END to finish):");
+            while (true)
+            {
+                string line = Console.ReadLine();
+                if (line == null || line == "END") break;
+                content.AppendLine(line);
+            }
+
+            string output = program.RemoveHtml(content.ToString());
+            if (output == "No readable content found")
+            {
+                Console.WriteLine(output);
+            }
+            else
+            {
+                Console.WriteLine("Cleaned Content:");
+                Console.WriteLine(output);
+            }
+        }
+    }
+}
+</textarea>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q2" data-level="medium" data-topics="String Processing|StringBuilder|Multi-line Input">
+    <header class="q-head">
+      <h2><span class="qn">2</span>System Log Processor <small>DataGuard Analytics</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p>At DataGuard Analytics, the operations team receives system log reports, diagnostic outputs, and application trace files from various external servers. These logs often contain technical markers such as <code>[DEBUG]</code>, <code>[TRACE]</code> system blocks like <code>EXEC_TEST { ... }</code>, inline metadata, hidden internal notes beginning with <code>##</code>, and temporary system markers such as <code>&lt;&lt;START&gt;&gt;</code> and <code>&lt;&lt;END&gt;&gt;</code>.</p>
+      <p>Before storing this content in the company's secure monitoring database or displaying it inside their analytics dashboard, the system must clean the raw log input and extract only meaningful operational messages.</p>
+      <p>During testing, developers noticed that some inputs include:</p>
+      <ul>
+        <li>Nested EXEC_TEST blocks</li>
+        <li>Hidden internal comments</li>
+        <li>Unnecessary debug and trace entries</li>
+        <li>Temporary system markers</li>
+        <li>Extra blank lines and spaces</li>
+      </ul>
+      <p>To solve this problem, the development team builds the "System Log Processor" — a program that reads raw log input from the user, removes all unwanted technical elements, and outputs only clean readable system messages.</p>
+      <p>The program processes the content exactly as if it were preparing production logs for secure storage and compliance auditing.</p>
+      <p>In the class Program, implement the below-given method.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public string CleanLogs(string input)</td>
+        <td>
+          <p>This method processes raw log content and removes all unwanted system elements, returning only meaningful operational messages.</p>
+          <p>The method performs the following operations:</p>
+          <ul>
+            <li>Removes complete <code>EXEC_TEST { ... }</code> sections including their content</li>
+            <li>Removes internal comments (<code>## comment</code>)</li>
+            <li>Removes debug or trace markers like <code>[DEBUG]</code>, <code>[TRACE]</code>, <code>[TEMP]</code></li>
+            <li>Removes system markers (<code>&lt;&lt;START&gt;&gt;</code>, <code>&lt;&lt;END&gt;&gt;</code>)</li>
+            <li>Removes extra blank lines and spaces</li>
+            <li>Preserves readable system messages and their structure</li>
+          </ul>
+          <p><b>Note:</b> These are Case-Senstive.</p>
+          <p><b>Parameter:</b></p>
+          <p>input - A string representing raw multi-line log content entered by the user.</p>
+          <p><b>Return Value:</b></p>
+          <p>A string containing only the cleaned log messages. If the input contains no meaningful content after cleaning or input is null or empty, return: <code>"No meaningful log content found"</code></p>
+          <p><b>Command Rules</b></p>
+          <ul>
+            <li><code>EXEC_TEST { ... }</code> - Remove completely</li>
+            <li>Comment - Remove completely</li>
+            <li><code>[DEBUG]</code>, <code>[TRACE]</code>, <code>[TEMP]</code> - Remove marker but keep the rest of the line if meaningful</li>
+            <li><code>&lt;&lt;START&gt;&gt;</code>, <code>&lt;&lt;END&gt;&gt;</code> - Remove completely</li>
+            <li>Extra blank lines - Remove</li>
+            <li>Extra spaces - Trim</li>
+          </ul>
+          <p><b>For Example 1:</b></p>
+          <pre class="io" data-title="Example 1">&lt;&lt;START&gt;&gt;
+[DEBUG] Initializing system
+System ready
+User login successful
+&lt;&lt;END&gt;&gt;
+END
+== Output
+System ready
+User login successful</pre>
+          <p class="steps-lead"><b>Explanation:</b></p>
+          <ul>
+            <li><code>&lt;&lt;START&gt;&gt;</code>, <code>&lt;&lt;END&gt;&gt;</code> removed</li>
+            <li><code>[DEBUG]</code> marker removed</li>
+            <li>Meaningful text preserved</li>
+            <li>Structure maintained</li>
+          </ul>
+        </td></tr>
+      </tbody></table></div>
+      <h3>In the Program class, the Main method,</h3>
+      <ul>
+        <li>Get multi-line log input from the user until the user types END (Case-Sensitive).</li>
+        <li>Input ends when the user types END in a new line.</li>
+        <li>Use StringBuilder to efficiently collect all the entered lines, preserving the structure of the content. Once the input process is complete, it converts the accumulated text into a single string and passes it to the CleanLogs method for processing. Finally print the output.</li>
+        <li>Print the output in the format:<br><code>Cleaned Content:</code><br><code>&lt;result&gt;</code></li>
+        <li>Refer to the sample inputs/outputs.</li>
+      </ul>
+      <h3>Note</h3>
+      <ul>
+        <li>Do not edit the existing code template.</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user, and the rest of the text represents the output.</li>
+        <li>Implement the business requirements within the main method. Please do not change the class name.</li>
+        <li>Do not use the <code>Environment.Exit()</code> to terminate the program.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples">
+        <figure class="sample"><pre class="io" data-title="Sample Input 1">Enter log content (Type END to finish):
+&gt; &lt;&lt;START&gt;&gt;
+&gt; [TRACE] Loading configuration
+&gt; Application started successfully
+&gt; [DEBUG] Cache initialized
+&gt; Database connection established
+&gt; &lt;&lt;END&gt;&gt;
+&gt; END
+== Sample Output 1
+Cleaned Content:
+Application started successfully
+Database connection established</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 2">Enter log content (Type END to finish):
+&gt; EXEC_TEST {
+&gt; Running internal validation
+&gt; }
+&gt; [TRACE] Checking configuration
+&gt; Configuration loaded successfully
+&gt;
+&gt; END
+== Sample Output 2
+Cleaned Content:
+Configuration loaded successfully</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 3">Enter log content (Type END to finish):
+&gt; END
+== Sample Output 3
+No meaningful log content found</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input 4">Enter log content (Type END to finish):
+&gt; EXEC_TEST {
+&gt; Test execution started
+&gt; Test execution finished
+&gt; }
+&gt;
+&gt; ## hidden internal message
+&gt; &lt;&lt;START&gt;&gt;
+&gt; &lt;&lt;END&gt;&gt;
+&gt; END
+== Sample Output 4
+No meaningful log content found</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "Program.cs", "src": "q2-program"}]'></div></details>
+<script type="text/plain" id="q2-program">
+using System;
+using System.Text;
+
+namespace Q02_DataGuard
+{
+    public class Program
+    {
+        public string CleanLogs(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return "No meaningful log content found";
+
+            string[] lines = input.Replace("\r", "").Split('\n');
+            StringBuilder result = new StringBuilder();
+            int blockDepth = 0;   // > 0 while we are inside an EXEC_TEST { ... } block
+
+            foreach (string raw in lines)
+            {
+                string line = raw;
+
+                // 1) Skip EXEC_TEST { ... } blocks, nested blocks included
+                if (blockDepth > 0 || line.Contains("EXEC_TEST"))
+                {
+                    foreach (char c in line)
+                    {
+                        if (c == '{') blockDepth++;
+                        else if (c == '}') blockDepth--;
+                    }
+                    if (blockDepth < 0) blockDepth = 0;
+                    continue;
+                }
+
+                // 2) Internal comment: everything from ## to the end of the line
+                int hash = line.IndexOf("##");
+                if (hash >= 0)
+                    line = line.Substring(0, hash);
+
+                // 3) Debug / trace / temp entries (the samples drop the whole entry)
+                if (line.Contains("[DEBUG]") || line.Contains("[TRACE]") || line.Contains("[TEMP]"))
+                    continue;
+
+                // 4) System markers
+                line = line.Replace("<<START>>", "").Replace("<<END>>", "");
+
+                // 5) Extra spaces and blank lines
+                line = line.Trim();
+                while (line.Contains("  "))
+                    line = line.Replace("  ", " ");
+                if (line == "") continue;
+
+                if (result.Length > 0) result.Append("\n");
+                result.Append(line);
+            }
+
+            if (result.Length == 0)
+                return "No meaningful log content found";
+            return result.ToString();
+        }
+
+        public static void Main(string[] args)
+        {
+            Program program = new Program();
+            StringBuilder content = new StringBuilder();
+
+            Console.WriteLine("Enter log content (Type END to finish):");
+            while (true)
+            {
+                string line = Console.ReadLine();
+                if (line == null || line == "END") break;
+                content.AppendLine(line);
+            }
+
+            string output = program.CleanLogs(content.ToString());
+            if (output == "No meaningful log content found")
+            {
+                Console.WriteLine(output);
+            }
+            else
+            {
+                Console.WriteLine("Cleaned Content:");
+                Console.WriteLine(output);
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q3" data-level="medium" data-topics="Class and Dictionary|Menu Program|Ranking|Search">
+    <header class="q-head">
+      <h2><span class="qn">3</span>Perfume Shop <small>Enchanting Elixirs</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p><b>Scenario:</b></p>
+      <p><b>Enchanting Elixirs</b> is a well-known perfume shop located in the center of the city. They are looking to <b>enhance</b> their <b>business</b> operations, and have hired you as a software consultant to create a <b>C# application</b> that will <b>streamline</b> their <b>daily tasks</b>. Your task is to assist them in the development of the application, which will include the following features.</p>
+      <h3>Functionalities</h3>
+      <p><b>1. class Elixir</b></p>
+      <p>Implement the below-given properties</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Property Name</th></tr></thead><tbody>
+        <tr><td>string</td><td class="prop">ElixirName</td></tr>
+        <tr><td>int</td><td class="prop">MagicPowerLevel</td></tr>
+      </tbody></table></div>
+      <p><b>2. class Program</b></p>
+      <p>Implement the below-given <b>static</b> property</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Property Name</th></tr></thead><tbody>
+        <tr><td>Dictionary&lt;int, Elixir&gt;</td><td class="prop">ElixirRecords</td></tr>
+      </tbody></table></div>
+      <p><b>Start the value for int from 1 while adding</b></p>
+      <p><b>3. class ElixirServices</b></p>
+      <p>Implement the below-given methods</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Rules</th></tr></thead><tbody>
+        <tr><td class="sig">This method AddElixirEntry is public, returns a string, and accepts an Elixir object (elixir) as a parameter.</td>
+        <td>
+          <p>This method is used to add a new elixir to the ElixirRecords property. It validates the elixir details before adding them.</p>
+          <p>If the ElixirName is null or empty and the MagicPowerLevel is less than or equal to 0, then the method returns the message <b>"Invalid elixir information"</b>.</p>
+          <p>If the validations pass successfully, the elixir is added to ElixirRecords with a new ID (starting from 1), and the method returns <b>"Elixir Archived"</b>.</p>
+        </td></tr>
+        <tr><td class="sig">public Dictionary&lt;string, int&gt; RankElixirs()</td>
+        <td>
+          <p>This method is used to rank the elixirs based on their MagicPowerLevel in descending order from the ElixirRecords.</p>
+          <p>If two or more elixirs have the same magical power level, they should receive the same rank.</p>
+          <p>The method should return a dictionary where:</p>
+          <ul>
+            <li>Key → Elixir name</li>
+            <li>Value → Rank</li>
+          </ul>
+          <p>If no elixirs are present in the records, return an empty dictionary</p>
+        </td></tr>
+        <tr><td class="sig">public List&lt;Elixir&gt; SearchByPowerRange(int minPower, int maxPower)</td>
+        <td>
+          <p>This method is used to search elixirs whose MagicPowerLevel falls within the given range (inclusive) from the ElixirRecords.</p>
+          <p>The result should be sorted in descending order of magical power.</p>
+          <p>If elixirs are found in the given range, return them as a list.</p>
+          <p>Otherwise, return an empty list and print <b>"No elixirs found in this range"</b> in the Main method.</p>
+        </td></tr>
+      </tbody></table></div>
+      <h3>In Program class, Main method,</h3>
+      <ol>
+        <li>Get the values from the <b>user</b>.</li>
+        <li>Call the methods accordingly and display the <b>result</b> as per the sample output</li>
+        <li>For choice <b>4</b>, Print <b>"May your scents always be mystical!"</b> and <b>terminate</b> the program</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user, and the remaining text represents the output.</li>
+      </ol>
+      <h3>Note</h3>
+      <ul>
+        <li>Keep the properties, methods and classes as <b>public.</b></li>
+        <li>Please read the method rules <b>clearly</b>.</li>
+        <li>Do not use <code>Environment.Exit()</code> to terminate the program.</li>
+        <li>Do not change the given code template.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples wide">
+        <figure class="sample"><pre class="io" data-title="Sample run">1. Archive new elixir
+2. Rank elixirs by power
+3. Search elixirs by power range
+4. Withdraw from guild
+Select your endeavor:
+&gt; 1
+Bestow the elixir's name:
+&gt; Phoenix Feather
+Assign its magical power level:
+&gt; 92
+Elixir Archived
+1. Archive new elixir
+2. Rank elixirs by power
+3. Search elixirs by power range
+4. Withdraw from guild
+Select your endeavor:
+&gt; 1
+Bestow the elixir's name:
+&gt; Dragon's Breath
+Assign its magical power level:
+&gt; 98
+Elixir Archived
+1. Archive new elixir
+2. Rank elixirs by power
+3. Search elixirs by power range
+4. Withdraw from guild
+Select your endeavor:
+&gt; 2
+Elixir Rankings:
+Dragon's Breath - Rank 1
+Phoenix Feather - Rank 2
+1. Archive new elixir
+2. Rank elixirs by power
+3. Search elixirs by power range
+4. Withdraw from guild
+Select your endeavor:
+&gt; 3
+Enter minimum magical power:
+&gt; 90
+Enter maximum magical power:
+&gt; 95
+Elixirs in range:
+Phoenix Feather - Power 92
+1. Archive new elixir
+2. Rank elixirs by power
+3. Search elixirs by power range
+4. Withdraw from guild
+Select your endeavor:
+&gt; 4
+May your scents always be mystical!</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "Elixir.cs", "src": "q3-elixir"}, {"name": "ElixirServices.cs", "src": "q3-elixirservices"}, {"name": "Program.cs", "src": "q3-program"}]'></div></details>
+<script type="text/plain" id="q3-elixir">
+namespace Q03_EnchantingElixirs
+{
+    public class Elixir
+    {
+        public string ElixirName { get; set; }
+        public int MagicPowerLevel { get; set; }
+    }
+}
+</script>
+<script type="text/plain" id="q3-elixirservices">
+using System.Collections.Generic;
+
+namespace Q03_EnchantingElixirs
+{
+    public class ElixirServices
+    {
+        public string AddElixirEntry(Elixir elixir)
+        {
+            if (string.IsNullOrEmpty(elixir.ElixirName) || elixir.MagicPowerLevel <= 0)
+                return "Invalid elixir information";
+
+            int id = Program.ElixirRecords.Count + 1;
+            Program.ElixirRecords.Add(id, elixir);
+            return "Elixir Archived";
+        }
+
+        // Bubble sort: highest MagicPowerLevel first
+        private List<Elixir> SortedByPowerDesc(List<Elixir> list)
+        {
+            for (int i = 0; i < list.Count - 1; i++)
+            {
+                for (int j = 0; j < list.Count - 1 - i; j++)
+                {
+                    if (list[j].MagicPowerLevel < list[j + 1].MagicPowerLevel)
+                    {
+                        Elixir temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+            }
+            return list;
+        }
+
+        public Dictionary<string, int> RankElixirs()
+        {
+            Dictionary<string, int> ranks = new Dictionary<string, int>();
+
+            List<Elixir> all = new List<Elixir>();
+            foreach (Elixir e in Program.ElixirRecords.Values)
+                all.Add(e);
+            SortedByPowerDesc(all);
+
+            int rank = 0;
+            int previousPower = -1;
+            foreach (Elixir e in all)
+            {
+                if (e.MagicPowerLevel != previousPower)
+                {
+                    rank++;                       // same power keeps the same rank
+                    previousPower = e.MagicPowerLevel;
+                }
+                ranks[e.ElixirName] = rank;
+            }
+            return ranks;
+        }
+
+        public List<Elixir> SearchByPowerRange(int minPower, int maxPower)
+        {
+            List<Elixir> found = new List<Elixir>();
+            foreach (Elixir e in Program.ElixirRecords.Values)
+            {
+                if (e.MagicPowerLevel >= minPower && e.MagicPowerLevel <= maxPower)
+                    found.Add(e);
+            }
+            return SortedByPowerDesc(found);
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q3-program">
+using System;
+using System.Collections.Generic;
+
+namespace Q03_EnchantingElixirs
+{
+    public class Program
+    {
+        public static Dictionary<int, Elixir> ElixirRecords { get; set; } = new Dictionary<int, Elixir>();
+
+        public static void Main(string[] args)
+        {
+            ElixirServices services = new ElixirServices();
+
+            while (true)
+            {
+                Console.WriteLine("1. Archive new elixir");
+                Console.WriteLine("2. Rank elixirs by power");
+                Console.WriteLine("3. Search elixirs by power range");
+                Console.WriteLine("4. Withdraw from guild");
+                Console.WriteLine("Select your endeavor:");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Elixir elixir = new Elixir();
+                    Console.WriteLine("Bestow the elixir's name:");
+                    elixir.ElixirName = Console.ReadLine();
+                    Console.WriteLine("Assign its magical power level:");
+                    elixir.MagicPowerLevel = int.Parse(Console.ReadLine());
+
+                    Console.WriteLine(services.AddElixirEntry(elixir));
+                }
+                else if (choice == 2)
+                {
+                    Dictionary<string, int> ranks = services.RankElixirs();
+                    Console.WriteLine("Elixir Rankings:");
+                    foreach (KeyValuePair<string, int> pair in ranks)
+                        Console.WriteLine(pair.Key + " - Rank " + pair.Value);
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Enter minimum magical power:");
+                    int min = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter maximum magical power:");
+                    int max = int.Parse(Console.ReadLine());
+
+                    List<Elixir> found = services.SearchByPowerRange(min, max);
+                    if (found.Count == 0)
+                    {
+                        Console.WriteLine("No elixirs found in this range");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Elixirs in range:");
+                        foreach (Elixir e in found)
+                            Console.WriteLine(e.ElixirName + " - Power " + e.MagicPowerLevel);
+                    }
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine("May your scents always be mystical!");
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q4" data-level="medium" data-topics="Class and Dictionary|Menu Program|DateTime|Search">
+    <header class="q-head">
+      <h2><span class="qn">4</span>Vehicle Service Management <small>StreetSprint Vehicles</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p><b>Scenario:</b></p>
+      <p>StreetSprint Vehicles is a vehicle management company that oversees the maintenance and service of a wide array of vehicles for corporations. They are planning to digitalize their operations by developing a C# application.</p>
+      <p>As a software consultant, you have been tasked to create this application with the following features:</p>
+      <h3>Functionalities</h3>
+      <p><b>1. public class Vehicle</b></p>
+      <p>Implement the below-given properties</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Property Name</th></tr></thead><tbody>
+        <tr><td>string</td><td class="prop">RegistrationNumber</td></tr>
+        <tr><td>DateTime</td><td class="prop">ServiceDueDate</td></tr>
+        <tr><td>DateTime</td><td class="prop">LastServiceDate</td></tr>
+        <tr><td>double</td><td class="prop">MaintenanceCost</td></tr>
+      </tbody></table></div>
+      <p><b>2. public class Program</b></p>
+      <p>Implement the below-given static property</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Property Name</th></tr></thead><tbody>
+        <tr><td>Dictionary&lt;int, Vehicle&gt;</td><td class="prop">VehicleRecords</td></tr>
+      </tbody></table></div>
+      <p><b>3. public class VehicleServices</b></p>
+      <p>Implement the below-given methods</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Rules</th></tr></thead><tbody>
+        <tr><td class="sig">This method AddVehicleDetails is public, returns a string, and accepts a Vehicle object (vehicle) as a paremeter</td>
+        <td>
+          <p>This method is used to add vehicle details to the VehicleRecords property. It accepts a Vehicle object as input and validates the vehicle details before adding it to the VehicleRecords.</p>
+          <p>If the RegistrationNumber is null or empty, and the MaintenanceCost is less than or equal to 0, then the method returns the message "Invalid vehicle information".</p>
+          <p>If the validations pass successfully, a new vehicle ID is generated by incrementing the count of existing records, the vehicle is added to VehicleRecords, and the method returns the message "Added successfully".</p>
+        </td></tr>
+        <tr><td class="sig">public List&lt;string&gt; FindVehiclesWithDelayedService()</td>
+        <td>
+          <p>This method is used to find the vehicles with a LastServiceDate after the ServiceDueDate in VehicleRecords.</p>
+          <p>If any vehicles were serviced after their due date, add their registration numbers to a string List and return it. Otherwise, return an empty List.</p>
+          <p>If no delayed vehicles are found, return an empty list and print "Vehicle records not found" in the Main method.</p>
+        </td></tr>
+        <tr><td class="sig">public List&lt;Vehicle&gt; RemoveVehicleDetails(string registrationNumber)</td>
+        <td>
+          <p>This method is used to remove the vehicle details by registration number.</p>
+          <p>If the registration number is present in the VehicleRecords, remove that vehicle's details and return the remaining vehicle details as a List. Otherwise, return an empty List.</p>
+          <p>If the registration number is not present, then print "Registration number not found" in the Main method.</p>
+        </td></tr>
+      </tbody></table></div>
+      <h3>In Program class, Main method,</h3>
+      <ol>
+        <li>Get the values from the user.</li>
+        <li>Call the methods accordingly and display the result as per the sample output</li>
+        <li>For choice 4, Print "Thank you" and terminate the program</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user, and the remaining text represents the output.</li>
+      </ol>
+      <h3>Note</h3>
+      <ul>
+        <li>Keep the properties, methods and classes as public.</li>
+        <li>Please read the method rules clearly.</li>
+        <li>Do not use <code>Environment.Exit()</code> to terminate the program.</li>
+        <li>Do not change the given code template.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples wide">
+        <figure class="sample"><pre class="io" data-title="Sample run">1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 1
+Enter the registration number
+&gt; V123
+Enter the Service Due Date (MM/dd/yyyy)
+&gt; 05/12/2020
+Enter the Last Service Date (MM/dd/yyyy)
+&gt; 05/13/2020
+Enter the maintenance cost
+&gt; 1500
+Added successfully
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 1
+Enter the registration number
+&gt; V124
+Enter the Service Due Date (MM/dd/yyyy)
+&gt; 05/12/2020
+Enter the Last Service Date (MM/dd/yyyy)
+&gt; 05/12/2020
+Enter the maintenance cost
+&gt; 1000
+
+Added successfully
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 1
+Enter the registration number
+&gt; V125
+Enter the Service Due Date (MM/dd/yyyy)
+&gt; 05/12/2020
+Enter the Last Service Date (MM/dd/yyyy)
+&gt; 05/15/2020
+Enter the maintenance cost
+&gt; 1200
+Added successfully
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 2
+V123
+V125
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 3
+Enter the registration number
+&gt; V125
+V123 05/12/2020   05/13/2020   1500
+V124  05/12/2020   05/12/2020   1000
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 3
+Enter the registration number
+&gt; F125
+Registration number not found
+1. Add vehicle Details
+2. Find vehicles with delayed service
+3. Remove vehicle Details
+4. Exit
+Enter your choice
+&gt; 4
+Thank you</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "Vehicle.cs", "src": "q4-vehicle"}, {"name": "VehicleServices.cs", "src": "q4-vehicleservices"}, {"name": "Program.cs", "src": "q4-program"}]'></div></details>
+<script type="text/plain" id="q4-vehicle">
+using System;
+
+namespace Q04_StreetSprint
+{
+    public class Vehicle
+    {
+        public string RegistrationNumber { get; set; }
+        public DateTime ServiceDueDate { get; set; }
+        public DateTime LastServiceDate { get; set; }
+        public double MaintenanceCost { get; set; }
+    }
+}
+</script>
+<script type="text/plain" id="q4-vehicleservices">
+using System.Collections.Generic;
+
+namespace Q04_StreetSprint
+{
+    public class VehicleServices
+    {
+        public string AddVehicleDetails(Vehicle vehicle)
+        {
+            if (string.IsNullOrEmpty(vehicle.RegistrationNumber) || vehicle.MaintenanceCost <= 0)
+                return "Invalid vehicle information";
+
+            int id = Program.VehicleRecords.Count + 1;
+            while (Program.VehicleRecords.ContainsKey(id))   // an earlier remove can free a lower id
+                id++;
+
+            Program.VehicleRecords.Add(id, vehicle);
+            return "Added successfully";
+        }
+
+        public List<string> FindVehiclesWithDelayedService()
+        {
+            List<string> delayed = new List<string>();
+            foreach (Vehicle v in Program.VehicleRecords.Values)
+            {
+                if (v.LastServiceDate > v.ServiceDueDate)
+                    delayed.Add(v.RegistrationNumber);
+            }
+            return delayed;
+        }
+
+        public List<Vehicle> RemoveVehicleDetails(string registrationNumber)
+        {
+            int keyToRemove = -1;
+            foreach (KeyValuePair<int, Vehicle> pair in Program.VehicleRecords)
+            {
+                if (pair.Value.RegistrationNumber == registrationNumber)
+                {
+                    keyToRemove = pair.Key;
+                    break;
+                }
+            }
+
+            List<Vehicle> remaining = new List<Vehicle>();
+            if (keyToRemove == -1)
+                return remaining;
+
+            Program.VehicleRecords.Remove(keyToRemove);
+            foreach (Vehicle v in Program.VehicleRecords.Values)
+                remaining.Add(v);
+            return remaining;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q4-program">
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+namespace Q04_StreetSprint
+{
+    public class Program
+    {
+        public static Dictionary<int, Vehicle> VehicleRecords { get; set; } = new Dictionary<int, Vehicle>();
+
+        public static void Main(string[] args)
+        {
+            VehicleServices services = new VehicleServices();
+            string dateFormat = "MM/dd/yyyy";
+
+            while (true)
+            {
+                Console.WriteLine("1. Add vehicle Details");
+                Console.WriteLine("2. Find vehicles with delayed service");
+                Console.WriteLine("3. Remove vehicle Details");
+                Console.WriteLine("4. Exit");
+                Console.WriteLine("Enter your choice");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Vehicle vehicle = new Vehicle();
+                    Console.WriteLine("Enter the registration number");
+                    vehicle.RegistrationNumber = Console.ReadLine();
+                    Console.WriteLine("Enter the Service Due Date (MM/dd/yyyy)");
+                    vehicle.ServiceDueDate = DateTime.ParseExact(Console.ReadLine(), dateFormat, CultureInfo.InvariantCulture);
+                    Console.WriteLine("Enter the Last Service Date (MM/dd/yyyy)");
+                    vehicle.LastServiceDate = DateTime.ParseExact(Console.ReadLine(), dateFormat, CultureInfo.InvariantCulture);
+                    Console.WriteLine("Enter the maintenance cost");
+                    vehicle.MaintenanceCost = double.Parse(Console.ReadLine());
+
+                    Console.WriteLine(services.AddVehicleDetails(vehicle));
+                }
+                else if (choice == 2)
+                {
+                    List<string> delayed = services.FindVehiclesWithDelayedService();
+                    if (delayed.Count == 0)
+                    {
+                        Console.WriteLine("Vehicle records not found");
+                    }
+                    else
+                    {
+                        foreach (string reg in delayed)
+                            Console.WriteLine(reg);
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Enter the registration number");
+                    string reg = Console.ReadLine();
+
+                    List<Vehicle> remaining = services.RemoveVehicleDetails(reg);
+                    if (remaining.Count == 0)
+                    {
+                        Console.WriteLine("Registration number not found");
+                    }
+                    else
+                    {
+                        foreach (Vehicle v in remaining)
+                        {
+                            Console.WriteLine(v.RegistrationNumber + "\t" +
+                                v.ServiceDueDate.ToString(dateFormat, CultureInfo.InvariantCulture) + "\t" +
+                                v.LastServiceDate.ToString(dateFormat, CultureInfo.InvariantCulture) + "\t" +
+                                v.MaintenanceCost);
+                        }
+                    }
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine("Thank you");
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q5" data-level="easy" data-topics="Exception Handling|Custom Exception|Menu Program">
+    <header class="q-head">
+      <h2><span class="qn">5</span>Scientist Lecture Tracker <small>Life Science Hub</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p><b>Scenario:</b></p>
+      <p>Life Science Hub is a premier organization where scientists perform advanced studies on biological systems. This software application helps manage research activities by tracking scientists' time, resources, progress, and workload to ensure projects are completed efficiently.</p>
+      <p>Use your C# skills to implement the requirements.</p>
+      <h3>Functional Requirements</h3>
+      <p>Implement the following public properties in the class <b>LifeScientist</b>:</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Property Name</th><th>Type</th></tr></thead><tbody>
+        <tr><td class="prop">ScientistID</td><td>int</td></tr>
+        <tr><td class="prop">ScientistName</td><td>string</td></tr>
+        <tr><td class="prop">StudiesConducted</td><td>int</td></tr>
+        <tr><td class="prop">AvailableHours</td><td>int</td></tr>
+        <tr><td class="prop">BioPoints</td><td>int</td></tr>
+      </tbody></table></div>
+      <p>Implement the following public methods in the class <b>LifeScientist</b>:</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method Declaration</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public void AddScientist(int scientistID, string scientistName, int studiesConducted, int availableHours, int bioPoints)</td>
+        <td>
+          <p>This method sets the details of the scientist based on the user input.</p>
+          <p><b>Constraints:</b></p>
+          <ul>
+            <li>Set all the details passed as arguments to its properties.</li>
+            <li>This method does not return any value.</li>
+          </ul>
+          <p>Refer to sample input and output.</p>
+        </td></tr>
+        <tr><td class="sig">public bool ParticipateInLecture(int lectureDuration)</td>
+        <td>
+          <p>This method handles the attendance of the lecture based on the user input passed as arguments.</p>
+          <p><b>Constraints:</b></p>
+          <ul>
+            <li>Check whether the AvailableHours are less than lectureDuration or not.</li>
+            <li>If AvailableHours are greater than or equal to lectureDuration, then subtract the lectureDuration from AvailableHours and make the following changes to BioPoints.</li>
+            <li>BioPoints = BioPoints+ (Square root of lectureDuration)*10</li>
+            <li>Then return true to print "{ScientistName} successfully attended the lecture" in the Main method.</li>
+            <li>If AvailableHours is less than lectureDuration, then throw an exception <b>InsufficientHoursException</b> with the message "{ScientistName} does not have enough hours to attend the lecture".</li>
+          </ul>
+          <p><b>Note:</b></p>
+          <ul>
+            <li>To throw an exception, The Exception object itself should display this message, to do this, A class InsufficientHoursException that inherits from the Exception class.</li>
+          </ul>
+          <p>Refer to sample input and output.</p>
+        </td></tr>
+      </tbody></table></div>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>S. No.</th><th colspan="2">In the Program class, implement the below-given Method.</th></tr></thead><tbody>
+        <tr><td rowspan="2" class="lbl">1.</td><td class="lbl">Method:</td><td><code>public static void Main(string[] args)</code></td></tr>
+        <tr><td class="lbl">Description:</td>
+        <td>
+          <p>1) Prompt the user to enter the choice from the list of options shown.</p>
+          <p>2) For choice 1, prompt the user to enter the details of the scientist to set the details. Call the AddScientist method and display "Details added successfully ".</p>
+          <p>3) For choice 2, prompt the user to get the input for lectureDuration and pass the value as an argument to call ParticipateInLecture method. Display the result.</p>
+          <p>4) If there is any exception thrown, use a catch block to handle the exception that is returned by the ParticipateInLecture method. In the catch block, display the exception message.</p>
+          <p>5) For choice 3, exit the program and print "Thank you!".</p>
+          <p>Refer to Sample input and output.</p>
+        </td></tr>
+      </tbody></table></div>
+      <h3>Note</h3>
+      <ul>
+        <li>Keep all methods public.</li>
+        <li>Inputs should only be gathered in the Main method.</li>
+        <li>Do not use <code>Environment.Exit()</code> to terminate the program.</li>
+        <li>Do not change the given code template.</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user and the rest of the text represents the output.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples">
+        <figure class="sample"><pre class="io" data-title="Sample Input/Output 1">Welcome to Life Science Hub!
+1. Add Scientist
+2. Participate In Lecture
+3. Exit
+Select choice: {{1}}
+Enter scientist id: {{4001}}
+Enter scientist name: {{Dr. Watson}}
+Enter number of studies conducted: {{7}}
+Enter available hours: {{25}}
+Enter bio points: {{30}}
+Details added successfully
+
+1. Add Scientist
+2. Participate In Lecture
+3. Exit
+Select choice: {{2}}
+Enter lecture duration (hours): {{10}}
+Dr. Watson successfully attended the lecture
+
+1. Add Scientist
+2. Participate In Lecture
+3. Exit
+Select choice: {{3}}
+Thank you!</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input/Output 2">Welcome to Life Science Hub!
+1. Add Scientist
+2. Participate In Lecture
+3. Exit
+Select choice: {{1}}
+Enter scientist id: {{1002}}
+Enter scientist name: {{Bob}}
+Enter number of studies conducted: {{3}}
+Enter available hours: {{20}}
+Enter bio points: {{8}}
+Details added successfully
+
+1. Add Scientist
+2. Participate In Lecture
+3. Exit
+Select choice: {{2}}
+Enter lecture duration (hours): {{25}}
+Bob does not have enough hours to attend the lecture</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "LifeScientist.cs", "src": "q5-lifescientist"}, {"name": "InsufficientHoursException.cs", "src": "q5-insufficienthoursexception"}, {"name": "Program.cs", "src": "q5-program"}]'></div></details>
+<script type="text/plain" id="q5-lifescientist">
+using System;
+
+namespace Q05_LifeScienceHub
+{
+    public class LifeScientist
+    {
+        public int ScientistID { get; set; }
+        public string ScientistName { get; set; }
+        public int StudiesConducted { get; set; }
+        public int AvailableHours { get; set; }
+        public int BioPoints { get; set; }
+
+        public void AddScientist(int scientistID, string scientistName, int studiesConducted, int availableHours, int bioPoints)
+        {
+            ScientistID = scientistID;
+            ScientistName = scientistName;
+            StudiesConducted = studiesConducted;
+            AvailableHours = availableHours;
+            BioPoints = bioPoints;
+        }
+
+        public bool ParticipateInLecture(int lectureDuration)
+        {
+            if (AvailableHours < lectureDuration)
+                throw new InsufficientHoursException(ScientistName + " does not have enough hours to attend the lecture");
+
+            AvailableHours = AvailableHours - lectureDuration;
+            BioPoints = BioPoints + (int)(Math.Sqrt(lectureDuration) * 10);
+            return true;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q5-insufficienthoursexception">
+using System;
+
+namespace Q05_LifeScienceHub
+{
+    public class InsufficientHoursException : Exception
+    {
+        public InsufficientHoursException(string message) : base(message)
+        {
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q5-program">
+using System;
+
+namespace Q05_LifeScienceHub
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            LifeScientist scientist = new LifeScientist();
+
+            Console.WriteLine("Welcome to Life Science Hub!");
+            while (true)
+            {
+                Console.WriteLine("1. Add Scientist");
+                Console.WriteLine("2. Participate In Lecture");
+                Console.WriteLine("3. Exit");
+                Console.Write("Select choice: ");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.Write("Enter scientist id: ");
+                    int id = int.Parse(Console.ReadLine());
+                    Console.Write("Enter scientist name: ");
+                    string name = Console.ReadLine();
+                    Console.Write("Enter number of studies conducted: ");
+                    int studies = int.Parse(Console.ReadLine());
+                    Console.Write("Enter available hours: ");
+                    int hours = int.Parse(Console.ReadLine());
+                    Console.Write("Enter bio points: ");
+                    int bioPoints = int.Parse(Console.ReadLine());
+
+                    scientist.AddScientist(id, name, studies, hours, bioPoints);
+                    Console.WriteLine("Details added successfully");
+                }
+                else if (choice == 2)
+                {
+                    Console.Write("Enter lecture duration (hours): ");
+                    int duration = int.Parse(Console.ReadLine());
+
+                    try
+                    {
+                        if (scientist.ParticipateInLecture(duration))
+                            Console.WriteLine(scientist.ScientistName + " successfully attended the lecture");
+                    }
+                    catch (InsufficientHoursException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        return;
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Thank you!");
+                    break;
+                }
+                Console.WriteLine();
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q6" data-level="easy" data-topics="Exception Handling|Custom Exception|Menu Program">
+    <header class="q-head">
+      <h2><span class="qn">6</span>Response Unit Missions <small>CyberDefenseAgency</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p>"CyberDefenseAgency" is an advanced cyber response management system that oversees specialized response units responsible for handling digital threats and high-risk cyber missions. The system ensures that each response unit has sufficient operational resource hours before executing a mission. It continuously monitors mission performance and tracks completed operations to maintain readiness and operational efficiency.</p>
+      <p>Use your C# skills to implement the requirements.</p>
+      <h3>Functional Requirements</h3>
+      <p>Implement the following public properties in the class <b>ResponseUnit</b>:</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Property Name</th><th>Type</th></tr></thead><tbody>
+        <tr><td class="prop">UnitId</td><td>int</td></tr>
+        <tr><td class="prop">UnitName</td><td>string</td></tr>
+        <tr><td class="prop">MissionsCompleted</td><td>int</td></tr>
+        <tr><td class="prop">ResourceHours</td><td>int</td></tr>
+        <tr><td class="prop">AuthorizationLevel</td><td>int</td></tr>
+      </tbody></table></div>
+      <p>Implement the following public methods in the class <b>ResponseUnit</b>:</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method Declaration</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public void AddResponseUnit(int unitId, string unitName, int missionsCompleted, int resourceHours, int authorizationLevel)</td>
+        <td>
+          <p>This method sets the details of the force based on the user input.</p>
+          <p><b>Constraints:</b></p>
+          <ul>
+            <li>Set all the details passed as arguments to its properties.</li>
+            <li>This method does not return any value.</li>
+          </ul>
+          <p>Refer to sample input and output.</p>
+        </td></tr>
+        <tr><td class="sig">public bool ExecuteMission(int threatLevel)</td>
+        <td>
+          <p>This method handles an assignment based on the user input passed as arguments.</p>
+          <p><b>Constraints:</b></p>
+          <ul>
+            <li>Calculate requiredTime based on the formula below.</li>
+            <li>requiredTime = threatLevel - (AuthorizationLevel * 5)</li>
+            <li>If requiredTime is less than or equal to 0, then set requiredTime to 3.</li>
+            <li>If ResourceHours is less than requiredTime, then throw an exception <b>InsufficientResourceException</b> with the message "{UnitName} does not have enough resource hours to execute the mission".</li>
+            <li>If ResourceHours is greater than or equal to requiredTime, then subtract the requiredTime from ResourceHours and increase MissionsCompleted by 1.</li>
+            <li>Return true and print "{UnitName} successfully executed the mission. Available Resource Hours: {ResourceHours}, Total Missions Completed: {MissionsCompleted} " in the Main method.</li>
+          </ul>
+          <p><b>Note:</b></p>
+          <ul>
+            <li>To throw an exception, The Exception object itself should display this message, to do this, A class InsufficientResourceException that inherits from the Exception class.</li>
+          </ul>
+          <p>Refer to sample input and output.</p>
+        </td></tr>
+      </tbody></table></div>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>S. No.</th><th colspan="2">In the Program class, implement the below-given Method.</th></tr></thead><tbody>
+        <tr><td rowspan="2" class="lbl">1.</td><td class="lbl">Method:</td><td><code>public static void Main(string[] args)</code></td></tr>
+        <tr><td class="lbl">Description:</td>
+        <td>
+          <p>1) Prompt the user to enter the choice from the list of options shown.</p>
+          <p>2) For choice 1, prompt the user to enter the details of the force to set the details. Call the AddResponseUnit method and display "Details added successfully".</p>
+          <p>3) For choice 2, prompt the user to get the input for threatLevel and pass the value as an argument to call the ExecuteMission method. Display the result. if there is any exception thrown, use a catch block to handle the exception that is returned by the ExecuteMission method. In the catch block, display the exception message and return the program.</p>
+          <p>4) For choice 3, exit the program and print "Thank you!".</p>
+          <p>Refer to Sample input and output.</p>
+        </td></tr>
+      </tbody></table></div>
+      <h3>Note</h3>
+      <ul>
+        <li>Keep all methods public.</li>
+        <li>Inputs should only be gathered in the Main method.</li>
+        <li>Do not use <code>Environment.Exit()</code> to terminate the program.</li>
+        <li>Do not change the given code template.</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user and the rest of the text represents the output.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples">
+        <figure class="sample"><pre class="io" data-title="Sample Input/Output 1">Welcome to CyberDefenseAgency System!
+1. Add Response Unit
+2. Execute Mission
+3. Exit
+Select choice: {{1}}
+Enter unit id: {{2001}}
+Enter unit name: {{Alpha Force}}
+Enter number of missions completed: {{10}}
+Enter available resource hours: {{50}}
+Enter authorization level: {{4}}
+Details added successfully
+Welcome to CyberDefenseAgency System!
+1. Add Response Unit
+2. Execute Mission
+3. Exit
+Select choice: {{2}}
+Enter threat level: {{30}}
+Alpha Force successfully executed the mission. Available Resource Hours: 40, Total Missions Completed: 11
+Welcome to CyberDefenseAgency System!
+1. Add Response Unit
+2. Execute Mission
+3. Exit
+Select choice: {{3}}
+Thank you!</pre></figure>
+        <figure class="sample"><pre class="io" data-title="Sample Input/Output 2">Welcome to CyberDefenseAgency System!
+1. Add Response Unit
+2. Execute Mission
+3. Exit
+Select choice: {{1}}
+Enter unit id: {{2002}}
+Enter unit name: {{Bravo Force}}
+Enter number of missions completed: {{5}}
+Enter available resource hours: {{20}}
+Enter authorization level: {{3}}
+Details added successfully
+Welcome to CyberDefenseAgency System!
+1. Add Response Unit
+2. Execute Mission
+3. Exit
+Select choice: {{2}}
+Enter threat level: {{40}}
+Bravo Force does not have enough resource hours to execute the mission</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "ResponseUnit.cs", "src": "q6-responseunit"}, {"name": "InsufficientResourceException.cs", "src": "q6-insufficientresourceexception"}, {"name": "Program.cs", "src": "q6-program"}]'></div></details>
+<script type="text/plain" id="q6-responseunit">
+namespace Q06_CyberDefenseAgency
+{
+    public class ResponseUnit
+    {
+        public int UnitId { get; set; }
+        public string UnitName { get; set; }
+        public int MissionsCompleted { get; set; }
+        public int ResourceHours { get; set; }
+        public int AuthorizationLevel { get; set; }
+
+        public void AddResponseUnit(int unitId, string unitName, int missionsCompleted, int resourceHours, int authorizationLevel)
+        {
+            UnitId = unitId;
+            UnitName = unitName;
+            MissionsCompleted = missionsCompleted;
+            ResourceHours = resourceHours;
+            AuthorizationLevel = authorizationLevel;
+        }
+
+        public bool ExecuteMission(int threatLevel)
+        {
+            int requiredTime = threatLevel - (AuthorizationLevel * 5);
+            if (requiredTime <= 0)
+                requiredTime = 3;
+
+            if (ResourceHours < requiredTime)
+                throw new InsufficientResourceException(UnitName + " does not have enough resource hours to execute the mission");
+
+            ResourceHours = ResourceHours - requiredTime;
+            MissionsCompleted = MissionsCompleted + 1;
+            return true;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q6-insufficientresourceexception">
+using System;
+
+namespace Q06_CyberDefenseAgency
+{
+    public class InsufficientResourceException : Exception
+    {
+        public InsufficientResourceException(string message) : base(message)
+        {
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q6-program">
+using System;
+
+namespace Q06_CyberDefenseAgency
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            ResponseUnit unit = new ResponseUnit();
+
+            while (true)
+            {
+                Console.WriteLine("Welcome to CyberDefenseAgency System!");
+                Console.WriteLine("1. Add Response Unit");
+                Console.WriteLine("2. Execute Mission");
+                Console.WriteLine("3. Exit");
+                Console.Write("Select choice: ");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.Write("Enter unit id: ");
+                    int id = int.Parse(Console.ReadLine());
+                    Console.Write("Enter unit name: ");
+                    string name = Console.ReadLine();
+                    Console.Write("Enter number of missions completed: ");
+                    int missions = int.Parse(Console.ReadLine());
+                    Console.Write("Enter available resource hours: ");
+                    int hours = int.Parse(Console.ReadLine());
+                    Console.Write("Enter authorization level: ");
+                    int level = int.Parse(Console.ReadLine());
+
+                    unit.AddResponseUnit(id, name, missions, hours, level);
+                    Console.WriteLine("Details added successfully");
+                }
+                else if (choice == 2)
+                {
+                    Console.Write("Enter threat level: ");
+                    int threatLevel = int.Parse(Console.ReadLine());
+
+                    try
+                    {
+                        if (unit.ExecuteMission(threatLevel))
+                        {
+                            Console.WriteLine(unit.UnitName + " successfully executed the mission. Available Resource Hours: " +
+                                unit.ResourceHours + ", Total Missions Completed: " + unit.MissionsCompleted);
+                        }
+                    }
+                    catch (InsufficientResourceException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                        return;
+                    }
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Thank you!");
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q7" data-level="medium" data-topics="Inheritance|Menu Program|Calculation">
+    <header class="q-head">
+      <h2><span class="qn">7</span>Component Validation and Tax <small>Computer sales and service</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p><b>Scenario:</b></p>
+      <p>As a subsidiary of a computer sales and service company, they offer a diverse range of computer accessories from top brands such as Dell, HP, Acer, and others. To streamline their tax value calculations, they need a sophisticated software solution. You, being their software consultant, help them to develop a C# application to validate tax, find its efficiency ratio, and calculate tax.</p>
+      <h3>Functionalities</h3>
+      <p>In the class <b>Components</b>, implement the below given public properties.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Properties</th></tr></thead><tbody>
+        <tr><td>string</td><td class="prop">CPUArchitecture</td></tr>
+        <tr><td>string</td><td class="prop">MotherBoard</td></tr>
+        <tr><td>string</td><td class="prop">RAMType</td></tr>
+        <tr><td>int</td><td class="prop">GPUMemory</td></tr>
+        <tr><td>int</td><td class="prop">PSU</td></tr>
+        <tr><td>double</td><td class="prop">TotalCost</td></tr>
+        <tr><td>double</td><td class="prop">TaxAmount</td></tr>
+      </tbody></table></div>
+      <p>The class <b>ComponentAnalyzer</b> should inherit the class <b>Components</b>.</p>
+      <p>In the class <b>ComponentAnalyzer</b>, implement the below given public methods.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public bool ValidateComponents()</td>
+        <td>
+          <p>This method is used to validate the component specification.</p>
+          <p>The valid computer specification details are given below.</p>
+          <ul>
+            <li>If the CPU architecture is Intel, then the motherboard should be B series, H series, or X series</li>
+            <li>If the CPU architecture is AMD, then the motherboard should be A series, B series, X series, or TRX series</li>
+          </ul>
+          <p>If the specification is valid, then return true, Otherwise, return false.</p>
+          <p><b>Note:</b> The CPUArchitecture and MotherBoard are case-sensitive.</p>
+        </td></tr>
+        <tr><td class="sig">public bool CalculateEfficiencyRatio()</td>
+        <td>
+          <p>This method is used to evaluate the performance balance between CPU, RAM, GPU, and PSU components.</p>
+          <p>Get CPUArchitecture, RAMType, GPUMemory, and PSU values from the Components class.</p>
+          <p>Extract the numeric generation value from the CPUArchitecture string and convert them into an integer value and store it as cpuGeneration (for example, from i5, it will extract 5)</p>
+          <p>Find the length of the RAMType and store it in ramWeight</p>
+          <p>Calculate the System Power index by multiplying the cpuGeneration by 2.0, adding the ramWeight multiplied by 1.5, and adding the PSU wattage divided by 100 to determine the overall performance score of the system</p>
+          <p>Then it calculates the Efficiency Ratio by dividing GPUMemory by the System Power Index.</p>
+          <p>If the Efficiency Ratio is between 0.7 and 1.6 (inclusive), then the method should return true.</p>
+          <p>If the Efficiency Ratio is not within the range, return false.</p>
+        </td></tr>
+        <tr><td class="sig">public double CalculateTax()</td>
+        <td>
+          <p>This method is used to calculate the tax price depending upon the GPUMemory.</p>
+          <p>Get GPUMemory value from the Components class</p>
+          <p>The calculation procedures are given below.</p>
+        </td></tr>
+      </tbody></table></div>
+      <p>The table below is used to calculate TaxAmount based on the GPUMemory.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>GPUMemory</th><th>Tax</th></tr></thead><tbody>
+        <tr><td>&gt;=2 and &lt;=4</td><td>10% of the TotalCost</td></tr>
+        <tr><td>&gt;4 and &lt;= 8</td><td>15% of the TotalCost</td></tr>
+        <tr><td>&gt;8 and &lt;= 12</td><td>25% of the TotalCost</td></tr>
+        <tr><td>&gt;12</td><td>35% of the TotalCost</td></tr>
+      </tbody></table></div>
+      <h3>In the Program class, Main method,</h3>
+      <ul>
+        <li>Get the values from the user.</li>
+        <li>Call the methods accordingly and display the result.</li>
+        <li>Create only one new object of the ComponentAnalyzer class to access and perform component validation, efficiency calculation, and tax computation operations.</li>
+        <li>When choice 1 is selected, prompt the user to enter CPUArchitecture and MotherBoard values, call the ValidateComponents method, and display "Valid specification" if the method returns true. Otherwise, display "Invalid specification".</li>
+        <li>When choice 2 is selected, prompt the user to enter CPUArchitecture, RAMType, GPUMemory, and PSU values, call the CalculateEfficiencyRatio method, and display "System is Performance Balanced" if the method returns true. Otherwise, display "System has Performance Imbalance".</li>
+        <li>When choice 3 is selected, prompt the user to enter GPUMemory and TotalCost values, call the CalculateTax method, and display the tax amount in the format "Tax Amount : &lt;calculated_value&gt;".</li>
+        <li>When choice 4 is selected, display "Thank you" and terminate the program execution.</li>
+      </ul>
+      <h3>Note</h3>
+      <ul>
+        <li>Display the input as well as the output as per the given samples.</li>
+        <li>Please do not use <code>Environment.exit()</code> to terminate the program</li>
+        <li>In the Sample input / Output provided, the highlighted text in bold corresponds to the input given by the user and the remaining text represents the output.</li>
+        <li>Adhere to the code template, if provided.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples wide">
+        <figure class="sample"><pre class="io" data-title="Sample run">1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 1
+Enter the CPU
+&gt; Intel
+Enter the MotherBoard
+&gt; B series
+Valid specification
+1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 1
+Enter the CPU
+&gt; Intel
+Enter the MotherBoard
+&gt; TRX series
+Invalid specification
+1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 2
+Enter CPU Architecture (Example: i5 / Ryzen7):
+&gt; i5
+Enter RAM Type (Example: DDR4 / DDR5):
+&gt; DDR4
+Enter GPU Memory (in GB):
+&gt; 15
+Enter PSU (in Watts):
+&gt; 400
+System is Performance Balanced
+1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 2
+Enter CPU Architecture (Example: i5 / Ryzen7):
+&gt; Ryzen7
+Enter RAM Type (Example: DDR4 / DDR5):
+&gt; DDR5
+Enter GPU Memory (in GB):
+&gt; 8
+Enter PSU (in Watts):
+&gt; 300
+System has Performance Imbalance.
+1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 3
+Enter the GPUMemory
+&gt; 6
+Enter the cost
+&gt; 50000
+Tax Amount : 7500
+1. Validate Components
+2. Calculate Efficiency Ratio
+3. Calculate Tax
+4. Exit
+Enter your choice
+&gt; 4
+Thank you</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "Components.cs", "src": "q7-components"}, {"name": "ComponentAnalyzer.cs", "src": "q7-componentanalyzer"}, {"name": "Program.cs", "src": "q7-program"}]'></div></details>
+<script type="text/plain" id="q7-components">
+namespace Q07_ComputerComponents
+{
+    public class Components
+    {
+        public string CPUArchitecture { get; set; }
+        public string MotherBoard { get; set; }
+        public string RAMType { get; set; }
+        public int GPUMemory { get; set; }
+        public int PSU { get; set; }
+        public double TotalCost { get; set; }
+        public double TaxAmount { get; set; }
+    }
+}
+</script>
+<script type="text/plain" id="q7-componentanalyzer">
+namespace Q07_ComputerComponents
+{
+    public class ComponentAnalyzer : Components
+    {
+        public bool ValidateComponents()
+        {
+            if (CPUArchitecture == "Intel")
+            {
+                if (MotherBoard == "B series" || MotherBoard == "H series" || MotherBoard == "X series")
+                    return true;
+            }
+            else if (CPUArchitecture == "AMD")
+            {
+                if (MotherBoard == "A series" || MotherBoard == "B series" ||
+                    MotherBoard == "X series" || MotherBoard == "TRX series")
+                    return true;
+            }
+            return false;
+        }
+
+        public bool CalculateEfficiencyRatio()
+        {
+            // Pick only the digits out of the CPU name, e.g. "i5" -> "5", "Ryzen7" -> "7"
+            string digits = "";
+            foreach (char c in CPUArchitecture)
+            {
+                if (c >= '0' && c <= '9')
+                    digits += c;
+            }
+            int cpuGeneration = digits == "" ? 0 : int.Parse(digits);
+
+            int ramWeight = RAMType.Length;
+
+            double systemPowerIndex = (cpuGeneration * 2.0) + (ramWeight * 1.5) + (PSU / 100.0);
+            if (systemPowerIndex == 0)
+                return false;
+
+            double efficiencyRatio = GPUMemory / systemPowerIndex;
+            return efficiencyRatio >= 0.7 && efficiencyRatio <= 1.6;
+        }
+
+        public double CalculateTax()
+        {
+            if (GPUMemory >= 2 && GPUMemory <= 4)
+                TaxAmount = TotalCost * 10 / 100;
+            else if (GPUMemory > 4 && GPUMemory <= 8)
+                TaxAmount = TotalCost * 15 / 100;
+            else if (GPUMemory > 8 && GPUMemory <= 12)
+                TaxAmount = TotalCost * 25 / 100;
+            else if (GPUMemory > 12)
+                TaxAmount = TotalCost * 35 / 100;
+            else
+                TaxAmount = 0;
+
+            return TaxAmount;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q7-program">
+using System;
+
+namespace Q07_ComputerComponents
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            ComponentAnalyzer analyzer = new ComponentAnalyzer();
+
+            while (true)
+            {
+                Console.WriteLine("1. Validate Components");
+                Console.WriteLine("2. Calculate Efficiency Ratio");
+                Console.WriteLine("3. Calculate Tax");
+                Console.WriteLine("4. Exit");
+                Console.WriteLine("Enter your choice");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine("Enter the CPU");
+                    analyzer.CPUArchitecture = Console.ReadLine();
+                    Console.WriteLine("Enter the MotherBoard");
+                    analyzer.MotherBoard = Console.ReadLine();
+
+                    if (analyzer.ValidateComponents())
+                        Console.WriteLine("Valid specification");
+                    else
+                        Console.WriteLine("Invalid specification");
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine("Enter CPU Architecture (Example: i5 / Ryzen7):");
+                    analyzer.CPUArchitecture = Console.ReadLine();
+                    Console.WriteLine("Enter RAM Type (Example: DDR4 / DDR5):");
+                    analyzer.RAMType = Console.ReadLine();
+                    Console.WriteLine("Enter GPU Memory (in GB):");
+                    analyzer.GPUMemory = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter PSU (in Watts):");
+                    analyzer.PSU = int.Parse(Console.ReadLine());
+
+                    if (analyzer.CalculateEfficiencyRatio())
+                        Console.WriteLine("System is Performance Balanced");
+                    else
+                        Console.WriteLine("System has Performance Imbalance.");
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Enter the GPUMemory");
+                    analyzer.GPUMemory = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter the cost");
+                    analyzer.TotalCost = double.Parse(Console.ReadLine());
+
+                    Console.WriteLine("Tax Amount : " + analyzer.CalculateTax());
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine("Thank you");
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <article class="q" id="q8" data-level="easy" data-topics="Inheritance|Menu Program|Calculation">
+    <header class="q-head">
+      <h2><span class="qn">8</span>Tequila Category and Price <small>Agave Spirits</small></h2>
+      <div class="q-meta"></div>
+    </header>
+    <div class="q-body">
+      <h3>Description</h3>
+      <p><b>Scenario:</b></p>
+      <p>Agave Spirits is a leading tequila production company that prides itself on producing high-quality tequilas in different categories. As a part of their continuous effort to improve their production process, they have decided to develop a software that can help them validate their tequila category, find the volume of alcohol in each bottle, and calculate the price with a profit margin.</p>
+      <p>You being their software consultant, help them by developing a C# application.</p>
+      <h3>Functionalities</h3>
+      <p>In the class <b>AgaveProduct</b>, implement the below given public properties.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Data Type</th><th>Properties</th></tr></thead><tbody>
+        <tr><td>string</td><td class="prop">Category</td></tr>
+        <tr><td>double</td><td class="prop">Volume</td></tr>
+        <tr><td>double</td><td class="prop">ProfitMargin</td></tr>
+      </tbody></table></div>
+      <p>The class <b>AgaveSpiritManager</b> should inherit the class <b>AgaveProduct</b>.</p>
+      <p>In the class <b>AgaveSpiritManager</b>, implement the below given public methods.</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+        <tr><td class="sig">public bool ValidateCategory()</td>
+        <td>
+          <p>This method is used to validate the tequila category.</p>
+          <p>If the category is Blanco or Joven or Reposado then return true. Otherwise return false.</p>
+          <p>If this method returns true, then print "Valid category", else print "Invalid category" in Main() method.</p>
+        </td></tr>
+        <tr><td class="sig">public double FindVolumeOfAlcohol()</td>
+        <td>
+          <p>This method is used to find the volume of alcohol present in the tequila based on the category and return it.</p>
+          <p>The calculation formula and other details are given below.</p>
+        </td></tr>
+        <tr><td class="sig">public double CalculatePrice()</td>
+        <td>
+          <p>This method is used to calculate the Price of the tequila with profit margin and return it.</p>
+          <p>The Price calculation formula and other details are given below.</p>
+        </td></tr>
+      </tbody></table></div>
+      <p><b>Note:</b> Category is case - sensitive.</p>
+      <p><b>Formula :</b></p>
+      <p>1. Volume Of Alcohol = Volume of tequila * ABV / 100</p>
+      <div class="table-scroll"><table class="spec"><thead><tr><th>Category</th><th>ABV (alcohol by volume)</th></tr></thead><tbody>
+        <tr><td>Blanco</td><td>35</td></tr>
+        <tr><td>Joven</td><td>40</td></tr>
+        <tr><td>Reposado</td><td>45</td></tr>
+      </tbody></table></div>
+      <p>2. Price = Cost of ingredients + Overhead expenses + Profit margin<br>Overhead expenses = 50% of the Cost of ingredients</p>
+      <div class="table-scroll"><table class="spec grouped"><thead><tr><th>Category</th><th>Volume in ml</th><th>Cost of ingredients</th></tr></thead><tbody>
+        <tr><td rowspan="2">Blanco</td><td>Upto 250</td><td>500</td></tr>
+        <tr><td>Above 250</td><td>1000</td></tr>
+        <tr><td rowspan="2">Joven</td><td>Upto 250</td><td>700</td></tr>
+        <tr><td>Above 250</td><td>1500</td></tr>
+        <tr><td rowspan="2">Reposado</td><td>Upto 250</td><td>1000</td></tr>
+        <tr><td>Above 250</td><td>3000</td></tr>
+      </tbody></table></div>
+      <h3>In the Program class, Main method,</h3>
+      <ul>
+        <li>Get the values from the user.</li>
+        <li>Call the methods accordingly and display the result.</li>
+        <li>Create only one new object of the AgaveSpiritManager class to access and perform category validation, finding the volume of alcohol , and price computation operations.</li>
+        <li>When choice 1 is selected, prompt the user to enter the Category value, call the ValidateCategory method, and display "Valid category" if the method returns true. Otherwise, display "Invalid category".</li>
+        <li>When choice 2 is selected, prompt the user to enter Category and Volume values, call the FindVolumeOfAlcohol method, and display "Volume of alcohol is &lt;volume&gt; ml"</li>
+        <li>When choice 3 is selected, prompt the user to enter Category, Volume and ProfitMargin values, call the CalculatePrice method, and display the price in the format "The price is &lt;price&gt;".</li>
+        <li>When choice 4 is selected, display "Thank you" and terminate the program execution.</li>
+      </ul>
+      <h3>Note</h3>
+      <ul>
+        <li>Display the input as well as the output as per the given samples.</li>
+        <li>Please do not use <code>Environment.exit()</code> to terminate the program</li>
+        <li>In the Sample Input / Output provided, the highlighted text in bold corresponds to the input given by the user and the remaining text represents the output.</li>
+        <li>Adhere to the code template, if provided.</li>
+      </ul>
+      <h3>Sample Input / Output</h3>
+      <div class="samples wide">
+        <figure class="sample"><pre class="io" data-title="Sample run">1. Validate category
+2. Find volume of alcohol
+3. Calculate price
+4. Exit
+Enter the choice
+&gt; 1
+Enter the category
+&gt; Joven
+
+Valid category
+
+
+1. Validate category
+2. Find volume of alcohol
+3. Calculate price
+4. Exit
+Enter the choice
+&gt; 2
+Enter the category
+&gt; Joven
+Enter the volume of tequila
+
+&gt; 150
+
+Volume of alcohol is 60 ml
+
+1. Validate category
+2. Find volume of alcohol
+3. Calculate price
+4. Exit
+Enter the choice
+&gt; 3
+Enter the category
+&gt; Reposado
+Enter the volume of tequila
+&gt; 150
+Enter the profit margin
+&gt; 50
+
+
+The price is 1550
+
+
+1. Validate category
+2. Find volume of alcohol
+3. Calculate price
+4. Exit
+Enter the choice
+&gt; 1
+Enter the category
+&gt; Rum
+
+Invalid category
+
+
+1. Validate category
+2. Find volume of alcohol
+3. Calculate price
+4. Exit
+Enter the choice
+&gt; 4
+
+Thank you</pre></figure>
+      </div>
+      <details class="code"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="lbl">Show solution code</span><span class="files"></span><span class="badge added">Easy solution</span></summary>
+      <div class="codebox" data-added="true" data-files='[{"name": "AgaveProduct.cs", "src": "q8-agaveproduct"}, {"name": "AgaveSpiritManager.cs", "src": "q8-agavespiritmanager"}, {"name": "Program.cs", "src": "q8-program"}]'></div></details>
+<script type="text/plain" id="q8-agaveproduct">
+namespace Q08_AgaveSpirits
+{
+    public class AgaveProduct
+    {
+        public string Category { get; set; }
+        public double Volume { get; set; }
+        public double ProfitMargin { get; set; }
+    }
+}
+</script>
+<script type="text/plain" id="q8-agavespiritmanager">
+namespace Q08_AgaveSpirits
+{
+    public class AgaveSpiritManager : AgaveProduct
+    {
+        public bool ValidateCategory()
+        {
+            return Category == "Blanco" || Category == "Joven" || Category == "Reposado";
+        }
+
+        public double FindVolumeOfAlcohol()
+        {
+            double abv = 0;
+            if (Category == "Blanco") abv = 35;
+            else if (Category == "Joven") abv = 40;
+            else if (Category == "Reposado") abv = 45;
+
+            return Volume * abv / 100;
+        }
+
+        public double CalculatePrice()
+        {
+            double costOfIngredients = 0;
+            if (Category == "Blanco")
+                costOfIngredients = Volume <= 250 ? 500 : 1000;
+            else if (Category == "Joven")
+                costOfIngredients = Volume <= 250 ? 700 : 1500;
+            else if (Category == "Reposado")
+                costOfIngredients = Volume <= 250 ? 1000 : 3000;
+
+            double overheadExpenses = costOfIngredients * 50 / 100;
+            return costOfIngredients + overheadExpenses + ProfitMargin;
+        }
+    }
+}
+</script>
+<script type="text/plain" id="q8-program">
+using System;
+
+namespace Q08_AgaveSpirits
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            AgaveSpiritManager manager = new AgaveSpiritManager();
+
+            while (true)
+            {
+                Console.WriteLine("1. Validate category");
+                Console.WriteLine("2. Find volume of alcohol");
+                Console.WriteLine("3. Calculate price");
+                Console.WriteLine("4. Exit");
+                Console.WriteLine("Enter the choice");
+                int choice = int.Parse(Console.ReadLine());
+
+                if (choice == 1)
+                {
+                    Console.WriteLine("Enter the category");
+                    manager.Category = Console.ReadLine();
+
+                    Console.WriteLine();
+                    if (manager.ValidateCategory())
+                        Console.WriteLine("Valid category");
+                    else
+                        Console.WriteLine("Invalid category");
+                    Console.WriteLine();
+                }
+                else if (choice == 2)
+                {
+                    Console.WriteLine("Enter the category");
+                    manager.Category = Console.ReadLine();
+                    Console.WriteLine("Enter the volume of tequila");
+                    manager.Volume = double.Parse(Console.ReadLine());
+
+                    Console.WriteLine();
+                    Console.WriteLine("Volume of alcohol is " + manager.FindVolumeOfAlcohol() + " ml");
+                    Console.WriteLine();
+                }
+                else if (choice == 3)
+                {
+                    Console.WriteLine("Enter the category");
+                    manager.Category = Console.ReadLine();
+                    Console.WriteLine("Enter the volume of tequila");
+                    manager.Volume = double.Parse(Console.ReadLine());
+                    Console.WriteLine("Enter the profit margin");
+                    manager.ProfitMargin = double.Parse(Console.ReadLine());
+
+                    Console.WriteLine();
+                    Console.WriteLine("The price is " + manager.CalculatePrice());
+                    Console.WriteLine();
+                }
+                else if (choice == 4)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine("Thank you");
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+    </div>
+    <footer class="q-foot"></footer>
+  </article>
+
+  <div class="empty" id="empty">No questions match these filters. Clear the search or pick a different difficulty or topic.</div>
+  <p class="site-foot">Source: CSharp_Questions_Organized.html · 8 questions · <a href="1-1.html">Open C# Set 1-1</a></p>
+
+</main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LEVELS = { easy: 1, medium: 2, hard: 3 };
+  var LEVEL_NAME = { easy: "Easy", medium: "Medium", hard: "Hard" };
+  var articles = Array.prototype.slice.call(document.querySelectorAll("article.q"));
+
+  /* ---------- Night mode ---------- */
+  var root = document.documentElement, THEME_KEY = "csharp-org-theme";
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
+  function savedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function setTheme(t, save) {
+    root.classList.add("theme-switching");
+    root.setAttribute("data-theme", t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove("theme-switching"); }); });
+    themeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      b.title = t === "dark" ? "Switch to day mode" : "Switch to night mode";
+    });
+    if (save) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
+  });
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  systemDark.addEventListener("change", function (e) { if (!savedTheme()) setTheme(e.matches ? "dark" : "light", false); });
+  setTheme(root.getAttribute("data-theme") || "light", false);
+
+  /* ---------- Wide tables scroll inside their card instead of being clipped ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("table.spec"), function (t) {
+    if (t.parentElement.closest("table")) return;
+    var wrap = el("div", "table-scroll");
+    t.parentNode.insertBefore(wrap, t);
+    wrap.appendChild(t);
+  });
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function meter(level) {
+    var n = LEVELS[level], bars = "";
+    for (var i = 1; i <= 3; i++) bars += '<i class="' + (i <= n ? "on" : "") + '"></i>';
+    return '<span class="lvl" title="Difficulty: ' + LEVEL_NAME[level] + '"><span class="bars">' + bars + "</span>" + LEVEL_NAME[level] + "</span>";
+  }
+
+  /* ---------- C# highlighting ---------- */
+  var KW = {};
+  ("abstract as base bool break byte case catch char class const continue decimal default delegate do double else enum event " +
+   "explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new " +
+   "null object operator out override params private protected public readonly ref return sbyte sealed short sizeof static " +
+   "string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while get set")
+    .split(" ").forEach(function (k) { KW[k] = 1; });
+  function hl(line) {
+    var re = /(\/\/.*$)|(\$?"(?:[^"\\]|\\.)*")|('(?:[^'\\]|\\.)+')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(line))) {
+      out += esc(line.slice(last, m.index));
+      if (m[1]) out += '<span class="t-com">' + esc(m[1]) + "</span>";
+      else if (m[2] || m[3]) out += '<span class="t-str">' + esc(m[2] || m[3]) + "</span>";
+      else if (m[4]) out += '<span class="t-num">' + m[4] + "</span>";
+      else if (KW[m[5]]) out += '<span class="t-kw">' + m[5] + "</span>";
+      else if (/^[A-Z]/.test(m[5])) out += '<span class="t-type">' + m[5] + "</span>";
+      else out += m[5];
+      last = re.lastIndex;
+    }
+    return out + esc(line.slice(last));
+  }
+
+  /* ---------- Line diff (LCS) ---------- */
+  function diff(a, b) {
+    var n = a.length, m = b.length, dp = [], i, j;
+    for (i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    var rem = {}, add = {}; i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) rem[i++] = 1;
+      else add[j++] = 1;
+    }
+    while (i < n) rem[i++] = 1;
+    while (j < m) add[j++] = 1;
+    return { rem: rem, add: add };
+  }
+
+  function source(id) {
+    var s = document.getElementById(id).textContent.replace(/\r/g, "");
+    return s.replace(/^\n/, "").replace(/\s+$/, "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); });
+  }
+  function renderLines(lines, marks, cls) {
+    return lines.map(function (l, i) {
+      return '<span class="row' + (marks && marks[i] ? " " + cls : "") + '"><span class="no">' + (i + 1) + "</span>" + (hl(l) || " ") + "</span>";
+    }).join("");
+  }
+
+  function copyText(text, btn) {
+    function done() { var t = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = t; }, 1300); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Copy failed"; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  var CODE_LABELS = { fixed: "Corrected", linq: "Beginner version", events: "Beginner version", "fixed+linq": "Corrected (no LINQ)" };
+  var CODE_NOTES = {
+    fixed: "<b>Corrected</b> splits each row with <code>StringSplitOptions.RemoveEmptyEntries</code>, so extra spaces between numbers no longer crash the program. The changed line is highlighted in green.",
+    linq: "<b>Beginner version</b> replaces the LINQ calls (<code>Where</code>, <code>ToList</code>, <code>FirstOrDefault</code>) with plain <code>foreach</code> loops. It finds the same items, so the output is identical. Changed lines are highlighted in green.",
+    events: "<b>Beginner version</b> raises each event with a plain null check, <code>if (... &amp;&amp; Event != null)</code>, instead of the <code>?.Invoke</code> shortcut. The behaviour is identical. Changed lines are highlighted in green.",
+    "fixed+linq": "<b>Corrected (no LINQ)</b> fixes the printed output so it matches the samples, and replaces the LINQ calls with plain <code>foreach</code> loops. Changed lines are highlighted in green."
+  };
+
+  function buildCodebox(box) {
+    var files = JSON.parse(box.getAttribute("data-files"));
+    var hasOrig = files.some(function (f) { return f.orig; });
+    var fixedFlag = box.getAttribute("data-fixed") === "true", simple = box.getAttribute("data-simple");
+    var noteKey = fixedFlag && simple ? "fixed+" + simple : simple || "fixed";
+    var mineLabel = CODE_LABELS[noteKey];
+    var state = { file: 0, v: "fixed" };
+    files.forEach(function (f) {
+      f.fixedLines = source(f.src);
+      if (f.orig) { f.origLines = source(f.orig); f.d = diff(f.origLines, f.fixedLines); }
+    });
+
+    if (hasOrig) {
+      box.appendChild(el("div", "code-note", CODE_NOTES[noteKey] + " <b>Original (document)</b> shows the code exactly as the document has it, with the lines that were changed in red."));
+    }
+
+    var bar = el("div", "toolbar");
+    var tabs = el("div", "tabs");
+    files.forEach(function (f, i) {
+      var b = el("button", null, esc(f.name)); b.type = "button"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function () { state.file = i; render(); });
+      tabs.appendChild(b);
+    });
+    bar.appendChild(tabs);
+    var vers = null;
+    if (hasOrig) {
+      vers = el("div", "vers");
+      [["fixed", mineLabel], ["orig", "Original (document)"]].forEach(function (p) {
+        var b = el("button", null, p[1]); b.type = "button"; b.setAttribute("data-v", p[0]);
+        b.addEventListener("click", function () { state.v = p[0]; render(); });
+        vers.appendChild(b);
+      });
+      bar.appendChild(vers);
+    }
+    var copy = el("button", "copy", "Copy"); copy.type = "button";
+    if (!vers) copy.style.marginLeft = "auto";
+    bar.appendChild(copy);
+    box.appendChild(bar);
+    var pre = el("pre", "src"); box.appendChild(pre);
+
+    function current() {
+      var f = files[state.file];
+      if (f.orig && state.v === "orig") return { lines: f.origLines, marks: f.d.rem, cls: "rem" };
+      return { lines: f.fixedLines, marks: f.orig ? f.d.add : null, cls: "add" };
+    }
+    function render() {
+      Array.prototype.forEach.call(tabs.children, function (b, i) { b.setAttribute("aria-pressed", i === state.file ? "true" : "false"); });
+      if (vers) {
+        var f = files[state.file];
+        vers.style.display = f.orig ? "" : "none";
+        Array.prototype.forEach.call(vers.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === state.v ? "true" : "false"); });
+      }
+      var c = current();
+      pre.innerHTML = "<code>" + renderLines(c.lines, c.marks, c.cls) + "</code>";
+    }
+    copy.addEventListener("click", function () { copyText(current().lines.join("\n"), copy); });
+    render();
+    if (files.length === 1) tabs.style.display = files[0].name ? "" : "none";
+    return files.length;
+  }
+
+  /* ---------- Console samples ---------- */
+  function buildConsole(pre) {
+    var title = pre.getAttribute("data-title") || "Sample";
+    var lines = pre.textContent.replace(/\r/g, "").replace(/^\n/, "").replace(/\s+$/, "").split("\n");
+    var html = lines.map(function (l) {
+      if (l.indexOf("!! ") === 0) return '<span class="note">' + esc(l.slice(3)) + "</span>";
+      if (l.indexOf("== ") === 0) return '<span class="sub">' + esc(l.slice(3)) + "</span>";
+      if (l === ">" || l.indexOf("> ") === 0) {
+        var v = l.slice(2);
+        return v.trim() === "" ? '<span class="in blank">(empty input — just press Enter)</span>' : '<span class="in">' + esc(v) + "</span>";
+      }
+      return "<span>" + (esc(l).replace(/\{\{(.*?)\}\}/g, '<span class="ii">$1</span>') || " ") + "</span>";
+    }).join("");
+    var box = el("div", "console");
+    box.appendChild(el("div", "bar", "<span>" + esc(title) + "</span><span>console</span>"));
+    var body = el("div", "lines", html);
+    box.appendChild(body);
+    pre.parentNode.replaceChild(box, pre);
+  }
+
+  /* ---------- Build each question ---------- */
+  var topicSet = {}, totals = { all: 0, easy: 0, medium: 0, hard: 0 }, totalIssues = 0, fixedCount = 0, addedCount = 0, simpleCount = 0;
+  var indexList = document.getElementById("indexList");
+  var TICKS = { easy: 1, medium: 2, hard: 3 };
+
+  articles.forEach(function (art) {
+    var level = art.getAttribute("data-level");
+    var topics = art.getAttribute("data-topics").split("|");
+    var issues = art.querySelectorAll(".errata li.err, .errata li.warn").length;
+    art._topics = topics; art._issues = issues;
+    totals.all++; totals[level]++; totalIssues += issues;
+    topics.forEach(function (t) { topicSet[t] = (topicSet[t] || 0) + 1; });
+
+    // errata numbering
+    Array.prototype.forEach.call(art.querySelectorAll(".errata li"), function (li, i) {
+      li.insertBefore(el("span", "num", String(i + 1)), li.firstChild);
+      var body = el("div"); while (li.childNodes.length > 1) body.appendChild(li.childNodes[1]); li.appendChild(body);
+    });
+    // squiggles
+    Array.prototype.forEach.call(art.querySelectorAll("mark.sq"), function (m) {
+      var target = document.getElementById(m.getAttribute("data-ref"));
+      if (!target) return;
+      var n = Array.prototype.indexOf.call(target.parentNode.children, target) + 1;
+      m.insertAdjacentHTML("beforeend", "<sup>" + n + "</sup>");
+      m.setAttribute("tabindex", "0"); m.setAttribute("role", "link");
+      m.title = "See issue " + n + " below";
+      function go() { target.scrollIntoView({ block: "center" }); target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
+      m.addEventListener("click", go);
+      m.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+
+    // header meta
+    var meta = art.querySelector(".q-meta");
+    meta.innerHTML = meter(level) + (issues
+      ? '<span class="badge issues">' + issues + (issues === 1 ? " issue" : " issues") + " flagged</span>"
+      : "");
+
+    // footer topics
+    var foot = art.querySelector(".q-foot");
+    foot.appendChild(el("span", "label", "Topics covered"));
+    topics.forEach(function (t) {
+      var c = el("button", "chip", esc(t)); c.type = "button"; c.title = "Show all questions on " + t; c._t = t;
+      c.setAttribute("aria-pressed", "false");
+      c.addEventListener("click", function () { setTopic(state.topic === t ? null : t); });
+      foot.appendChild(c);
+    });
+
+    // samples stay under the method table, full width of the question
+    Array.prototype.forEach.call(art.querySelectorAll("pre.io"), buildConsole);
+
+    // code
+    var det = art.querySelector("details.code");
+    if (det) {
+      var box = det.querySelector(".codebox");
+      var n = buildCodebox(box);
+      if (box.getAttribute("data-added") === "true") addedCount++;
+      if (box.getAttribute("data-fixed") === "true") fixedCount++;
+      if (box.getAttribute("data-simple")) simpleCount++;
+      det.querySelector(".files").textContent = n > 1 ? "· " + n + " files" : "";
+      var lbl = det.querySelector(".lbl");
+      det.addEventListener("toggle", function () { lbl.textContent = det.open ? "Hide solution code" : "Show solution code"; });
+    }
+
+    // index entry
+    var h2 = art.querySelector("h2");
+    var num = h2.querySelector(".qn").textContent;
+    var title = h2.childNodes[1].textContent.trim();
+    art._num = num; art._title = title;
+    var hasErr = art.querySelector(".errata li.err") !== null;
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + art.id;
+    a.title = title + " · " + LEVEL_NAME[level] + (issues ? " · " + issues + (issues === 1 ? " issue" : " issues") : "");
+    a.innerHTML = '<span class="n">' + num + '</span><span class="t">' + esc(title) + '</span><span class="m">' +
+      '<span class="ticks" aria-hidden="true">' + [1, 2, 3].map(function (i) { return "<i" + (i <= TICKS[level] ? ' class="on"' : "") + "></i>"; }).join("") + "</span>" +
+      (issues ? '<span class="flag ' + (hasErr ? "err" : "warn") + '" aria-label="' + issues + ' issues">' + issues + '<svg viewBox="0 0 13 4" aria-hidden="true"><path d="M0 3 Q1.6 0 3.25 2 T6.5 2 T9.75 2 T13 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>' : '<span class="flag"></span>') +
+      "</span>";
+    li.appendChild(a); indexList.appendChild(li);
+    art._li = li; art._link = a;
+  });
+
+  /* ---------- Facts ---------- */
+  document.getElementById("facts").innerHTML = [
+    "<b>" + totals.all + "</b> questions",
+    "<b>" + totals.easy + "</b> easy · <b>" + totals.medium + "</b> medium · <b>" + totals.hard + "</b> hard",
+    totalIssues ? "<b>" + totalIssues + "</b> issues flagged" : "",
+    fixedCount ? "<b>" + fixedCount + "</b> code fixes" : "",
+    simpleCount ? "<b>" + simpleCount + "</b> beginner rewrites" : "",
+    addedCount ? "<b>" + addedCount + "</b> solutions added" : ""
+  ].filter(Boolean).map(function (f) { return '<span class="fact">' + f + "</span>"; }).join('<span class="sep">/</span>');
+  Object.keys(totals).forEach(function (k) { var s = document.querySelector('[data-count="' + k + '"]'); if (s) s.textContent = totals[k]; });
+
+  /* ---------- Filters ---------- */
+  var state = { level: "all", topic: null, q: "", issuesOnly: false };
+  var topicSel = document.getElementById("topicSel");
+  Object.keys(topicSet).sort(function (a, b) { return a.toLowerCase().localeCompare(b.toLowerCase()); }).forEach(function (t) {
+    var o = document.createElement("option"); o.value = t; o.textContent = t + " (" + topicSet[t] + ")";
+    topicSel.appendChild(o);
+  });
+  topicSel.addEventListener("change", function () { setTopic(topicSel.value || null); });
+  function setTopic(t) {
+    state.topic = t;
+    topicSel.value = t || "";
+    Array.prototype.forEach.call(document.querySelectorAll(".q-foot .chip"), function (c) { c.setAttribute("aria-pressed", c._t === t ? "true" : "false"); });
+    apply();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (b) {
+    b.addEventListener("click", function () {
+      state.level = b.getAttribute("data-level");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      apply();
+    });
+  });
+  document.getElementById("search").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); apply(); });
+  articles.forEach(function (a) { a._text = a.querySelector(".q-head").textContent.toLowerCase() + " " + a.querySelector(".q-body").textContent.toLowerCase(); });
+
+  function apply() {
+    var shown = 0;
+    articles.forEach(function (a) {
+      var ok = (state.level === "all" || a.getAttribute("data-level") === state.level) &&
+               (!state.topic || a._topics.indexOf(state.topic) !== -1) &&
+               (!state.issuesOnly || a._issues > 0) &&
+               (!state.q || a._text.indexOf(state.q) !== -1);
+      a.classList.toggle("hidden", !ok); a._li.classList.toggle("off", !ok);
+      if (ok) shown++;
+    });
+    document.getElementById("showing").textContent = shown + " of " + articles.length + " shown";
+    document.getElementById("empty").classList.toggle("show", shown === 0);
+    if (where) spy();
+  }
+  apply();
+
+  function clearFilters() {
+    state.level = "all"; state.q = ""; state.issuesOnly = false;
+    document.getElementById("search").value = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-level") === "all" ? "true" : "false"); });
+    setTopic(null);
+  }
+
+  document.getElementById("openAll").addEventListener("click", function () {
+    articles.forEach(function (a) { if (!a.classList.contains("hidden")) { var d = a.querySelector("details.code"); if (d) d.open = true; } });
+  });
+  document.getElementById("closeAll").addEventListener("click", function () {
+    articles.forEach(function (a) { var d = a.querySelector("details.code"); if (d) d.open = false; });
+  });
+
+  /* ---------- Drawer (narrow screens) ---------- */
+  var index = document.getElementById("index"), scrim = document.getElementById("scrim");
+  var opener = document.getElementById("openIndex"), mainEl = document.getElementById("main");
+  var narrow = window.matchMedia("(max-width: 1000px)");
+  function setDrawer(open) {
+    index.classList.toggle("open", open);
+    scrim.classList.toggle("show", open);
+    opener.setAttribute("aria-expanded", open ? "true" : "false");
+    mainEl.inert = open;
+    if (open) { var cur = indexList.querySelector('[aria-current="true"]'); (cur || document.getElementById("search")).focus({ preventScroll: true }); }
+    else if (index.contains(document.activeElement)) opener.focus();
+  }
+  opener.addEventListener("click", function () { setDrawer(!index.classList.contains("open")); });
+  scrim.addEventListener("click", function () { setDrawer(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && index.classList.contains("open")) setDrawer(false); });
+  narrow.addEventListener("change", function () { if (!narrow.matches) setDrawer(false); });
+
+  /* ---------- Index navigation ---------- */
+  indexList.addEventListener("click", function (e) {
+    var link = e.target.closest("a"); if (!link) return;
+    var target = document.getElementById(link.getAttribute("href").slice(1));
+    e.preventDefault();
+    if (target.classList.contains("hidden")) clearFilters();
+    if (narrow.matches) setDrawer(false);
+    target.scrollIntoView();
+    history.replaceState(null, "", "#" + target.id);
+  });
+
+  /* ---------- Current question ---------- */
+  var where = document.getElementById("where"), current = null;
+  function setCurrent(art) {
+    if (art === current) return;
+    if (current) current._link.removeAttribute("aria-current");
+    current = art;
+    art._link.setAttribute("aria-current", "true");
+    where.innerHTML = "<b>" + art._num + "</b> / " + articles.length + " · " + esc(art._title);
+    var l = art._li, top = l.offsetTop - indexList.offsetTop;
+    if (top < indexList.scrollTop || top + l.offsetHeight > indexList.scrollTop + indexList.clientHeight) {
+      indexList.scrollTop = top - indexList.clientHeight / 2 + l.offsetHeight / 2;
+    }
+  }
+  function spy() {
+    var line = window.innerHeight * 0.3, pick = null;
+    for (var i = 0; i < articles.length; i++) {
+      var a = articles[i];
+      if (a.classList.contains("hidden")) continue;
+      if (!pick) pick = a;
+      if (a.getBoundingClientRect().top <= line) pick = a; else break;
+    }
+    if (pick) setCurrent(pick);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; spy(); }); } }, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+
+  /* ---------- Sample runs stay in view beside a long spec ---------- */
+  var sides = Array.prototype.slice.call(document.querySelectorAll(".q-side"));
+  function fitSides() {
+    sides.forEach(function (s) {
+      var main = s.previousElementSibling;
+      s.classList.remove("stick");
+      s.classList.toggle("stick", main.offsetHeight > s.offsetHeight + 120);
+    });
+  }
+  fitSides();
+  window.addEventListener("resize", fitSides);
+  if (document.fonts) document.fonts.ready.then(fitSides);
+
+  /* ---------- Print: show every solution ---------- */
+  var printOpened = [];
+  window.addEventListener("beforeprint", function () {
+    printOpened = Array.prototype.filter.call(document.querySelectorAll("details.code:not([open])"), function (d) { d.open = true; return true; });
+  });
+  window.addEventListener("afterprint", function () { printOpened.forEach(function (d) { d.open = false; }); printOpened = []; });
+})();
+</script>
+</body>
+</html>
